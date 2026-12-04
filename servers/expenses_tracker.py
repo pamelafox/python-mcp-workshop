@@ -5,14 +5,11 @@ from enum import Enum
 from pathlib import Path
 from typing import Annotated
 
-from dotenv import load_dotenv
 from fastmcp import Context, FastMCP
 from prefab_ui.app import PrefabApp
 from prefab_ui.components import Column, Heading, Text
 from prefab_ui.components.table import Table, TableBody, TableCell, TableHead, TableHeader, TableRow
 from pydantic import BaseModel, Field
-
-load_dotenv(override=True)
 
 logging.basicConfig(level=logging.WARNING, format="%(asctime)s - %(message)s")
 logger = logging.getLogger("ExpensesMCP")
@@ -139,6 +136,7 @@ async def remove_expenses_for_date(
     ctx: Context,
 ) -> str:
     """Remove all expenses for a date after user confirmation."""
+
     class DeleteExpensesConfirmation(BaseModel):
         confirm: bool = Field(title="Delete expenses", description="Delete all expenses for this date?")
 
@@ -231,4 +229,4 @@ def render_expenses() -> PrefabApp:
 
 if __name__ == "__main__":
     logger.info("MCP Expenses server starting (HTTP mode on port 8000)")
-    mcp.run(transport="streamable-http", host="0.0.0.0", port=8000)
+    mcp.run(transport="streamable-http", host="127.0.0.1", port=8000)

@@ -1,227 +1,153 @@
-# Exercise 3: Build your own MCP server
+# Exercise 3: Add an MCP App UI to your server
 
-In this exercise, you'll build an MCP server from scratch using [FastMCP](https://gofastmcp.com/). You'll create your own **store** server — selling whatever products you want — with tools for browsing and buying, then test it with your coding agent and the MCP Inspector.
+In this exercise, you'll add a visual UI to your store server from [Exercise 2](exercise2.md) using [Prefab UI](https://gofastmcp.com/apps/prefab), an interactive component library for FastMCP apps. Instead of returning plain text, your tool will render a chart directly in the conversation. Then you'll use elicitation to ask the user to confirm purchases.
 
-- [Step 1: Create the server skeleton](#step-1-create-the-server-skeleton)
-- [Step 2: Design your inventory](#step-2-design-your-inventory)
-- [Step 3: Add a tool to list products](#step-3-add-a-tool-to-list-products)
-- [Step 4: Add a tool to buy a product](#step-4-add-a-tool-to-buy-a-product)
-- [Step 5: Run and test the server](#step-5-run-and-test-the-server)
-- [Step 6: Test with your coding agent](#step-6-test-with-your-coding-agent)
-- [Step 7: Test with MCP Inspector](#step-7-test-with-mcp-inspector)
-- [Step 8: Test with MCPJam](#step-8-test-with-mcpjam)
+- [Step 1: Add an inventory chart tool](#step-1-add-an-inventory-chart-tool)
+- [Step 2: Purchase confirmation with elicitation](#step-2-purchase-confirmation-with-elicitation)
 - [Take it further](#take-it-further)
+- [Related reading](#related-reading)
+
+> 🪧 **Agent support:** MCP Apps and elicitation are newer MCP features, so not every agent supports them yet. GitHub Copilot in VS Code (including Codespaces) and MCPJam support both. Terminal-based agents can't render app UIs, so they'll show the tool's text fallback instead. Check the [MCP client feature matrix](https://modelcontextprotocol.io/clients) for your agent.
 
 ---
 
-## Step 1: Create the server skeleton
+## Step 1: Add an inventory chart tool
 
-Create a file called `servers/store_server.py` with the following starter code:
+Add a new tool to your `servers/store_server.py` that shows inventory levels as a bar chart. Add these imports at the top of your file:
 
 ```python
-import logging
-from typing import Annotated
-
-from fastmcp import FastMCP
-
-logging.basicConfig(level=logging.WARNING, format="%(asctime)s - %(message)s")
-logger = logging.getLogger("StoreMCP")
-logger.setLevel(logging.INFO)
-
-mcp = FastMCP("________")  # TODO: Name your store!
-
-# In-memory product inventory: name -> {price, quantity}
-INVENTORY = {
-    # TODO: Add your products here (Step 2)
-}
-
-# TODO: Add your tools here (Steps 3 and 4)
-
-
-if __name__ == "__main__":
-    logger.info("Store MCP server starting (HTTP mode on port 8420)")
-    mcp.run(transport="streamable-http", host="0.0.0.0", port=8420)
+from prefab_ui.app import PrefabApp
+from prefab_ui.components import Column, Heading
+from prefab_ui.components.charts import BarChart, ChartSeries
 ```
 
----
-
-## Step 2: Design your inventory
-
-Fill in the `INVENTORY` dictionary with **your own products**. Pick a theme — here are some ideas:
-
-| Theme | Example products |
-| --- | --- |
-| Bakery | Croissant, Sourdough Loaf, Cinnamon Roll |
-| Bookshop | Python Crash Course, Designing Data-Intensive Applications |
-| Plant Shop | Monstera, Snake Plant, Pothos |
-| Coffee Roaster | Ethiopian Yirgacheffe, Colombian Supremo |
-| Record Store | Kind of Blue (Miles Davis), Rumours (Fleetwood Mac) |
-
-Each product needs a `price` and `quantity`. For example:
+Then add this tool. The `app=True` argument tells FastMCP that the tool returns a UI, and the `PrefabApp` return value describes what to render:
 
 ```python
-INVENTORY = {
-    "Croissant": {"price": 3.50, "quantity": 40},
-    # ...
-}
+@mcp.tool(app=True)
+def show_inventory_chart() -> PrefabApp:
+    """Show current inventory levels as an interactive bar chart."""
+    data = [{"product": name, "quantity": info["quantity"]} for name, info in INVENTORY.items()]
+
+    with Column(gap=4, css_class="p-6") as view:
+        Heading("Inventory Levels")
+        BarChart(
+            data=data,
+            series=[ChartSeries(data_key="quantity", label="In Stock")],
+            x_axis="product",
+        )
+
+    return PrefabApp(view=view)
 ```
 
-Add at least 3–5 products.
-
-Give your store a name too, by updating the `FastMCP("________")` line to match your theme (e.g. `FastMCP("Bake & Shake")`).
-
----
-
-## Step 3: Add a tool to list products
-
-Add a tool that returns the current product listings. Here's the structure — fill in the implementation:
-
-```python
-@mcp.tool
-async def list_products() -> # TODO: return type:
-    """List all available products with their prices and stock levels."""
-    # TODO: Return the inventory as the specified return type
-```
-
----
-
-## Step 4: Add a tool to buy a product
-
-Add a tool that "buys" a product by reducing its quantity in the inventory. Fill in the arguments and implementation:
-
-```python
-@mcp.tool
-async def buy_product(
-    # TODO: Add arguments for this tool using Annotated types.
-    # What does the LLM need to provide to buy a product?
-    # Hint: You'll need at least a product name and a quantity.
-) -> # TODO: return type:
-    """Buy a product from the store, reducing its inventory."""
-    # TODO: Implement the buy logic:
-    # 1. Check if the product exists in INVENTORY
-    # 2. Check if there's enough stock
-    # 3. Reduce the quantity and return a success message
-```
-
-For reference, you can see what a tool with typed arguments looks like in FastMCP (from the [expenses demo server](servers/expenses_tracker.py)). Each argument uses `Annotated[type, "description"]` so the LLM knows what to pass.
-
----
-
-## Step 5: Run and test the server
-
-Start the server:
+Restart the server:
 
 ```bash
 uv run servers/store_server.py
 ```
 
-You should see output like:
+Ask your coding agent:
 
 ```text
-Product Store MCP server starting (HTTP mode on port 8420)
+Show me the inventory chart
 ```
 
-The server is now listening at `http://localhost:8420/mcp`.
+If the agent supports MCP Apps, you should see an interactive bar chart rendered inline in the conversation:
+
+![Inventory chart showing bar chart of product stock levels](docs/screenshot_inventorychart.png)
+
+Try buying an available product, then viewing the chart again to see the updated quantities.
+
+Behind the scenes, the tool's metadata points at a `ui://` resource containing the app's HTML. The agent host fetches that resource, renders it in a sandboxed iframe, and passes the tool result into it. You can see that resource listed in MCP Inspector under **Resources**.
 
 ---
 
-## Step 6: Test with your coding agent
+## Step 2: Purchase confirmation with elicitation
 
-With the server running, add it to your coding agent from Exercise 1.
+Right now, the agent can spend your money without asking! Instead of buying immediately, have the server ask the user to confirm the purchase. This uses [elicitation](https://gofastmcp.com/servers/elicitation), a way for the server to request structured input from the user in the middle of a tool call.
 
-### GitHub Copilot in VS Code
+Add these imports at the top of your file:
 
-1. Add to `.vscode/mcp.json`:
+```python
+from fastmcp import Context
+from pydantic import BaseModel
+```
 
-    ```json
-    {
-      "servers": {
-        "product-store": {
-          "type": "http",
-          "url": "http://localhost:8420/mcp"
-        }
-      }
-    }
-    ```
+Define a response model for the confirmation form:
 
-2. Select "Start" from the CodeLens menu above the server entry.
+```python
+class PurchaseConfirmation(BaseModel):
+    confirm: bool = Field(title="Confirm purchase", description="Approve this transaction?")
+```
 
-3. Open the "Configure tools" button from the Copilot chat, and ensure that "product-store" mcp server is enabled, with the expected tools listed.
+Then modify `buy_product` to accept a `ctx: Context` parameter, and ask for confirmation before completing the purchase. FastMCP fills in `ctx` automatically, and it doesn't show up in the tool's schema.
 
-4. Try a prompt like "What products are available in the store?" Make sure that Copilot uses the MCP server to answer the question, **not** the local file. If you don't see an MCP tool call, you may need to close the file and start a new chat so that Copilot doesn't base its answer off of the file itself.
+```python
+@mcp.tool
+async def buy_product(
+    name: Annotated[str, "Name of the product to buy"],
+    quantity: Annotated[int, Field(description="Number of items to buy", ge=1)],
+    ctx: Context,
+) -> str:
+    """Buy a product from the store, with user confirmation."""
+    if name not in INVENTORY:
+        raise ToolError(f"'{name}' is not available in the store.")
+    product = INVENTORY[name]
+    if product["quantity"] < quantity:
+        raise ToolError(f"Only {product['quantity']} units of '{name}' are in stock.")
+    total = product["price"] * quantity
 
-### GitHub Copilot CLI
+    # Ask the user to confirm before purchasing
+    response = await ctx.elicit(
+        message=f"Buy {quantity}x {name} for ${total:.2f}?",
+        response_type=PurchaseConfirmation,
+    )
+    if response.action != "accept" or not response.data.confirm:
+        return "Purchase cancelled."
 
-1. Add the MCP server using this command:
+    # Check the stock again, since another purchase may have happened while waiting for the user
+    if product["quantity"] < quantity:
+        raise ToolError(f"Only {product['quantity']} units of '{name}' are in stock.")
+    product["quantity"] -= quantity
+    return f"Purchased {quantity}x {name} for ${total:.2f}. Remaining stock: {product['quantity']}."
+```
 
-   ```bash
-   copilot mcp add --transport http product-store http://localhost:8420/mcp
-   ```
+Restart the server, then ask your coding agent to purchase an available item. If the agent supports elicitation, it should display a confirmation form:
 
-2. Try a prompt like:
+![Dialog to confirm purchasing item](docs/screenshot_vscode_elicitation.png)
 
-   ```bash
-   copilot -i "What products are available in the store?"
-   ```
+You can accept, decline, or cancel, and the tool should respond based on the choice.
 
-### Claude Code
-
-1. Add the MCP server using this command:
-
-    ```bash
-    claude mcp add --transport http product-store http://localhost:8420/mcp
-    ```
-
-2. Try a prompt like:
-
-   ```bash
-   claude "What products are available in the store?"
-   ```
-
----
-
-## Step 7: Test with MCP Inspector
-
-[MCP Inspector](https://github.com/modelcontextprotocol/inspector) lets you test your server directly without going through an LLM.
-
-> 🪧 **Note:** MCP Inspector does not work if you're developing in GitHub Codespaces, due to cross-domain issues between the forwarded Inspector UI and the forwarded MCP server port.
-
-1. In a new terminal (keep the server running), launch the inspector:
-
-   ```bash
-   npx @modelcontextprotocol/inspector
-   ```
-
-2. In the Inspector UI, connect to `http://localhost:8420/mcp` using the HTTP transport.
-3. Click **Tools** to see your `list_products` and `buy_product` tools.
-4. Click a tool, fill in any arguments, and run it to see the result.
-
-> **Tip:** MCP Inspector is great for debugging — you can see exactly what your server returns without the LLM interpreting it.
-
----
-
-## Step 8: Test with MCPJam
-
-[MCPJam](https://www.mcpjam.com/) is a web-based MCP playground that lets you interact with your server through a chat-like UI. It's a nice middle ground between the raw Inspector and a full coding agent.
-
-> 🪧 **Note:** MCPJam does not work if you're developing in GitHub Codespaces, due to cross-domain issues between the forwarded Inspector UI and the forwarded MCP server port.
-
-1. Launch MCPJam locally (needed to access localhost servers):
-
-   ```bash
-   npx @mcpjam/inspector@latest
-   ```
-
-2. Open the "Servers" tab and select "Add Server". Add the local server at `http://localhost:8420/mcp`.
-3. Open the "Tools" tab and try out the server tools.
-4. Open the "Chat" tab and enter prompts like listing products and buying products.
+> 🪧 **Note:** This workshop uses FastMCP 3.x, where `ctx.elicit()` works with the MCP protocol versions that today's agents speak. In the 2026-07-28 version of the MCP protocol, servers can no longer send requests in the middle of a tool call. Instead, a tool returns an "input required" result, and the client calls the tool again with the user's answers. FastMCP 4.x supports that newer [guard pattern](https://gofastmcp.com/servers/elicitation#elicitation-on-the-modern-protocol).
 
 ---
 
 ## Take it further
 
-If you finish early, try adding:
+If you finish early, try one of these ideas.
 
-- A `search_products` tool that filters by keyword or price range
-- A `@mcp.resource` that exposes the full inventory as read-only data
-- A `@mcp.prompt` that generates a shopping recommendation prompt
+**Apps:**
+
+- **Product catalog with cards**: Display products as styled cards with prices and stock badges. Useful components: `Grid`, `Card`, `CardContent`, `Text`, `Badge`, `Separator`.
+- **Sales dashboard**: Track purchases in a list and render them as a `Table` or a `LineChart` of revenue over time.
+- **Filterable inventory**: Add a search `Input` and a `Select` for category, with reactive state to filter the displayed products.
+- **Restock form**: Use `Form`, `Input`, and `Button` components to let the user add stock to a product directly from the UI.
+
+**Elicitations:**
+
+- **Quantity adjustment**: If the requested quantity exceeds stock, elicit the user to pick a smaller quantity instead of failing.
+- **Shipping address**: Before completing a purchase, elicit a structured address (multiple fields in one Pydantic model).
+- **Multi-step checkout**: Chain elicitations: confirm items → ask for gift wrap → ask for delivery date.
+- **Discount code**: Optionally elicit a promo code with a free-text response, then apply a discount if it matches.
+
+For a complete example that combines tools, a resource, a prompt, elicitation, and an app, see the [expenses tracker server](servers/expenses_tracker.py).
+
+---
+
+## Related reading
+
+- [MCP Apps overview](https://gofastmcp.com/apps/overview): Other ways to build apps (FastMCPApp, Generative UI, custom HTML)
+- [Prefab UI docs](https://gofastmcp.com/apps/prefab): Full component reference (charts, tables, forms, state, reactivity)
+- [Prefab patterns](https://gofastmcp.com/apps/patterns): Dashboards, data tables, and more examples
+- [Elicitation](https://gofastmcp.com/servers/elicitation): Server-initiated user input requests
+- [MCP Apps specification](https://modelcontextprotocol.io/extensions/apps/overview): How apps work at the protocol level

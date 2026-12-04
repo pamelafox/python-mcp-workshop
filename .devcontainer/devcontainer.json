@@ -1,5 +1,5 @@
 {
-  "name": "PyCon 2026 MCP Tutorial",
+  "name": "Python MCP Workshop",
   "image": "mcr.microsoft.com/devcontainers/python:3-3.13-bookworm",
   "features": {
     "ghcr.io/va-h/devcontainers-features/uv:1": {},
@@ -11,7 +11,12 @@
     "--add-host=host.docker.internal:host-gateway"
   ],
   "postCreateCommand": "uv sync",
-  "forwardPorts": [8420, 5678, 6274, 6277],
+  "forwardPorts": [
+    8420,
+    5678,
+    6274,
+    6277
+  ],
   "portsAttributes": {
     "8420": {
       "label": "Product Store MCP Server",
@@ -23,11 +28,10 @@
     },
     "6274": {
       "label": "MCP Inspector UI",
-      "visibility": "public"
+      "onAutoForward": "silent"
     },
     "6277": {
       "label": "MCP Inspector Proxy",
-      "visibility": "public",
       "onAutoForward": "silent"
     }
   },

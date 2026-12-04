@@ -1,18 +1,11 @@
 [project]
-name = "pycon2026-mcp-tutorial"
+name = "python-mcp-workshop"
 version = "0.1.0"
-description = "A workshop to build a Python FastMCP server"
+description = "A workshop to build a Python FastMCP server with MCP Apps and agent skills"
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.11"
 dependencies = [
-    "fastmcp[apps]>=3.2.4",
-    "azure-identity>=1.25.1",
-    "langchain>=1.2.15",
-    "langchain-openai>=1.1.12",
-    "langchain-mcp-adapters>=0.2.2",
-    "agent-framework-core==1.0.1",
-    "agent-framework-openai==1.0.1",
-    "pydantic-ai>=1.80.0",
+    "fastmcp[apps]>=3.4,<4",
 ]
 
 [dependency-groups]
@@ -23,6 +16,6 @@ dev = [
 
 [tool.ruff]
 line-length = 120
-target-version = "py313"
+target-version = "py311"
 lint.select = ["E", "F", "I", "UP"]
 lint.ignore = ["D203"]

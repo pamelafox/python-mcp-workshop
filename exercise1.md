@@ -1,24 +1,24 @@
 # Exercise 1: MCP servers and coding agents
 
-In this exercise, you'll set up a development environment, connect a coding agent to public MCP servers, and then try an authenticated MCP server.
+In this exercise, you'll set up a development environment, connect a coding agent to a popular public MCP server, and then (optionally) try an MCP server that requires authentication.
 
 - [Step 1: Set up your development environment](#step-1-set-up-your-development-environment)
 - [Step 2: Set up a coding agent](#step-2-set-up-a-coding-agent)
 - [Step 3: Use a public MCP server (no auth)](#step-3-use-a-public-mcp-server-no-auth)
-- [Step 4: Use an authenticated MCP server (GitHub)](#step-4-use-an-authenticated-mcp-server-github)
+- [Step 4 (optional): Use an authenticated MCP server](#step-4-optional-use-an-authenticated-mcp-server)
 
 ---
 
 ## Step 1: Set up your development environment
 
-Pick **one** of the options below to get the tutorial repository open and ready.
+Pick **one** of the options below to get the workshop repository open and ready.
 
 ### Option A: GitHub Codespaces (recommended)
 
-Everything is pre-configured — no local installs needed. You just need a [GitHub account](https://github.com/).
+Everything is pre-configured — no local installs needed. You just need a [GitHub account](https://github.com/). Codespaces includes VS Code with GitHub Copilot, and you can use the [Copilot Free plan](https://docs.github.com/en/copilot/concepts/billing/individual-plans) if you don't have another Copilot plan.
 
 1. Login to your GitHub account.
-2. Go to [github.com/pamelafox/pycon2026-mcp-tutorial](https://github.com/pamelafox/pycon2026-mcp-tutorial).
+2. Go to [github.com/pamelafox/python-mcp-workshop](https://github.com/pamelafox/python-mcp-workshop).
 3. Click **Code → Codespaces → Create codespace on main**.
 
    ![Screenshot of Create codespace button](docs/screenshot_codespaces_open.png)
@@ -40,13 +40,13 @@ This runs the same pre-configured environment locally inside a Docker container.
 1. Clone the repository:
 
    ```bash
-   git clone https://github.com/pamelafox/pycon2026-mcp-tutorial.git
+   git clone https://github.com/pamelafox/python-mcp-workshop.git
    ```
 
 2. Open the folder in VS Code:
 
    ```bash
-   code pycon2026-mcp-tutorial
+   code python-mcp-workshop
    ```
 
 3. When prompted "Reopen in Container", click **Reopen in Container**. (Or open the Command Palette and run **Dev Containers: Reopen in Container**.)
@@ -58,15 +58,16 @@ If you prefer to work without Docker or Codespaces, you can set up a local Pytho
 
 **Prerequisites:**
 
-- [uv](https://docs.astral.sh/uv/getting-started/installation/): Python package manager that can also download Python if you don't yet have it instaalled.
+- [uv](https://docs.astral.sh/uv/getting-started/installation/) (recommended): Python package manager that can also download Python if you don't yet have it installed. Alternatively, you can use Python 3.11 or later with `pip`.
+- [Node.js](https://nodejs.org/) 20 or later (optional): Needed to run `npx` for the MCP developer tools in Exercise 2.
 
 **Steps:**
 
 1. Clone (or download) the repository:
 
    ```bash
-   git clone https://github.com/pamelafox/pycon2026-mcp-tutorial.git
-   cd pycon2026-mcp-tutorial
+   git clone https://github.com/pamelafox/python-mcp-workshop.git
+   cd python-mcp-workshop
    ```
 
 2. Install dependencies:
@@ -75,13 +76,25 @@ If you prefer to work without Docker or Codespaces, you can set up a local Pytho
    uv sync
    ```
 
+   If you're not using uv, create a virtual environment and install the packages with pip instead:
+
+   ```bash
+   python -m venv .venv
+   source .venv/bin/activate  # On Windows: .venv\Scripts\activate
+   python -m pip install "fastmcp[apps]>=3.4,<4"
+   ```
+
+   Then throughout the workshop, drop `uv run` from commands. For example, run `python servers/store_server.py` instead of `uv run servers/store_server.py`, and `fastmcp run ...` instead of `uv run fastmcp run ...`.
+
 3. Open the folder in your editor of choice (VS Code, PyCharm, etc.). Once the editor loads, you're ready to move on to [Step 2](#step-2-set-up-a-coding-agent).
 
 ---
 
 ## Step 2: Set up a coding agent
 
-Set up **one** of the coding agents from instructions below, either [GitHub Copilot in VS Code / Codespaces](#option-a-github-copilot-in-vs-code--codespaces), [GitHub Copilot CLI](#option-b-github-copilot-cli), or [Claude Code](#option-c-claude-code). You are welcome to use another MCP-compatible coding agent if you have one installed, but agents vary in how fully they support MCP features, so you may encounter issues.
+Set up **one** of the coding agents from the instructions below: [GitHub Copilot in VS Code / Codespaces](#option-a-github-copilot-in-vs-code--codespaces), [GitHub Copilot CLI](#option-b-github-copilot-cli), [Claude Code](#option-c-claude-code), or [Codex CLI](#option-d-codex-cli). If you're using Codespaces, the first option requires no installation.
+
+You are welcome to use another MCP-compatible coding agent, like [Goose](https://block.github.io/goose/) or [Pi](https://pi.dev/), but agents vary in how fully they support MCP features, so you may encounter issues. The exercises show commands for the four agents above; for other agents, consult their documentation for adding MCP servers and skills.
 
 ### Option A: GitHub Copilot in VS Code / Codespaces
 
@@ -100,7 +113,7 @@ Set up **one** of the coding agents from instructions below, either [GitHub Copi
 
 ### Option B: GitHub Copilot CLI
 
-> You need a [GitHub Copilot subscription](https://github.com/features/copilot) for this option.
+> You need a [GitHub Copilot plan](https://github.com/features/copilot/plans) for this option. Copilot Free works.
 
 1. Install GitHub Copilot CLI by following the [installation guide](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli).
 2. Verify the installation:
@@ -124,6 +137,19 @@ Set up **one** of the coding agents from instructions below, either [GitHub Copi
 
 3. Move on to [Step 3](#step-3-use-a-public-mcp-server-no-auth)
 
+### Option D: Codex CLI
+
+> You need a ChatGPT plan or an OpenAI API key for this option. For more details on MCP in Codex, see the [Codex MCP docs](https://developers.openai.com/codex/mcp).
+
+1. Install Codex CLI by following the [installation guide](https://developers.openai.com/codex/cli).
+2. Verify the installation:
+
+   ```bash
+   codex
+   ```
+
+3. Move on to [Step 3](#step-3-use-a-public-mcp-server-no-auth)
+
 ---
 
 ## Step 3: Use a public MCP server (no auth)
@@ -136,7 +162,7 @@ Now connect your coding agent to a **public MCP server** that requires no authen
 | [DeepWiki](https://docs.devin.ai/work-with-devin/deepwiki-mcp) | `https://mcp.deepwiki.com/mcp` | GitHub repository documentation |
 | [French government](https://github.com/datagouv/datagouv-mcp) | `https://mcp.data.gouv.fr/mcp` | French government data |
 
-Follow the instructions for your agent, either [GitHub Copilot in VS Code](#github-copilot-in-vs-code--public-server), [GitHub Copilot CLI](#github-copilot-cli--public-server), or [Claude Code](#claude-code--public-server).
+Follow the instructions for your agent: [GitHub Copilot in VS Code](#github-copilot-in-vs-code--public-server), [GitHub Copilot CLI](#github-copilot-cli--public-server), [Claude Code](#claude-code--public-server), or [Codex CLI](#codex-cli--public-server).
 
 ### GitHub Copilot in VS Code — public server
 
@@ -204,11 +230,33 @@ Follow the instructions for your agent, either [GitHub Copilot in VS Code](#gith
    claude "What kind of GPUs are available for Azure Container Apps?"
    ```
 
+### Codex CLI — public server
+
+1. Add the server:
+
+   ```bash
+   codex mcp add mslearn --url https://learn.microsoft.com/api/mcp
+   ```
+
+2. Verify it was added:
+
+   ```bash
+   codex mcp list
+   ```
+
+3. Ask a question that can be answered by the MCP server:
+
+   ```bash
+   codex "What kind of GPUs are available for Azure Container Apps?"
+   ```
+
+> 🔒 **Adding an MCP server is a trust decision.** The server's tool descriptions and results go straight into your agent's context, and its tools may act on your behalf. Only add servers from sources you trust, and review tool calls before approving them.
+
 ---
 
-## Step 4: Use an authenticated MCP server
+## Step 4 (optional): Use an authenticated MCP server
 
-The goal of this step is to show you what it's like to use an MCP server that requires authentication via the MCP Auth (OAuth2) flow.
+If you have time, try out an MCP server that requires authentication via the MCP Auth (OAuth 2.1) flow. Many popular MCP servers, like GitHub's, require you to sign in so that they can act on your behalf.
 
 Our recommendation is to use the [Hugging Face MCP server](https://huggingface.co/mcp), as it is easy to create an account there if you don't yet have one, but you can also try other [remote servers that require OAuth](https://mcpservers.org/remote-mcp-servers). Just change the URL to match your selected server.
 
@@ -290,7 +338,7 @@ Our recommendation is to use the [Hugging Face MCP server](https://huggingface.c
 6. Ask a question that requires context from Hugging Face:
 
    ```text
-   What recent research papers are there about MCP?"
+   What recent research papers are there about MCP?
    ```
 
 ### Claude Code with authenticated server
@@ -328,5 +376,27 @@ Our recommendation is to use the [Hugging Face MCP server](https://huggingface.c
 6. Ask a question that requires the server to answer:
 
    ```text
-   What recent research papers are there about MCP?"
+   What recent research papers are there about MCP?
+   ```
+
+### Codex CLI with authenticated server
+
+1. Add the Hugging Face MCP server:
+
+   ```bash
+   codex mcp add huggingface --url 'https://huggingface.co/mcp?login'
+   ```
+
+2. Start the OAuth flow, which opens a browser:
+
+   ```bash
+   codex mcp login huggingface
+   ```
+
+3. If you are not yet logged into Hugging Face, login or sign-in on the page that pops up, then select **Authorize** on the consent screen.
+
+4. Ask a question that requires context from Hugging Face:
+
+   ```bash
+   codex "What recent research papers are there about MCP?"
    ```
