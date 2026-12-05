@@ -13,8 +13,6 @@ In this exercise, you'll build an MCP server from scratch using [FastMCP](https:
 - [Step 9: Test with MCP Inspector or MCPJam](#step-9-test-with-mcp-inspector-or-mcpjam)
 - [Take it further](#take-it-further)
 
-> 💡 Each step has a collapsed **Solution** you can expand if you get stuck. Try writing the code yourself first!
-
 ---
 
 ## Step 1: Create the server skeleton
@@ -90,18 +88,6 @@ async def list_products() -> # TODO: return type:
     # TODO: Return the inventory
 ```
 
-<details>
-<summary>Solution</summary>
-
-```python
-@mcp.tool
-async def list_products() -> dict:
-    """List all available products with their prices and stock levels."""
-    return INVENTORY
-```
-
-</details>
-
 ---
 
 ## Step 4: Add a tool to buy a product
@@ -128,28 +114,6 @@ Don't trust the LLM to always send sensible arguments! Make sure that:
 
 - The quantity must be at least 1. You can put that constraint right in the schema with Pydantic's `Field`: `Annotated[int, Field(description="...", ge=1)]`. FastMCP rejects invalid arguments before your function runs.
 - Unknown products and insufficient stock raise a `ToolError`, so the agent gets a clear error message that it can act on.
-
-<details>
-<summary>Solution</summary>
-
-```python
-@mcp.tool
-async def buy_product(
-    name: Annotated[str, "Name of the product to buy"],
-    quantity: Annotated[int, Field(description="Number of items to buy", ge=1)],
-) -> str:
-    """Buy a product from the store, reducing its inventory."""
-    if name not in INVENTORY:
-        raise ToolError(f"'{name}' is not available in the store.")
-    product = INVENTORY[name]
-    if product["quantity"] < quantity:
-        raise ToolError(f"Only {product['quantity']} units of '{name}' are in stock.")
-    product["quantity"] -= quantity
-    total = product["price"] * quantity
-    return f"Purchased {quantity}x {name} for ${total:.2f}. Remaining stock: {product['quantity']}."
-```
-
-</details>
 
 ---
 
@@ -256,18 +220,6 @@ Restart the server, then attach the resource in your agent, if it supports resou
 
 You can also read the resource from MCP Inspector or MCPJam in [Step 9](#step-9-test-with-mcp-inspector-or-mcpjam).
 
-<details>
-<summary>Solution</summary>
-
-```python
-@mcp.resource("store://inventory", mime_type="application/json")
-async def inventory_resource() -> dict:
-    """The store's full inventory, with prices and stock levels."""
-    return INVENTORY
-```
-
-</details>
-
 ---
 
 ## Step 8: Add a prompt
@@ -293,25 +245,6 @@ Restart the server, then invoke the prompt, if your agent supports prompts:
 - **Claude Code**: Type `/mcp__product-store__recommend_products` followed by the arguments, like `/mcp__product-store__recommend_products "a birthday party" 25`.
 
 The agent should call `list_products` and then make recommendations within the budget.
-
-<details>
-<summary>Solution</summary>
-
-```python
-@mcp.prompt
-def recommend_products(
-    occasion: Annotated[str, "What the products are for, like 'a birthday party'"],
-    budget: Annotated[float, "Maximum amount to spend, in dollars"],
-) -> str:
-    """Get product recommendations for an occasion, within a budget."""
-    return (
-        f"I'm shopping for {occasion} and can spend at most ${budget:.2f}. "
-        "Use the list_products tool to see what's in stock, then recommend a combination of products "
-        "that fits my budget. Show the price of each item and the total."
-    )
-```
-
-</details>
 
 ---
 

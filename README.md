@@ -36,8 +36,6 @@ The workshop is aimed at Python developers who are curious about building tools 
 | Agent skills (Exercise 4) | 25 min |
 | Next steps: deployment, security, and further learning | 10 min |
 
-If you fall behind, the [solutions](solutions/) folder has a catch-up file for each exercise.
-
 ## Example server
 
 The [expenses tracker server](servers/expenses_tracker.py) is a complete example that combines tools, a resource, a prompt, elicitation, and an MCP App. Run it with:
