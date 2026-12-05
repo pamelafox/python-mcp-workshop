@@ -213,7 +213,10 @@ async def inventory_resource() -> dict:
 
 Restart the server, then attach the resource in your agent, if it supports resources:
 
-- **VS Code**: In the chat, select **Add Context** (📎) → **MCP Resources**, then select the inventory resource. Ask "Which product has the lowest stock?"
+- **VS Code**: Select the **+** (Add Context) button in the bottom left of the chat input, select **MCP Resources**, then select the inventory resource. Ask "Which product has the lowest stock?"
+
+  <img src="docs/screenshot_vscode_add_context.png" alt="Screenshot of the chat input with the + (Add Context) button in the bottom left" width="350">
+
 - **Claude Code**: Type `@product-store:` to pick the resource, then ask "Which product has the lowest stock?"
 
 You can also read the resource from MCP Inspector or MCPJam in [Step 8](#step-8-test-with-mcp-inspector-or-mcpjam).
