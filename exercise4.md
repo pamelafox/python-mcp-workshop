@@ -169,7 +169,6 @@ Skills can bundle supporting files that the agent loads only when it needs them.
 Now make the skill your own. Pick one or more of these changes, then test the skill again in a new chat:
 
 - **Fit your theme.** Rewrite the description and workflow for your store. A bookshop could have a `book-club-planner` skill, and a coffee roaster could have an `office-coffee-planner` skill.
-- **Use your resource or prompt.** Point the skill at the `store://inventory` resource or the `recommend_products` prompt from the Exercise 2 bonus, if your agent supports them.
 - **Ask the agent to write a skill.** Agents are good at writing skills! Try a prompt like:
 
   ```text

@@ -1218,7 +1218,7 @@ async def get_expenses_data():
 					</code></pre>
 					<p style="font-size: 0.72em; margin: 14px 0 0;">🔗 Full example: <a target="_blank" href="https://github.com/pamelafox/python-mcp-workshop/blob/main/servers/expenses_tracker.py"><code>expenses_tracker.py</code></a></p>
 					<aside class="notes">
-						Resources expose read-only context that a host can attach to the model. Unlike tools, resources are selected as context rather than called as actions.
+						Resources expose read-only data at a URI. Unlike tools, the agent doesn't call them; the host reads them. Some agents let users attach resources as context, and MCP Apps load their data and UIs from resources. GitHub Copilot in VS Code doesn't support attaching resources, so attendees will verify theirs with MCP Inspector.
 						Demo: To select the resource in VS Code, use the <strong>Add Context...</strong> button in chat.<
 					</aside>
 				</section>

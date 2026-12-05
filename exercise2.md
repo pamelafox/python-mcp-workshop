@@ -200,7 +200,7 @@ Once the agent can list products, ask it to buy something. Then try to break it:
 
 ## Step 7: Add a resource
 
-A **resource** is read-only data that the server exposes at a URI. Unlike tools, resources are usually selected by the *user* (or the app) to attach as context, rather than called by the agent.
+A **resource** is read-only data that the server exposes at a URI. Unlike tools, resources aren't called by the agent. Instead, the host application reads them: some agents let users attach resources as context, and MCP Apps load their data and UIs from resources, as you'll see in Exercise 3.
 
 Add a resource that exposes the full inventory at the URI `store://inventory`:
 
@@ -211,15 +211,10 @@ async def inventory_resource() -> dict:
     # TODO: Return the inventory
 ```
 
-Restart the server, then attach the resource in your agent, if it supports resources:
+Restart the server, then check the resource:
 
-- **VS Code**: Select the **+** (Add Context) button in the bottom left of the chat input, select **MCP Resources**, then select the inventory resource. Ask "Which product has the lowest stock?"
-
-  <img src="docs/screenshot_vscode_add_context.png" alt="Screenshot of the chat input with the + (Add Context) button in the bottom left" width="350">
-
+- **GitHub Copilot in VS Code**: Copilot doesn't let you attach MCP resources directly, so read the resource with MCP Inspector or MCPJam in [Step 8](#step-8-test-with-mcp-inspector-or-mcpjam).
 - **Claude Code**: Type `@product-store:` to pick the resource, then ask "Which product has the lowest stock?"
-
-You can also read the resource from MCP Inspector or MCPJam in [Step 8](#step-8-test-with-mcp-inspector-or-mcpjam).
 
 ---
 
@@ -296,12 +291,15 @@ def recommend_products(
     # and recommend a combination for the occasion that fits in the budget.
 ```
 
-Restart the server, then invoke the prompt, if your agent supports prompts:
+Restart the server, then try the prompt:
 
-- **VS Code**: Type `/mcp.product-store.recommend_products` in the chat, then fill in the arguments.
-- **Claude Code**: Type `/mcp__product-store__recommend_products` followed by the arguments, like `/mcp__product-store__recommend_products "a birthday party" 25`.
+- **GitHub Copilot in VS Code**: Copilot doesn't support MCP prompts, so try the prompt with the Inspector CLI:
 
-The agent should call `list_products` and then make recommendations within the budget.
+  ```bash
+  npx @modelcontextprotocol/inspector --cli http://localhost:8420/mcp --transport http --method prompts/get --prompt-name recommend_products --prompt-args "occasion=a birthday party" budget=25
+  ```
+
+- **Claude Code**: Type `/mcp__product-store__recommend_products` followed by the arguments, like `/mcp__product-store__recommend_products "a birthday party" 25`. The agent should call `list_products` and then make recommendations within the budget.
 
 ---
 
