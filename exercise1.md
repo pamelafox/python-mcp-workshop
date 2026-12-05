@@ -153,12 +153,12 @@ Follow the instructions for your agent: [GitHub Copilot in VS Code](#github-copi
 
 ### GitHub Copilot in VS Code — public server
 
-1. Open (or create) the file `.vscode/mcp.json` in your workspace and make sure it contains a server configuration pointed at the Microsoft Learn MCP server URL:
+1. Open the file `.mcp.json` in the root of the repository, and make sure it contains a server configuration pointed at the Microsoft Learn MCP server URL:
 
 
    ```json
    {
-     "servers": {
+     "mcpServers": {
        "mslearn": {
          "type": "http",
          "url": "https://learn.microsoft.com/api/mcp"
@@ -241,11 +241,11 @@ Our recommendation is to use the [Hugging Face MCP server](https://huggingface.c
 
 ### GitHub Copilot in VS Code with authenticated server
 
-1. Make sure that `.vscode/mcp.json` contains a server configuration pointed at the Hugging Face MCP server URL:
+1. Make sure that `.mcp.json` contains a server configuration pointed at the Hugging Face MCP server URL:
 
     ```json
     {
-       "servers": {
+       "mcpServers": {
           "huggingface": {
              "type": "http",
              "url": "https://huggingface.co/mcp?login"

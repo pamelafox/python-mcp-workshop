@@ -955,9 +955,9 @@
 							<h4>1. Add MCP servers</h4>
 							<p>Install from Extensions:</p>
 							<img class="client-shot" src="screenshot_vscode_mcpextensions2.png" alt="VS Code extensions marketplace search results for MCP servers" style="width: 68%; margin: 0 0 0.7em 0;">
-							<p>Or configure <code>.vscode/mcp.json</code> file:</p>
+							<p>Or configure <code>.mcp.json</code> file:</p>
 								<pre style="width: 95%; padding: 8px 10px; background: rgba(255, 219, 136, 0.28);"><code class="language-json" style="font-size: 0.9em; line-height: 1.2;">{
-  "servers": {
+  "mcpServers": {
     "mslearn": {
       "type": "http",
       "url": "https://learn.microsoft.com/api/mcp"
@@ -972,7 +972,7 @@
 						</div>
 					</div>
 					<aside class="notes">
-						Demo this live in VS Code. Show both ways to add an MCP server: install one from Extensions, then point out the <code>.vscode/mcp.json</code> configuration option. After that, open Copilot Chat and show the MCP tools available with approval prompts/results.
+						Demo this live in VS Code. Show both ways to add an MCP server: install one from Extensions, then point out the <code>.mcp.json</code> configuration option. After that, open Copilot Chat and show the MCP tools available with approval prompts/results.
 					</aside>
 				</section>
 
@@ -1020,7 +1020,7 @@ Here are the first 12 results.
 							<tr><th style="width: 22%;">Agent</th><th>Add a remote (HTTP) MCP server</th></tr>
 						</thead>
 						<tbody>
-							<tr><td><strong>VS Code + Copilot</strong></td><td><code>.vscode/mcp.json</code> with <code>"type": "http"</code> and a <code>"url"</code></td></tr>
+							<tr><td><strong>VS Code + Copilot</strong></td><td><code>.mcp.json</code> with <code>"type": "http"</code> and a <code>"url"</code></td></tr>
 							<tr><td><strong>Claude Code</strong></td><td><code>claude mcp add --transport http mslearn URL</code></td></tr>
 							<tr><td><strong>Codex</strong></td><td><code>codex mcp add mslearn --url URL</code></td></tr>
 							<tr><td><strong>Goose, Pi, ...</strong></td><td>See the agent's docs for "remote" or "Streamable HTTP" servers</td></tr>

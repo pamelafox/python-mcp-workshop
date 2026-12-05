@@ -141,11 +141,11 @@ With the server running, add it to your coding agent from Exercise 1.
 
 ### GitHub Copilot in VS Code
 
-1. Add the server to `.vscode/mcp.json`, alongside any servers from Exercise 1:
+1. Add the server to `.mcp.json`, alongside any servers from Exercise 1:
 
     ```json
     {
-      "servers": {
+      "mcpServers": {
         "product-store": {
           "type": "http",
           "url": "http://localhost:8420/mcp"
