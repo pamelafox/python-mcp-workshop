@@ -177,7 +177,7 @@ Follow the instructions for your agent: [GitHub Copilot in VS Code](#github-copi
    What tools do you have from the mslearn MCP server?
    ```
 
-   Copilot should list tools like `microsoft_docs_search` and `microsoft_docs_fetch`.
+   Copilot should describe tools for searching the documentation, fetching documentation pages, and searching code samples.
 
 4. Ask a question that requires context from Microsoft Learn documentation:
 
