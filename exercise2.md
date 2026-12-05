@@ -196,7 +196,7 @@ With the server running, add it to your coding agent from Exercise 1.
 
 3. Confirm that Copilot can see your tools by asking "What tools do you have from the product-store MCP server?" It should describe tools for listing and buying products.
 
-4. Try a prompt like "What products are available in the store?" Make sure that Copilot uses the MCP server to answer the question, **not** the local file. If you don't see an MCP tool call, close the `store_server.py` file and start a new chat so that Copilot doesn't base its answer off the file itself.
+4. Try a prompt like "What products are available in the store?" Make sure that Copilot uses the MCP server to answer the question, **not** the local file. If you don't see an MCP tool call, close the `store_server.py` file and start a new chat so that Copilot doesn't base its answer off the file itself. When Copilot asks for permission to run a tool, select **Allow in this Session**, like you did in Exercise 1.
 
 ### Claude Code
 

@@ -185,6 +185,10 @@ Follow the instructions for your agent: [GitHub Copilot in VS Code](#github-copi
    What kind of GPUs are available for Azure Container Apps?
    ```
 
+5. When Copilot asks for permission to run an MCP tool, select the arrow next to **Allow Once**, then select **Allow in this Session**. Copilot then runs that tool without asking again for the rest of the chat session.
+
+   ![Screenshot of the tool confirmation with the Allow in this Session option](docs/screenshot_vscode_allow_session.png)
+
 ### Claude Code — public server
 
 1. Add the server:
