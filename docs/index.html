@@ -1021,14 +1021,13 @@ Here are the first 12 results.
 						</thead>
 						<tbody>
 							<tr><td><strong>VS Code + Copilot</strong></td><td><code>.vscode/mcp.json</code> with <code>"type": "http"</code> and a <code>"url"</code></td></tr>
-							<tr><td><strong>Copilot CLI</strong></td><td><code>copilot mcp add --transport http mslearn URL</code></td></tr>
 							<tr><td><strong>Claude Code</strong></td><td><code>claude mcp add --transport http mslearn URL</code></td></tr>
 							<tr><td><strong>Codex</strong></td><td><code>codex mcp add mslearn --url URL</code></td></tr>
 							<tr><td><strong>Goose, Pi, ...</strong></td><td>See the agent's docs for "remote" or "Streamable HTTP" servers</td></tr>
 						</tbody>
 					</table>
 					<aside class="notes">
-						The workshop exercises include instructions for GitHub Copilot in VS Code, Copilot CLI, Claude Code, and Codex. Other agents work too, but MCP feature support varies, especially for newer features like MCP Apps and elicitation.
+						The workshop exercises include instructions for GitHub Copilot in VS Code, Claude Code, and Codex. Other agents work too, but MCP feature support varies, especially for newer features like MCP Apps and elicitation.
 					</aside>
 				</section>
 
@@ -1706,7 +1705,7 @@ mcp.add_provider(SkillCatalogProvider([planner]))
 							</ul>
 						</div>
 					</div>
-					<p class="muted" style="margin-top: 16px; font-size: 0.66em;">Try it: Copilot CLI, or VS Code 1.147+ with <code style="font-size: 0.8em;">chat.agentHost.mcpSkills.enabled</code>. Other agents: <a target="_blank" href="https://caniuse.dev/">caniuse.dev</a></p>
+					<p class="muted" style="margin-top: 16px; font-size: 0.66em;">Try it: VS Code 1.147+ with <code style="font-size: 0.8em;">chat.agentHost.mcpSkills.enabled</code>. Other agents: <a target="_blank" href="https://caniuse.dev/">caniuse.dev</a></p>
 					<aside class="notes">
 						Skills served over MCP use the same connection, auth, and trust model as the server's tools, and update the moment you deploy the server. The client still uses progressive disclosure: skills/list only returns names, descriptions, and a file manifest with digests, and the agent reads SKILL.md and supporting files as resources only when it needs them. In VS Code, the server's skills show up as slash commands. Blog post: Skills over MCP are now available in VS Code.
 					</aside>
@@ -1750,7 +1749,7 @@ my-plugin/
 							<tr><td><strong>Install</strong></td><td>Commit it, or <code>gh skill install</code> / <code>npx skills add</code></td><td>The agent's plugin install command or marketplace</td><td>Connect to the server</td></tr>
 							<tr><td><strong>Updates</strong></td><td>Users pull or reinstall</td><td>Users update the plugin</td><td>Everyone gets the new version when you deploy</td></tr>
 							<tr><td><strong>MCP tools?</strong></td><td>Uses whatever servers the user has set up</td><td>Bundles the servers it needs</td><td>Tools and skills share one server and sign-in</td></tr>
-							<tr><td><strong>Support</strong></td><td>Nearly every coding agent</td><td>Clients implementing <a target="_blank" href="https://agent-plugins.org/">Agent Plugins</a> 1.0</td><td>Newest: Copilot CLI and VS Code, more coming</td></tr>
+							<tr><td><strong>Support</strong></td><td>Nearly every coding agent</td><td>Clients implementing <a target="_blank" href="https://agent-plugins.org/">Agent Plugins</a> 1.0</td><td>Newest: VS Code 1.147+, more coming</td></tr>
 							<tr><td><strong>Best for</strong></td><td>Project conventions, personal workflows</td><td>Distributing a toolkit across agents</td><td>Teaching agents to use your server's tools</td></tr>
 						</tbody>
 					</table>

@@ -198,20 +198,6 @@ With the server running, add it to your coding agent from Exercise 1.
 
 4. Try a prompt like "What products are available in the store?" Make sure that Copilot uses the MCP server to answer the question, **not** the local file. If you don't see an MCP tool call, close the `store_server.py` file and start a new chat so that Copilot doesn't base its answer off the file itself.
 
-### GitHub Copilot CLI
-
-1. Add the MCP server:
-
-   ```bash
-   copilot mcp add --transport http product-store http://localhost:8420/mcp
-   ```
-
-2. Try a prompt like:
-
-   ```bash
-   copilot -i "What products are available in the store?"
-   ```
-
 ### Claude Code
 
 1. Add the MCP server:

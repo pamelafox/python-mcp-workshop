@@ -42,7 +42,7 @@ Project skills live in a folder of your repository. The folder depends on your a
 
 | Agent | Project skills folder |
 | --- | --- |
-| GitHub Copilot (VS Code, CLI) | `.agents/skills/`, `.github/skills/`, or `.claude/skills/` |
+| GitHub Copilot in VS Code | `.agents/skills/`, `.github/skills/`, or `.claude/skills/` |
 | Codex | `.agents/skills/` |
 | Claude Code | `.claude/skills/` |
 | Other agents | Usually `.agents/skills/`; check your agent's documentation |
@@ -91,12 +91,11 @@ Notice how the skill is written:
 
 ## Step 3: Try out the skill
 
-Start a **new** chat or session so that your agent discovers the new skill. In Copilot CLI, you can instead run `/skills reload`.
+Start a **new** chat or session so that your agent discovers the new skill.
 
 1. Check that your agent found the skill:
 
    - **GitHub Copilot in VS Code**: Type `/` in the chat, and look for `event-shopping-planner` in the list.
-   - **GitHub Copilot CLI**: Run `/skills list`.
    - **Claude Code**: Type `/` and look for `event-shopping-planner`.
    - **Codex**: Type `$` and look for `event-shopping-planner`.
 
@@ -185,7 +184,22 @@ Now make the skill your own. Pick one or more of these changes, then test the sk
 
 So far, your skill is a standalone folder, so only people with a copy of this repository get it. A skill can also be served by the MCP server itself, using the MCP [skills extension](https://modelcontextprotocol.io/seps/2640-skills-extension). Then everyone who connects to your server gets the skill, and they get updates as soon as you redeploy the server.
 
-> 🪧 **Agent support:** Skills over MCP is a brand-new feature. GitHub Copilot CLI and VS Code 1.147+ support it. In VS Code, enable the `chat.agentHost.mcpSkills.enabled` setting, and add the server to `~/.copilot/mcp-config.json`, which is where `copilot mcp add` saves servers. Check [caniuse.dev](https://caniuse.dev/) for other agents.
+> 🪧 **Agent support:** Skills over MCP is a brand-new feature, supported in VS Code 1.147+. Check [caniuse.dev](https://caniuse.dev/) for other agents. To try it in VS Code:
+>
+> 1. Enable the `chat.agentHost.mcpSkills.enabled` setting.
+> 2. Add the store server to `~/.copilot/mcp-config.json`:
+>
+>    ```json
+>    {
+>      "mcpServers": {
+>        "product-store": {
+>          "type": "http",
+>          "url": "http://localhost:8420/mcp",
+>          "tools": ["*"]
+>        }
+>      }
+>    }
+>    ```
 
 1. Move the skill folder next to your server, so that your agent doesn't also load it from `.agents/skills/`:
 

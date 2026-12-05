@@ -92,9 +92,9 @@ If you prefer to work without Docker or Codespaces, you can set up a local Pytho
 
 ## Step 2: Set up a coding agent
 
-Set up **one** of the coding agents from the instructions below: [GitHub Copilot in VS Code / Codespaces](#option-a-github-copilot-in-vs-code--codespaces), [GitHub Copilot CLI](#option-b-github-copilot-cli), [Claude Code](#option-c-claude-code), or [Codex CLI](#option-d-codex-cli). If you're using Codespaces, the first option requires no installation.
+Set up **one** of the coding agents from the instructions below: [GitHub Copilot in VS Code / Codespaces](#option-a-github-copilot-in-vs-code--codespaces), [Claude Code](#option-b-claude-code), or [Codex CLI](#option-c-codex-cli). If you're using Codespaces, the first option requires no installation.
 
-You are welcome to use another MCP-compatible coding agent, like [Goose](https://block.github.io/goose/) or [Pi](https://pi.dev/), but agents vary in how fully they support MCP features, so you may encounter issues. The exercises show commands for the four agents above; for other agents, consult their documentation for adding MCP servers and skills.
+You are welcome to use another MCP-compatible coding agent, like [Goose](https://block.github.io/goose/) or [Pi](https://pi.dev/), but agents vary in how fully they support MCP features, so you may encounter issues. The exercises show commands for the three agents above; for other agents, consult their documentation for adding MCP servers and skills.
 
 ### Option A: GitHub Copilot in VS Code / Codespaces
 
@@ -111,20 +111,7 @@ You are welcome to use another MCP-compatible coding agent, like [Goose](https:/
 3. Send a test message "Hello" to confirm the agent is working.
 4. Move on to [Step 3](#step-3-use-a-public-mcp-server-no-auth)
 
-### Option B: GitHub Copilot CLI
-
-> You need a [GitHub Copilot plan](https://github.com/features/copilot/plans) for this option. Copilot Free works.
-
-1. Install GitHub Copilot CLI by following the [installation guide](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli).
-2. Verify the installation:
-
-   ```bash
-   copilot
-   ```
-
-3. Move on to [Step 3](#step-3-use-a-public-mcp-server-no-auth)
-
-### Option C: Claude Code
+### Option B: Claude Code
 
 > You need a [Claude Code](https://code.claude.com/) subscription for this option. For more details on MCP in Claude Code, see the [Claude Code MCP docs](https://code.claude.com/docs/en/mcp).
 
@@ -137,7 +124,7 @@ You are welcome to use another MCP-compatible coding agent, like [Goose](https:/
 
 3. Move on to [Step 3](#step-3-use-a-public-mcp-server-no-auth)
 
-### Option D: Codex CLI
+### Option C: Codex CLI
 
 > You need a ChatGPT plan or an OpenAI API key for this option. For more details on MCP in Codex, see the [Codex MCP docs](https://developers.openai.com/codex/mcp).
 
@@ -162,7 +149,7 @@ Now connect your coding agent to a **public MCP server** that requires no authen
 | [DeepWiki](https://docs.devin.ai/work-with-devin/deepwiki-mcp) | `https://mcp.deepwiki.com/mcp` | GitHub repository documentation |
 | [French government](https://github.com/datagouv/datagouv-mcp) | `https://mcp.data.gouv.fr/mcp` | French government data |
 
-Follow the instructions for your agent: [GitHub Copilot in VS Code](#github-copilot-in-vs-code--public-server), [GitHub Copilot CLI](#github-copilot-cli--public-server), [Claude Code](#claude-code--public-server), or [Codex CLI](#codex-cli--public-server).
+Follow the instructions for your agent: [GitHub Copilot in VS Code](#github-copilot-in-vs-code--public-server), [Claude Code](#claude-code--public-server), or [Codex CLI](#codex-cli--public-server).
 
 ### GitHub Copilot in VS Code — public server
 
@@ -194,20 +181,6 @@ Follow the instructions for your agent: [GitHub Copilot in VS Code](#github-copi
 
    ```text
    What kind of GPUs are available for Azure Container Apps?
-   ```
-
-### GitHub Copilot CLI — public server
-
-1. Add the MCP server using the CLI:
-
-   ```bash
-   copilot mcp add --transport http mslearn https://learn.microsoft.com/api/mcp
-   ```
-
-2. Ask a question that can be answered by the MCP server:
-
-   ```bash
-   copilot -i "What kind of GPUs are available for Azure Container Apps?"
    ```
 
 ### Claude Code — public server
@@ -312,34 +285,6 @@ Our recommendation is to use the [Hugging Face MCP server](https://huggingface.c
     ```text
     What recent research papers are there about MCP?
     ```
-
-### GitHub Copilot CLI with authenticated server
-
-1. Add the Hugging Face MCP server using the CLI:
-
-   ```bash
-   copilot mcp add --transport http huggingface 'https://huggingface.co/mcp?login'
-   ```
-
-2. Open Copilot CLI with `copilot`. It should immediately pop open the Hugging Face authorization flow in a browser.
-
-3. If you are not yet logged into Hugging Face, login or sign-in on the page that pops up.
-
-   ![Screenshot of Hugging Face login](docs/screenshot_claudecode_hf_login.png)
-
-4. Select **Authorize** on the Hugging Face consent screen.
-
-   ![Screenshot of Copilot CLI consent screen](docs/screenshot_copilotcli_hf_consent_screen.png)
-
-5. Back inside the Copilot CLI, run `/mcp` and you should see that the Hugging Face server is authenticated:
-
-   ![Screenshot of MCP server listing in Copilot CLI](docs/screenshot_copilotcli_hf_mcplist.png)
-
-6. Ask a question that requires context from Hugging Face:
-
-   ```text
-   What recent research papers are there about MCP?
-   ```
 
 ### Claude Code with authenticated server
 
