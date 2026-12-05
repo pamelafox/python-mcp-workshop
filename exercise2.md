@@ -1,6 +1,6 @@
 # Exercise 2: Build your own MCP server
 
-In this exercise, you'll build an MCP server from scratch using [FastMCP](https://gofastmcp.com/). You'll create your own **store** server — selling whatever products you want — with tools for browsing and buying, and a resource. Then you'll test it with your coding agent and MCP developer tools.
+In this exercise, you'll build an MCP server from scratch using [FastMCP](https://gofastmcp.com/). You'll create your own **store** server — selling whatever products you want — with tools for browsing and buying. Then you'll test it with your coding agent and MCP developer tools.
 
 - [Step 1: Create the server skeleton](#step-1-create-the-server-skeleton)
 - [Step 2: Design your inventory](#step-2-design-your-inventory)
@@ -8,9 +8,7 @@ In this exercise, you'll build an MCP server from scratch using [FastMCP](https:
 - [Step 4: Add a tool to buy a product](#step-4-add-a-tool-to-buy-a-product)
 - [Step 5: Run the server over HTTP](#step-5-run-the-server-over-http)
 - [Step 6: Test with your coding agent](#step-6-test-with-your-coding-agent)
-- [Step 7: Add a resource](#step-7-add-a-resource)
-- [Step 8: Test with MCP Inspector or MCPJam](#step-8-test-with-mcp-inspector-or-mcpjam)
-- [Bonus: Add a prompt](#bonus-add-a-prompt)
+- [Step 7: Test with MCP Inspector or MCPJam](#step-7-test-with-mcp-inspector-or-mcpjam)
 - [Take it further](#take-it-further)
 
 ---
@@ -38,7 +36,7 @@ INVENTORY = {
     # TODO: Add your products here (Step 2)
 }
 
-# TODO: Add your tools and resource here (Steps 3, 4, and 7)
+# TODO: Add your tools here (Steps 3 and 4)
 
 
 if __name__ == "__main__":
@@ -198,27 +196,7 @@ Once the agent can list products, ask it to buy something. Then try to break it:
 
 ---
 
-## Step 7: Add a resource
-
-A **resource** is read-only data that the server exposes at a URI. Unlike tools, resources aren't called by the agent. Instead, the host application reads them: some agents let users attach resources as context, and MCP Apps load their data and UIs from resources, as you'll see in Exercise 3.
-
-Add a resource that exposes the full inventory at the URI `store://inventory`:
-
-```python
-@mcp.resource("store://inventory", mime_type="application/json")
-async def inventory_resource() -> dict:
-    """The store's full inventory, with prices and stock levels."""
-    # TODO: Return the inventory
-```
-
-Restart the server, then check the resource:
-
-- **GitHub Copilot in VS Code**: Copilot doesn't let you attach MCP resources directly, so read the resource with MCP Inspector or MCPJam in [Step 8](#step-8-test-with-mcp-inspector-or-mcpjam).
-- **Claude Code**: Type `@product-store:` to pick the resource, then ask "Which product has the lowest stock?"
-
----
-
-## Step 8: Test with MCP Inspector or MCPJam
+## Step 7: Test with MCP Inspector or MCPJam
 
 Developer tools let you test your server directly, without an LLM deciding what to call. A good debugging loop is: server logs first, then a developer tool, and finally a coding agent.
 
@@ -236,7 +214,6 @@ Developer tools let you test your server directly, without an LLM deciding what 
 
 2. In the Inspector UI, connect to `http://localhost:8420/mcp` using the "Streamable HTTP" transport.
 3. Click **Tools** to see your `list_products` and `buy_product` tools. Click a tool, fill in any arguments, and run it to see the result. Try a quantity of `0` to see the validation error.
-4. Click **Resources** to read your inventory resource.
 
 ### Inspector CLI (works in Codespaces)
 
@@ -248,10 +225,6 @@ npx @modelcontextprotocol/inspector --cli http://localhost:8420/mcp --transport 
 
 ```bash
 npx @modelcontextprotocol/inspector --cli http://localhost:8420/mcp --transport http --method tools/call --tool-name buy_product --tool-arg name=Croissant quantity=2
-```
-
-```bash
-npx @modelcontextprotocol/inspector --cli http://localhost:8420/mcp --transport http --method resources/read --uri store://inventory
 ```
 
 Replace `Croissant` with a product from your own store.
@@ -274,40 +247,11 @@ Replace `Croissant` with a product from your own store.
 
 ---
 
-## Bonus: Add a prompt
-
-Prompts are the least commonly used MCP feature, but if you have extra time, try adding one. A **prompt** is a reusable, parameterized message template. Users invoke prompts explicitly, typically as slash commands, and the server returns text that gets sent to the agent.
-
-Add a prompt that asks the agent for product recommendations for an occasion and budget:
-
-```python
-@mcp.prompt
-def recommend_products(
-    occasion: Annotated[str, "What the products are for, like 'a birthday party'"],
-    budget: Annotated[float, "Maximum amount to spend, in dollars"],
-) -> str:
-    """Get product recommendations for an occasion, within a budget."""
-    # TODO: Return a prompt that asks the agent to look up the products
-    # and recommend a combination for the occasion that fits in the budget.
-```
-
-Restart the server, then try the prompt:
-
-- **GitHub Copilot in VS Code**: Copilot doesn't support MCP prompts, so try the prompt with the Inspector CLI:
-
-  ```bash
-  npx @modelcontextprotocol/inspector --cli http://localhost:8420/mcp --transport http --method prompts/get --prompt-name recommend_products --prompt-args "occasion=a birthday party" budget=25
-  ```
-
-- **Claude Code**: Type `/mcp__product-store__recommend_products` followed by the arguments, like `/mcp__product-store__recommend_products "a birthday party" 25`. The agent should call `list_products` and then make recommendations within the budget.
-
----
-
 ## Take it further
 
 If you finish early, try adding:
 
 - A `search_products` tool that filters by keyword or maximum price
 - A `restock_product` tool, with a [tool annotation](https://gofastmcp.com/servers/tools#mcp-annotations) hint that it modifies data
-- A [resource template](https://gofastmcp.com/servers/resources#resource-templates) like `store://products/{name}` that returns a single product
+- A [resource](https://gofastmcp.com/servers/resources) or a [prompt](https://gofastmcp.com/servers/prompts). Most agents rarely use them directly, but MCP Apps load their UIs from resources, as you'll see in Exercise 3.
 - Run the server over the stdio transport, where the agent starts the server as a subprocess: configure your agent to run `uv run fastmcp run servers/store_server.py`

@@ -42,25 +42,6 @@ async def buy_product(
     return f"Purchased {quantity}x {name} for ${total:.2f}. Remaining stock: {product['quantity']}."
 
 
-@mcp.resource("store://inventory", mime_type="application/json")
-async def inventory_resource() -> dict:
-    """The store's full inventory, with prices and stock levels."""
-    return INVENTORY
-
-
-@mcp.prompt
-def recommend_products(
-    occasion: Annotated[str, "What the products are for, like 'a birthday party'"],
-    budget: Annotated[float, "Maximum amount to spend, in dollars"],
-) -> str:
-    """Get product recommendations for an occasion, within a budget."""
-    return (
-        f"I'm shopping for {occasion} and can spend at most ${budget:.2f}. "
-        "Use the list_products tool to see what's in stock, then recommend a combination of products "
-        "that fits my budget. Show the price of each item and the total."
-    )
-
-
 if __name__ == "__main__":
     logger.info("Store MCP server starting (HTTP mode on port 8420)")
     mcp.run(transport="http", host="127.0.0.1", port=8420)
