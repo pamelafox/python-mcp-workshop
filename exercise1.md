@@ -81,7 +81,7 @@ If you prefer to work without Docker or Codespaces, you can set up a local Pytho
    ```bash
    python -m venv .venv
    source .venv/bin/activate  # On Windows: .venv\Scripts\activate
-   python -m pip install "fastmcp[apps]>=3.4,<4"
+   python -m pip install "fastmcp[apps]>=4.2"
    ```
 
    Then throughout the workshop, drop `uv run` from commands. For example, run `python servers/store_server.py` instead of `uv run servers/store_server.py`, and `fastmcp run ...` instead of `uv run fastmcp run ...`.

@@ -1,6 +1,6 @@
 {
   "name": "Python MCP Workshop",
-  "image": "mcr.microsoft.com/devcontainers/python:3-3.13-bookworm",
+  "image": "mcr.microsoft.com/devcontainers/python:3-3.14-bookworm",
   "features": {
     "ghcr.io/va-h/devcontainers-features/uv:1": {},
     "ghcr.io/devcontainers/features/node:2": {

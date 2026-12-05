@@ -64,23 +64,43 @@ Behind the scenes, the tool's metadata points at a `ui://` resource containing t
 
 ## Step 2: Purchase confirmation with elicitation
 
-Right now, the agent can spend your money without asking! Instead of buying immediately, have the server ask the user to confirm the purchase. This uses [elicitation](https://gofastmcp.com/servers/elicitation), a way for the server to request structured input from the user in the middle of a tool call.
+Right now, the agent can spend your money without asking! Instead of buying immediately, have the server ask the user to confirm the purchase. This uses [elicitation](https://gofastmcp.com/servers/elicitation), a way for the server to request structured input from the user while handling a tool call.
+
+In the current version of MCP (2026-07-28), the server can't pause in the middle of a tool call to send the user a question. Instead, elicitation takes multiple round trips:
+
+1. The agent calls `buy_product`. Instead of a normal result, the tool returns an `InputRequiredResult` that describes the form to show the user.
+2. The agent's host shows the form to the user, and collects their answer.
+3. The agent calls `buy_product` again, with the same arguments plus the user's answer. The tool runs again from the top, reads the answer from `ctx.input_responses`, and completes (or cancels) the purchase.
+
+Because every round is an ordinary request, this works even when a server is stateless or runs on several machines.
 
 Add these imports at the top of your file:
 
 ```python
 from fastmcp import Context
-from pydantic import BaseModel
+from mcp.types import ElicitRequest, ElicitRequestFormParams, InputRequiredResult
 ```
 
-Define a response model for the confirmation form:
+Add a function that builds the confirmation request. The `requested_schema` is a JSON schema describing the form fields, which the host renders as a form:
 
 ```python
-class PurchaseConfirmation(BaseModel):
-    confirm: bool = Field(title="Confirm purchase", description="Approve this transaction?")
+def ask_to_confirm(message: str) -> InputRequiredResult:
+    """Build a request for the client to ask the user to confirm an action."""
+    form = ElicitRequestFormParams(
+        message=message,
+        requested_schema={
+            "type": "object",
+            "properties": {"confirm": {"type": "boolean", "title": "Confirm purchase"}},
+            "required": ["confirm"],
+        },
+    )
+    return InputRequiredResult(
+        result_type="input_required",
+        input_requests={"confirm": ElicitRequest(method="elicitation/create", params=form)},
+    )
 ```
 
-Then modify `buy_product` to accept a `ctx: Context` parameter, and ask for confirmation before completing the purchase. FastMCP fills in `ctx` automatically, and it doesn't show up in the tool's schema.
+Then modify `buy_product` to accept a `ctx: Context` parameter, and to ask for confirmation before completing the purchase. FastMCP fills in `ctx` automatically, and it doesn't show up in the tool's schema.
 
 ```python
 @mcp.tool
@@ -88,7 +108,7 @@ async def buy_product(
     name: Annotated[str, "Name of the product to buy"],
     quantity: Annotated[int, Field(description="Number of items to buy", ge=1)],
     ctx: Context,
-) -> str:
+) -> str | InputRequiredResult:
     """Buy a product from the store, with user confirmation."""
     if name not in INVENTORY:
         raise ToolError(f"'{name}' is not available in the store.")
@@ -97,28 +117,51 @@ async def buy_product(
         raise ToolError(f"Only {product['quantity']} units of '{name}' are in stock.")
     total = product["price"] * quantity
 
-    # Ask the user to confirm before purchasing
-    response = await ctx.elicit(
-        message=f"Buy {quantity}x {name} for ${total:.2f}?",
-        response_type=PurchaseConfirmation,
-    )
-    if response.action != "accept" or not response.data.confirm:
-        return "Purchase cancelled."
+    # First round: no answers yet, so ask the user to confirm
+    if ctx.input_responses is None:
+        return ask_to_confirm(f"Buy {quantity}x {name} for ${total:.2f}?")
 
-    # Check the stock again, since another purchase may have happened while waiting for the user
-    if product["quantity"] < quantity:
-        raise ToolError(f"Only {product['quantity']} units of '{name}' are in stock.")
+    # Second round: the client called again with the user's answer
+    answer = ctx.input_responses["confirm"]
+    if answer.action != "accept" or not answer.content["confirm"]:
+        return "Purchase cancelled."
     product["quantity"] -= quantity
     return f"Purchased {quantity}x {name} for ${total:.2f}. Remaining stock: {product['quantity']}."
 ```
+
+Since the tool runs again from the top in the second round, it checks the stock again, in case another purchase happened while the user was deciding.
 
 Restart the server, then ask your coding agent to purchase an available item. If the agent supports elicitation, it should display a confirmation form:
 
 ![Dialog to confirm purchasing item](docs/screenshot_vscode_elicitation.png)
 
-You can accept, decline, or cancel, and the tool should respond based on the choice.
+You can accept, decline, or cancel, and the tool should respond based on the choice. In the server logs, you'll see two requests for each purchase.
 
-> 🪧 **Note:** This workshop uses FastMCP 3.x, where `ctx.elicit()` works with the MCP protocol versions that today's agents speak. In the 2026-07-28 version of the MCP protocol, servers can no longer send requests in the middle of a tool call. Instead, a tool returns an "input required" result, and the client calls the tool again with the user's answers. FastMCP 4.x supports that newer [guard pattern](https://gofastmcp.com/servers/elicitation#elicitation-on-the-modern-protocol).
+<details>
+<summary>Getting an error that mentions <code>2025-11-25</code> or another protocol version?</summary>
+
+Your agent is using an older version of the MCP protocol, where the server sends the elicitation request in the middle of the tool call instead. FastMCP supports both versions, but each version needs its own code. To support both, check the protocol version that the agent negotiated, and use `ctx.elicit()` for older versions:
+
+```python
+    if ctx.request_context.protocol_version < "2026-07-28":
+        result = await ctx.elicit(
+            f"Buy {quantity}x {name} for ${total:.2f}?", response_type=bool, response_title="Confirm purchase"
+        )
+        if result.action != "accept" or not result.data:
+            return "Purchase cancelled."
+    elif ctx.input_responses is None:
+        return ask_to_confirm(f"Buy {quantity}x {name} for ${total:.2f}?")
+    else:
+        answer = ctx.input_responses["confirm"]
+        if answer.action != "accept" or not answer.content["confirm"]:
+            return "Purchase cancelled."
+    product["quantity"] -= quantity
+    return f"Purchased {quantity}x {name} for ${total:.2f}. Remaining stock: {product['quantity']}."
+```
+
+The [expenses tracker server](servers/expenses_tracker.py) uses this approach.
+
+</details>
 
 ---
 
@@ -137,7 +180,7 @@ If you finish early, try one of these ideas.
 
 - **Quantity adjustment**: If the requested quantity exceeds stock, elicit the user to pick a smaller quantity instead of failing.
 - **Shipping address**: Before completing a purchase, elicit a structured address (multiple fields in one Pydantic model).
-- **Multi-step checkout**: Chain elicitations: confirm items → ask for gift wrap → ask for delivery date.
+- **Multi-step checkout**: Chain elicitations across rounds: confirm items → ask for gift wrap → ask for delivery date. Use `request_state` to carry earlier answers forward, as shown in the [FastMCP elicitation docs](https://gofastmcp.com/servers/elicitation#carrying-state-across-rounds).
 - **Discount code**: Optionally elicit a promo code with a free-text response, then apply a discount if it matches.
 
 For a complete example that combines tools, a resource, a prompt, elicitation, and an app, see the [expenses tracker server](servers/expenses_tracker.py).
@@ -149,5 +192,5 @@ For a complete example that combines tools, a resource, a prompt, elicitation, a
 - [MCP Apps overview](https://gofastmcp.com/apps/overview): Other ways to build apps (FastMCPApp, Generative UI, custom HTML)
 - [Prefab UI docs](https://gofastmcp.com/apps/prefab): Full component reference (charts, tables, forms, state, reactivity)
 - [Prefab patterns](https://gofastmcp.com/apps/patterns): Dashboards, data tables, and more examples
-- [Elicitation](https://gofastmcp.com/servers/elicitation): Server-initiated user input requests
+- [Elicitation](https://gofastmcp.com/servers/elicitation): Requesting user input on both the current and older MCP protocol versions
 - [MCP Apps specification](https://modelcontextprotocol.io/extensions/apps/overview): How apps work at the protocol level

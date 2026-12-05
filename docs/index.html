@@ -1236,7 +1236,7 @@ def analyze_spending_prompt(
 						</div>
 					</div>
 					<aside class="notes">
-						Elicitations are server-to-client requests associated with an originating client request, such as during tools/call processing. Form mode collects structured input in the client and must not be used for secrets; URL mode handles sensitive or external flows out of band. In the next exercise, attendees add a purchase confirmation so the server does not blindly complete the purchase.
+						Elicitations let a server ask the user for input while handling a request, such as a tools/call. In the 2026-07-28 protocol, the server returns an input-required result and the client retries the request with the answer; older protocol versions sent a server-to-client request in the middle of the call instead. Form mode collects structured input in the client and must not be used for secrets; URL mode handles sensitive or external flows out of band. In the next exercise, attendees add a purchase confirmation so the server does not blindly complete the purchase.
 					</aside>
 				</section>
 
@@ -1300,21 +1300,25 @@ def analyze_spending_prompt(
 async def remove_expenses_for_date(
   expense_date: Annotated[date, "Date to remove expenses for"],
   ctx: Context,
-) -> str:
-  class DeleteExpensesConfirmation(BaseModel):
-    confirm: bool = Field(title="Delete expenses")
+) -&gt; str | InputRequiredResult:
+  if ctx.input_responses is None:  # Round 1: ask
+    return InputRequiredResult(
+      result_type="input_required",
+      input_requests={"confirm": ElicitRequest(
+        method="elicitation/create",
+        params=ElicitRequestFormParams(
+          message=f"Delete expenses from {expense_date}?",
+          requested_schema=CONFIRM_SCHEMA))})
 
-  response = await ctx.elicit(
-    message=f"Delete expenses from {expense_date}?",
-    response_type=DeleteExpensesConfirmation,
-  )
-
-  if response.action != "accept" or not response.data.confirm:
+  answer = ctx.input_responses["confirm"]  # Round 2: answer
+  if answer.action != "accept" or not answer.content["confirm"]:
     return "Deletion cancelled."
-
   # Delete matching rows from expenses.csv ...
 					</code></pre>
 					<p class="muted" style="font-size: 0.68em; margin-top: 14px;">🔗 Full example: <a target="_blank" href="https://github.com/pamelafox/python-mcp-workshop/blob/main/servers/expenses_tracker.py"><code>expenses_tracker.py</code></a><br>📖 Learn more: <a target="_blank" href="https://gofastmcp.com/servers/elicitation">gofastmcp.com/servers/elicitation</a></p>
+					<aside class="notes">
+						The tool runs twice. In the first round, there are no input responses yet, so it returns an InputRequiredResult describing the form. The client shows the form, then calls the tool again with the answer in ctx.input_responses. For agents that still speak older protocol versions, FastMCP's ctx.elicit() sends the request mid-call instead; the full example server handles both.
+					</aside>
 				</section>
 
 				<section>

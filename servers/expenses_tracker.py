@@ -6,10 +6,10 @@ from pathlib import Path
 from typing import Annotated
 
 from fastmcp import Context, FastMCP
+from mcp.types import ElicitRequest, ElicitRequestFormParams, InputRequiredResult
 from prefab_ui.app import PrefabApp
 from prefab_ui.components import Column, Heading, Text
 from prefab_ui.components.table import Table, TableBody, TableCell, TableHead, TableHeader, TableRow
-from pydantic import BaseModel, Field
 
 logging.basicConfig(level=logging.WARNING, format="%(asctime)s - %(message)s")
 logger = logging.getLogger("ExpensesMCP")
@@ -134,12 +134,8 @@ def analyze_spending_prompt(
 async def remove_expenses_for_date(
     expense_date: Annotated[date, "Date of expenses to remove in YYYY-MM-DD format"],
     ctx: Context,
-) -> str:
+) -> str | InputRequiredResult:
     """Remove all expenses for a date after user confirmation."""
-
-    class DeleteExpensesConfirmation(BaseModel):
-        confirm: bool = Field(title="Delete expenses", description="Delete all expenses for this date?")
-
     date_iso = expense_date.isoformat()
 
     try:
@@ -160,12 +156,30 @@ async def remove_expenses_for_date(
             except ValueError:
                 pass
 
-        response = await ctx.elicit(
-            message=f"Delete {len(matching_expenses)} expense(s) from {date_iso} totaling ${total:.2f}?",
-            response_type=DeleteExpensesConfirmation,
-        )
+        message = f"Delete {len(matching_expenses)} expense(s) from {date_iso} totaling ${total:.2f}?"
+        if ctx.request_context.protocol_version < "2026-07-28":
+            # Older protocol versions: the server sends the request in the middle of the tool call
+            result = await ctx.elicit(message, response_type=bool, response_title="Delete expenses")
+            confirmed = result.action == "accept" and result.data
+        elif ctx.input_responses is None:
+            # 2026-07-28 protocol: return a request for input, and the client calls again with the answer
+            form = ElicitRequestFormParams(
+                message=message,
+                requested_schema={
+                    "type": "object",
+                    "properties": {"confirm": {"type": "boolean", "title": "Delete expenses"}},
+                    "required": ["confirm"],
+                },
+            )
+            return InputRequiredResult(
+                result_type="input_required",
+                input_requests={"confirm": ElicitRequest(method="elicitation/create", params=form)},
+            )
+        else:
+            answer = ctx.input_responses["confirm"]
+            confirmed = answer.action == "accept" and answer.content["confirm"]
 
-        if response.action != "accept" or not response.data.confirm:
+        if not confirmed:
             return "Deletion cancelled."
 
         remaining_expenses = [expense for expense in expenses if expense.get("date") != date_iso]

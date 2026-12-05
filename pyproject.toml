@@ -5,7 +5,7 @@ description = "A workshop to build a Python FastMCP server with MCP Apps and age
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
-    "fastmcp[apps]>=3.4,<4",
+    "fastmcp[apps]>=4.2",
 ]
 
 [dependency-groups]
