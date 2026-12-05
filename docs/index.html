@@ -1224,29 +1224,6 @@ async def get_expenses_data():
 				</section>
 
 				<section>
-					<h3>Prompt with FastMCP</h3>
-					<pre style="background: #f4f4f4;"><code class="language-python" style="font-size: 0.95em;" data-trim data-noescape>
-@mcp.prompt
-def analyze_spending_prompt(
-    category: str | None = None,
-    start_date: str | None = None,
-    end_date: str | None = None,
-) -&gt; str:
-    # Build filters ...
-    return f"""Please analyze my spending patterns {filter_text} and provide:
-    1. Total spending breakdown by category
-    2. Average daily/weekly spending
-    3. Most expensive single transaction
-    4. Payment method distribution"""
-					</code></pre>
-					<p style="font-size: 0.72em; margin: 14px 0 0;">🔗 Full example: <a target="_blank" href="https://github.com/pamelafox/python-mcp-workshop/blob/main/servers/expenses_tracker.py"><code>expenses_tracker.py</code></a></p>
-					<aside class="notes">
-						Prompts let the server package reusable instructions or workflows. They can accept arguments, generate the final prompt text, and appear in clients that support MCP prompts.
-						Demo: To use the prompt in VS Code, type <code>/</code> and select the prompt from the options.
-					</aside>
-				</section>
-
-				<section>
 					<h3>Run the server</h3>
 					<p><strong>Start the server:</strong></p>
 					<pre><code class="language-bash" data-trim>uv run servers/expenses_tracker.py</code></pre>

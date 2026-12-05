@@ -133,8 +133,6 @@ Store MCP server starting (HTTP mode on port 8420)
 
 The server is now listening at `http://localhost:8420/mcp`, using the **Streamable HTTP** transport. Leave it running in this terminal, and open a new terminal for any other commands.
 
-> 🔒 The server binds to `127.0.0.1`, so only programs on your own machine (or container) can connect to it. Your store has no authentication, so don't bind it to `0.0.0.0` on a shared network.
-
 ---
 
 ## Step 6: Test with your coding agent
