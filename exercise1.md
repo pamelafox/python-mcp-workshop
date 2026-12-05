@@ -1,11 +1,11 @@
 # Exercise 1: MCP servers and coding agents
 
-In this exercise, you'll set up a development environment, connect a coding agent to a popular public MCP server, and then (optionally) try an MCP server that requires authentication.
+In this exercise, you'll set up a development environment, connect a coding agent to a popular public MCP server, and then, as a bonus, try an MCP server that requires authentication.
 
 - [Step 1: Set up your development environment](#step-1-set-up-your-development-environment)
 - [Step 2: Set up a coding agent](#step-2-set-up-a-coding-agent)
 - [Step 3: Use a public MCP server (no auth)](#step-3-use-a-public-mcp-server-no-auth)
-- [Step 4 (optional): Use an authenticated MCP server](#step-4-optional-use-an-authenticated-mcp-server)
+- [Bonus: Use an authenticated MCP server](#bonus-use-an-authenticated-mcp-server)
 
 ---
 
@@ -254,9 +254,9 @@ Follow the instructions for your agent: [GitHub Copilot in VS Code](#github-copi
 
 ---
 
-## Step 4 (optional): Use an authenticated MCP server
+## Bonus: Use an authenticated MCP server
 
-If you have time, try out an MCP server that requires authentication via the MCP Auth (OAuth 2.1) flow. Many popular MCP servers, like GitHub's, require you to sign in so that they can act on your behalf.
+Authentication isn't a focus of this workshop, but if you have extra time, try out an MCP server that requires authentication via the MCP Auth (OAuth 2.1) flow. Many popular MCP servers, like GitHub's, require you to sign in so that they can act on your behalf.
 
 Our recommendation is to use the [Hugging Face MCP server](https://huggingface.co/mcp), as it is easy to create an account there if you don't yet have one, but you can also try other [remote servers that require OAuth](https://mcpservers.org/remote-mcp-servers). Just change the URL to match your selected server.
 

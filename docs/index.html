@@ -454,7 +454,7 @@
 							<tr><td>Building an MCP server</td><td>15 min</td></tr>
 							<tr><td>Exercise: Build your own server</td><td>30 min</td></tr>
 							<tr><td>☕️ break</td><td>10 min</td></tr>
-							<tr><td>MCP Apps and elicitation</td><td>15 min</td></tr>
+							<tr><td>MCP Apps</td><td>15 min</td></tr>
 							<tr><td>Exercise: Add an MCP App UI</td><td>25 min</td></tr>
 							<tr><td>Agent skills</td><td>10 min</td></tr>
 							<tr><td>Exercise: Write a skill for your server</td><td>15 min</td></tr>
@@ -939,7 +939,7 @@ Here are the first 12 results.
 
 					<p style="margin-top: 100px;">🙋🏽‍♀️ 🙋🏻‍♂️ 🙋🏿 🙋🏼‍♀️ 🙋🏾‍♂️ Got a question? Raise your hand, we'll come around!</p>
 					<aside class="notes">
-						Give attendees time to work through exercise1.md. Use this time to make sure everyone has a working environment and coding agent. Step 4 (authenticated server) is optional.
+						Give attendees time to work through exercise1.md. Use this time to make sure everyone has a working environment and coding agent. The authenticated server section is a bonus, since auth isn't a focus of this workshop.
 					</aside>
 				</section>
 
@@ -995,7 +995,7 @@ if __name__ == "__main__":
 					</table>
 					<p class="muted" style="font-size: 0.66em; margin-top: 18px;">Learn more: <a target="_blank" href="https://gofastmcp.com/deployment/running-server">gofastmcp.com/deployment/running-server</a></p>
 					<aside class="notes">
-						MCP supports multiple transports. STDIO is common for local tools that the client starts for you. In the exercise, we start with streamable HTTP so the server runs as a visible local service that can be reused by different clients and inspectors. Then we run the same server over stdio with the fastmcp run command, with no code changes.
+						MCP supports multiple transports. STDIO is common for local tools that the client starts for you. In the exercise, we start with streamable HTTP so the server runs as a visible local service that can be reused by different clients and inspectors. HTTP is how most MCP servers are deployed today, so the exercises only use HTTP.
 					</aside>
 				</section>
 
@@ -1160,7 +1160,7 @@ def analyze_spending_prompt(
 				</section>
 
 				<section class="heading-only">
-					<h2>MCP Apps and elicitation</h2>
+					<h2>MCP Apps</h2>
 					<aside class="notes">MCP servers can do more than return plain strings.</aside>
 				</section>
 
@@ -1236,88 +1236,7 @@ def analyze_spending_prompt(
 						</div>
 					</div>
 					<aside class="notes">
-						Elicitations let a server ask the user for input while handling a request, such as a tools/call. In the 2026-07-28 protocol, the server returns an input-required result and the client retries the request with the answer; older protocol versions sent a server-to-client request in the middle of the call instead. Form mode collects structured input in the client and must not be used for secrets; URL mode handles sensitive or external flows out of band. In the next exercise, attendees add a purchase confirmation so the server does not blindly complete the purchase.
-					</aside>
-				</section>
-
-				<section>
-					<h3>Form mode elicitation flow</h3>
-					<svg viewBox="0 0 1120 430" role="img" aria-label="Sequence diagram showing form mode elicitation flow between user, MCP client, and MCP server" style="width: 100%; height: auto; display: block;">
-						<defs>
-							<marker id="elicit-flow-arrow" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto" markerUnits="strokeWidth">
-								<path d="M0,0 L0,7 L10,3.5 z" fill="#20152f"/>
-							</marker>
-							<marker id="elicit-flow-dashed-arrow" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto" markerUnits="strokeWidth">
-								<path d="M0,0 L0,7 L10,3.5 z" fill="#5f51bd"/>
-							</marker>
-						</defs>
-
-						<!-- Participants -->
-						<rect x="40" y="22" width="150" height="54" rx="8" fill="#fffaf1" stroke="#ffd66b" stroke-width="3"/>
-						<text x="115" y="56" text-anchor="middle" font-size="20" font-weight="700" fill="#32115f">User</text>
-						<rect x="485" y="22" width="150" height="54" rx="8" fill="rgba(0, 134, 163, 0.12)" stroke="#0086a3" stroke-width="3"/>
-						<text x="560" y="56" text-anchor="middle" font-size="20" font-weight="700" fill="#32115f">MCP Client</text>
-						<rect x="930" y="22" width="150" height="54" rx="8" fill="rgba(225, 149, 42, 0.14)" stroke="#e1952a" stroke-width="3"/>
-						<text x="1005" y="56" text-anchor="middle" font-size="20" font-weight="700" fill="#32115f">MCP Server</text>
-
-						<!-- Lifelines -->
-						<line x1="115" y1="76" x2="115" y2="415" stroke="#bbb" stroke-width="1.5" stroke-dasharray="6 5"/>
-						<line x1="560" y1="76" x2="560" y2="415" stroke="#bbb" stroke-width="1.5" stroke-dasharray="6 5"/>
-						<line x1="1005" y1="76" x2="1005" y2="415" stroke="#bbb" stroke-width="1.5" stroke-dasharray="6 5"/>
-
-						<!-- Initial tool call -->
-						<text x="780" y="112" text-anchor="middle" font-size="15" font-family="'Courier New', Courier, monospace" fill="#1a1a3e">tools/call id: 1</text>
-						<line x1="560" y1="125" x2="1005" y2="125" stroke="#20152f" stroke-width="2.4" marker-end="url(#elicit-flow-arrow)"/>
-						<rect x="850" y="142" width="230" height="36" rx="5" fill="rgba(255, 214, 107, 0.42)" stroke="#ffd66b"/>
-						<text x="965" y="166" text-anchor="middle" font-size="16" fill="#20152f">Server needs more info</text>
-
-						<!-- Elicitation response -->
-						<text x="780" y="212" text-anchor="middle" font-size="14" font-family="'Courier New', Courier, monospace" fill="#5f51bd">InputRequiredResult: elicitation/create</text>
-						<text x="780" y="230" text-anchor="middle" font-size="14" font-family="'Courier New', Courier, monospace" fill="#5f51bd">mode: "form"</text>
-						<line x1="1005" y1="240" x2="560" y2="240" stroke="#5f51bd" stroke-width="2.2" stroke-dasharray="7 6" marker-end="url(#elicit-flow-dashed-arrow)"/>
-
-						<!-- Client UI and user response -->
-						<rect x="74" y="214" width="395" height="44" rx="6" fill="rgba(33, 232, 243, 0.16)" stroke="#21e8f3"/>
-						<text x="272" y="242" text-anchor="middle" font-size="17" font-weight="700" fill="#32115f">Client presents elicitation UI</text>
-						<text x="335" y="298" text-anchor="middle" font-size="15" fill="#20152f">User provides requested information</text>
-						<line x1="115" y1="310" x2="560" y2="310" stroke="#20152f" stroke-width="2.4" marker-end="url(#elicit-flow-arrow)"/>
-
-						<!-- Retry with response -->
-						<rect x="505" y="332" width="370" height="42" rx="6" fill="rgba(255, 214, 107, 0.42)" stroke="#ffd66b"/>
-						<text x="690" y="359" text-anchor="middle" font-size="16" font-weight="700" fill="#20152f">Client retries request with new information</text>
-						<text x="780" y="397" text-anchor="middle" font-size="15" font-family="'Courier New', Courier, monospace" fill="#1a1a3e">tools/call id: 2 + user response</text>
-						<line x1="560" y1="410" x2="1005" y2="410" stroke="#20152f" stroke-width="2.4" marker-end="url(#elicit-flow-arrow)"/>
-					</svg>
-					<aside class="notes">
-						Form mode elicitation is nested inside an originating client request. The server does not start an unrelated conversation; it returns an input-required result, the client presents UI to the user, and then the client retries the original operation with the user-provided information.
-					</aside>
-				</section>
-
-				<section class="no-code-badge">
-					<h3>Elicitations in FastMCP</h3>
-					<pre style="margin-top: 18px; max-height: none; overflow: hidden;"><code class="language-python" style="font-size: 0.66em; line-height: 1.16; max-height: none; overflow: hidden;" data-trim data-noescape>
-@mcp.tool
-async def remove_expenses_for_date(
-  expense_date: Annotated[date, "Date to remove expenses for"],
-  ctx: Context,
-) -&gt; str | InputRequiredResult:
-  if ctx.input_responses is None:  # Round 1: ask
-    return InputRequiredResult(
-      result_type="input_required",
-      input_requests={"confirm": ElicitRequest(
-        method="elicitation/create",
-        params=ElicitRequestFormParams(
-          message=f"Delete expenses from {expense_date}?",
-          requested_schema=CONFIRM_SCHEMA))})
-
-  answer = ctx.input_responses["confirm"]  # Round 2: answer
-  if answer.action != "accept" or not answer.content["confirm"]:
-    return "Deletion cancelled."
-  # Delete matching rows from expenses.csv ...
-					</code></pre>
-					<p class="muted" style="font-size: 0.68em; margin-top: 14px;">🔗 Full example: <a target="_blank" href="https://github.com/pamelafox/python-mcp-workshop/blob/main/servers/expenses_tracker.py"><code>expenses_tracker.py</code></a><br>📖 Learn more: <a target="_blank" href="https://gofastmcp.com/servers/elicitation">gofastmcp.com/servers/elicitation</a></p>
-					<aside class="notes">
-						The tool runs twice. In the first round, there are no input responses yet, so it returns an InputRequiredResult describing the form. The client shows the form, then calls the tool again with the answer in ctx.input_responses. For agents that still speak older protocol versions, FastMCP's ctx.elicit() sends the request mid-call instead; the full example server handles both.
+						Elicitations let a server ask the user for input while handling a request, such as a tools/call. In the 2026-07-28 protocol, the server returns an input-required result and the client retries the request with the answer; older protocol versions sent a server-to-client request in the middle of the call instead. Form mode collects structured input in the client and must not be used for secrets; URL mode handles sensitive or external flows out of band. Purchase confirmation with elicitation is a bonus section in exercise 3, and the expenses example server shows a complete implementation.
 					</aside>
 				</section>
 
@@ -1513,13 +1432,13 @@ def render_expenses() -> PrefabApp:
 					<div style="position: absolute; top: 38px; right: 58px; font-size: 0.72em; font-weight: 700; color: var(--deck-heading); padding: 8px 14px; border: 2px solid rgba(255, 50, 200, 0.45); border-radius: 8px; background: rgba(255, 255, 255, 0.72);">⏳ 25 min</div>
 					<h3>Exercise time</h3>
 					<p><strong>Exercise 3:</strong><br>
-						Add an MCP App UI and purchase confirmation<br>
+						Add an MCP App UI to your server<br>
 						<a href="https://github.com/pamelafox/python-mcp-workshop/blob/main/exercise3.md" target="_blank"><code>exercise3.md</code></a>
 					</p>
 
 					<p style="margin-top: 100px;">🙋🏽‍♀️ 🙋🏻‍♂️ 🙋🏿 🙋🏼‍♀️ 🙋🏾‍♂️ Got a question? Raise your hand, we'll come around!</p>
 					<aside class="notes">
-						Give attendees time to work through exercise3.md. Remind them to restart the server after adding Prefab UI tools and elicitation. Terminal agents won't render the app UI, so suggest VS Code or MCPJam for this exercise.
+						Give attendees time to work through exercise3.md. Remind them to restart the server after adding the Prefab UI tool. Elicitation is a bonus section for anyone who finishes early. Terminal agents won't render the app UI, so suggest VS Code or MCPJam for this exercise.
 					</aside>
 				</section>
 
@@ -1605,7 +1524,7 @@ description: Plan and buy products from
 							<ul class="tight" style="font-size: 0.82em;">
 								<li>Typed tool schemas</li>
 								<li>Validation and errors</li>
-								<li>Elicitation for user confirmation</li>
+								<li>Interactive UIs with MCP Apps</li>
 								<li>Works the same for every agent</li>
 							</ul>
 						</div>

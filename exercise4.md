@@ -16,6 +16,13 @@ Before you start, make sure that your store server is running over HTTP and that
 uv run servers/store_server.py
 ```
 
+> 🏃 **Catching up?** If you didn't finish Exercise 3, start from the solution, then start the server:
+>
+> ```bash
+> mkdir -p servers
+> cp solutions/exercise3/store_server.py servers/store_server.py
+> ```
+
 ---
 
 ## Step 1: Learn where skills live
@@ -101,7 +108,7 @@ Start a **new** chat or session so that your agent discovers the new skill. In C
 
    You should see the agent read `SKILL.md` early on, then call `list_products`, and then present a plan as a table. It should **not** buy anything yet.
 
-3. Approve the plan, and watch the agent call `buy_product` for each product. If you added elicitation in Exercise 3, you'll also confirm each purchase in a form. Both layers are useful: the skill makes the agent ask about the overall plan, and elicitation makes the *server* ask about each purchase, even when no skill is loaded.
+3. Approve the plan, and watch the agent call `buy_product` for each product. If you did the elicitation bonus in Exercise 3, you'll also confirm each purchase in a form. Both layers are useful: the skill makes the agent ask about the overall plan, and elicitation makes the *server* ask about each purchase, even when no skill is loaded.
 
 4. Test what happens when details are missing:
 
@@ -148,6 +155,13 @@ Skills can bundle supporting files that the agent loads only when it needs them.
    ```
 
 3. Start a new chat or session, and send the brunch prompt from Step 3 again. Check that the agent reads the quantity guide, and that the new plan follows it.
+
+> 🏃 **Catching up?** The finished skill, including the quantity guide, is in [solutions/exercise4/event-shopping-planner](solutions/exercise4/event-shopping-planner). Copy it into your project with:
+>
+> ```bash
+> mkdir -p .agents/skills
+> cp -r solutions/exercise4/event-shopping-planner .agents/skills/
+> ```
 
 ---
 

@@ -1,6 +1,6 @@
 # Exercise 2: Build your own MCP server
 
-In this exercise, you'll build an MCP server from scratch using [FastMCP](https://gofastmcp.com/). You'll create your own **store** server — selling whatever products you want — with tools for browsing and buying, a resource, and a prompt. Then you'll test it with your coding agent and MCP developer tools, over both HTTP and stdio.
+In this exercise, you'll build an MCP server from scratch using [FastMCP](https://gofastmcp.com/). You'll create your own **store** server — selling whatever products you want — with tools for browsing and buying, a resource, and a prompt. Then you'll test it with your coding agent and MCP developer tools.
 
 - [Step 1: Create the server skeleton](#step-1-create-the-server-skeleton)
 - [Step 2: Design your inventory](#step-2-design-your-inventory)
@@ -11,10 +11,9 @@ In this exercise, you'll build an MCP server from scratch using [FastMCP](https:
 - [Step 7: Add a resource](#step-7-add-a-resource)
 - [Step 8: Add a prompt](#step-8-add-a-prompt)
 - [Step 9: Test with MCP Inspector or MCPJam](#step-9-test-with-mcp-inspector-or-mcpjam)
-- [Step 10: Run the server over stdio](#step-10-run-the-server-over-stdio)
 - [Take it further](#take-it-further)
 
-> 💡 Each step has a collapsed **Solution** you can expand if you get stuck. Try writing the code yourself first!
+> 💡 Each step has a collapsed **Solution** you can expand if you get stuck. Try writing the code yourself first! The finished server is in [solutions/exercise2/store_server.py](solutions/exercise2/store_server.py).
 
 ---
 
@@ -386,61 +385,6 @@ Replace `Croissant` with a product from your own store.
 
 ---
 
-## Step 10: Run the server over stdio
-
-So far, you've run the server yourself, and the agent connected to it over HTTP. With the **stdio** transport, the *agent* starts the server as a subprocess and talks to it over standard input and output. Stdio is the most common way to run local MCP servers, since there's no port to manage.
-
-You don't need to change any code: the `fastmcp run` command imports your `mcp` object and runs it over stdio by default. Add a second server entry to your agent that starts the server with that command:
-
-### GitHub Copilot in VS Code
-
-Add this server to `.vscode/mcp.json`, then select "Start" above it:
-
-```json
-"product-store-stdio": {
-  "type": "stdio",
-  "command": "uv",
-  "args": ["run", "fastmcp", "run", "servers/store_server.py"],
-  "cwd": "${workspaceFolder}"
-}
-```
-
-### GitHub Copilot CLI
-
-```bash
-copilot mcp add product-store-stdio -- uv run --directory "$PWD" fastmcp run servers/store_server.py
-```
-
-### Claude Code
-
-```bash
-claude mcp add product-store-stdio -- uv run --directory "$PWD" fastmcp run servers/store_server.py
-```
-
-### Codex CLI
-
-```bash
-codex mcp add product-store-stdio -- uv run --directory "$PWD" fastmcp run servers/store_server.py
-```
-
-You can also test the stdio server with the Inspector CLI, which starts the server for you:
-
-```bash
-npx @modelcontextprotocol/inspector --cli uv run fastmcp run servers/store_server.py --method tools/list
-```
-
-Buy a product using the stdio server, then check the stock using the HTTP server. The numbers don't match! Each stdio client starts its own server process, with its own in-memory inventory, while HTTP clients share one running server. Keep that in mind when deciding which transport to use:
-
-| | stdio | Streamable HTTP |
-| --- | --- | --- |
-| Who starts the server? | The agent, as a subprocess | You (or your hosting platform) |
-| How many clients? | One per process | Many clients can share it |
-| Good for | Local tools that access your files or machine | Shared or deployed servers |
-
-> 🧹 When you're done comparing, remove or stop the `product-store-stdio` server so that your agent doesn't see two copies of every tool.
-
----
-
 ## Take it further
 
 If you finish early, try adding:
@@ -449,3 +393,4 @@ If you finish early, try adding:
 - A `restock_product` tool, with a [tool annotation](https://gofastmcp.com/servers/tools#mcp-annotations) hint that it modifies data
 - A [resource template](https://gofastmcp.com/servers/resources#resource-templates) like `store://products/{name}` that returns a single product
 - A second prompt, like one that writes a product description for a given product
+- Run the server over the stdio transport, where the agent starts the server as a subprocess: configure your agent to run `uv run fastmcp run servers/store_server.py`
