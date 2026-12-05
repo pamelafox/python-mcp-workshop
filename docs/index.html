@@ -1201,29 +1201,6 @@ async def add_expense(
 				</section>
 
 				<section>
-					<h3>Resource with FastMCP</h3>
-					<pre><code class="language-python" style="font-size: 0.95em;" data-trim data-noescape>
-@mcp.resource("resource://expenses")
-async def get_expenses_data():
-    csv_content = f"Expense data ({len(expenses_data)} entries):\n\n"
-    for expense in expenses_data:
-        csv_content += (
-            f"Date: {expense['date']}, "
-            f"Amount: ${expense['amount']}, "
-            f"Category: {expense['category']}, "
-            f"Description: {expense['description']}, "
-            f"Payment: {expense['payment_method']}\n"
-        )
-    return csv_content
-					</code></pre>
-					<p style="font-size: 0.72em; margin: 14px 0 0;">🔗 Full example: <a target="_blank" href="https://github.com/pamelafox/python-mcp-workshop/blob/main/servers/expenses_tracker.py"><code>expenses_tracker.py</code></a></p>
-					<aside class="notes">
-						Resources expose read-only data at a URI. Unlike tools, the agent doesn't call them; the host reads them. Some agents let users attach resources as context, and MCP Apps load their data and UIs from resources. GitHub Copilot in VS Code doesn't support attaching resources, so the exercises skip writing resources directly; attendees will see them in action with MCP Apps.
-						Demo: To select the resource in VS Code, use the <strong>Add Context...</strong> button in chat.<
-					</aside>
-				</section>
-
-				<section>
 					<h3>Run the server</h3>
 					<p><strong>Start the server:</strong></p>
 					<pre><code class="language-bash" data-trim>uv run servers/expenses_tracker.py</code></pre>
