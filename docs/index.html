@@ -373,6 +373,75 @@
 			background: #fff;
 		}
 
+		/* Layouts ported from the GitHub Copilot MCP and skills workshop */
+		.reveal .two-column,
+		.reveal .three-column { display: grid; gap: 24px; align-items: start; }
+		.reveal .two-column { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+		.reveal .three-column { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+		.reveal .box {
+			min-height: 150px;
+			padding: 14px 18px;
+			border: 1px solid rgba(33, 232, 243, 0.48);
+			border-radius: 8px;
+			background: rgba(255, 255, 255, 0.72);
+			box-sizing: border-box;
+		}
+		.reveal .box h4 {
+			font-family: 'Atkinson Hyperlegible', system-ui, sans-serif;
+			margin: 0 0 0.4em;
+			color: var(--deck-heading);
+			font-size: 0.78em;
+			font-weight: 700;
+		}
+		.reveal .box p,
+		.reveal .box li { font-size: 0.64em; line-height: 1.3; }
+		.reveal .agent-uses { display: grid; grid-template-columns: minmax(0, 1fr) 480px; gap: 32px; align-items: start; }
+		.reveal .agent-categories { display: grid; gap: 16px; }
+		.reveal .agent-categories .box { min-height: 0; }
+		.reveal .agent-uses img { width: 480px; margin: 0; border: 1px solid #d8cff0; border-radius: 8px; box-shadow: 0 8px 24px var(--deck-shadow); }
+		.reveal ul.lang-logos { margin: 0.4em 0 0; padding: 0; list-style: none; }
+		.reveal ul.lang-logos li { display: flex; align-items: center; gap: 12px; margin-bottom: 0.45em; font-size: 0.66em; }
+		.reveal ul.lang-logos img { width: 40px; height: 40px; margin: 0; object-fit: contain; }
+		.reveal .approval-layout { display: grid; grid-template-columns: 530px minmax(0, 1fr); gap: 40px; align-items: center; }
+		.reveal .approval-shot { position: relative; margin-left: 30px; }
+		.reveal .approval-shot img { display: block; width: 100%; margin: 0; border: 1px solid #d8cff0; border-radius: 8px; box-shadow: 0 8px 24px var(--deck-shadow); }
+		.reveal .approval-marker,
+		.reveal .step-number {
+			display: grid;
+			place-items: center;
+			border-radius: 50%;
+			background: #5f51bd;
+			color: #fff;
+			font-weight: 700;
+		}
+		.reveal .approval-marker { position: absolute; left: -42px; width: 30px; height: 30px; transform: translateY(-50%); border: 3px solid #fff; font-size: 0.5em; }
+		.reveal .step { display: grid; grid-template-columns: 56px 1fr; gap: 12px; align-items: center; margin: 10px 0; }
+		.reveal .step-number { width: 46px; height: 46px; font-size: 0.72em; }
+		.reveal .step div:last-child { font-size: 0.7em; line-height: 1.25; }
+		.reveal .exercise-label {
+			display: block;
+			margin-bottom: 0.15em;
+			font-family: 'Atkinson Hyperlegible', system-ui, sans-serif;
+			color: var(--deck-pink);
+			font-size: 0.5em;
+			letter-spacing: 0.06em;
+			text-transform: uppercase;
+		}
+		.reveal .decision { display: grid; grid-template-columns: minmax(0, 1fr) 56px 300px; gap: 14px 10px; align-items: center; margin-top: 8px; }
+		.reveal .decision-q {
+			padding: 12px 18px;
+			border: 1px solid rgba(33, 232, 243, 0.48);
+			border-radius: 8px;
+			background: rgba(255, 255, 255, 0.82);
+			font-size: 0.66em;
+			line-height: 1.25;
+		}
+		.reveal .decision-arrow { color: var(--deck-heading); font-size: 0.5em; font-weight: 700; text-align: center; white-space: nowrap; }
+		.reveal .decision-a { padding: 12px 16px; border-radius: 999px; color: #fff; font-size: 0.66em; font-weight: 700; text-align: center; }
+		.reveal .decision-a.mcp { background: #5f51bd; }
+		.reveal .decision-a.skill { background: #18864b; }
+		.reveal .decision-a.both { background: #c4179a; }
+		.reveal .decision-a.plugin { background: #b86800; }
 		</style>
 	</head>
 	<body>
@@ -525,12 +594,47 @@
 					</div>
 
 
-					<p>You've probably used an AI agent...</p>
-					<p>
-						<strong>Coding agents</strong> like GitHub Copilot and Claude Code are AI agents.<br>
-						<strong>Chatbots</strong> like ChatGPT also have agentic loops now.<br>
-						You can also build your own agents in Python.</p>
+					<p>🔗 <a target="_blank" href="https://simonwillison.net/2025/Sep/18/agents/">Simon Willison on defining agents</a></p>
+				</section>
 
+				<section>
+					<h3>AI agents are used on a daily basis</h3>
+					<div class="agent-uses">
+						<div class="agent-categories">
+							<div class="box"><h4>Coding agents</h4><p>GitHub Copilot · Claude Code · Codex · Pi</p></div>
+							<div class="box"><h4>Chatbots</h4><p>ChatGPT · M365 Copilot · Gemini</p></div>
+							<div class="box"><h4>Assistants</h4><p>OpenClaw · Hermes · Meta Muse · Grok Bot</p></div>
+						</div>
+						<img src="screenshot_chat_websearch_tools.png" alt="Chat assistant running three web search tool calls before answering a question about a 1990s email program">
+					</div>
+				</section>
+
+				<section>
+					<h3>Build your own agents</h3>
+					<p>You can build your own agents in any language, with frameworks like:</p>
+					<div class="three-column" style="align-items: stretch;">
+						<div class="box"><h4>LangChain</h4>
+							<ul class="lang-logos">
+								<li><img src="logos/logo_python.svg" alt="">Python</li>
+								<li><img src="logos/logo_javascript.svg" alt="">JavaScript</li>
+							</ul>
+						</div>
+						<div class="box"><h4>Microsoft Agent Framework</h4>
+							<ul class="lang-logos">
+								<li><img src="logos/logo_python.svg" alt="">Python</li>
+								<li><img src="logos/logo_dot-net.svg" alt="">.NET</li>
+								<li><img src="logos/logo_go.svg" alt="">Go</li>
+							</ul>
+						</div>
+						<div class="box"><h4>Pydantic AI</h4>
+							<ul class="lang-logos">
+								<li><img src="logos/logo_python.svg" alt="">Python</li>
+							</ul>
+						</div>
+					</div>
+					<aside class="notes">
+						This workshop uses coding agents as the MCP client, but every one of these Python frameworks can also connect to the MCP servers you build today.
+					</aside>
 				</section>
 
 				<section>
@@ -854,9 +958,9 @@
 							<p>Or configure <code>.vscode/mcp.json</code> file:</p>
 								<pre style="width: 95%; padding: 8px 10px; background: rgba(255, 219, 136, 0.28);"><code class="language-json" style="font-size: 0.9em; line-height: 1.2;">{
   "servers": {
-    "github": {
+    "mslearn": {
       "type": "http",
-      "url": "https://api.githubcopilot.com/mcp/"
+      "url": "https://learn.microsoft.com/api/mcp"
     }
   }
 }</code></pre>
@@ -923,21 +1027,52 @@ Here are the first 12 results.
 							<tr><td><strong>Goose, Pi, ...</strong></td><td>See the agent's docs for "remote" or "Streamable HTTP" servers</td></tr>
 						</tbody>
 					</table>
-					<p class="callout" style="margin-top: 22px;">Adding an MCP server is a trust decision: its tool descriptions and results go straight into the agent's context.</p>
 					<aside class="notes">
 						The workshop exercises include instructions for GitHub Copilot in VS Code, Copilot CLI, Claude Code, and Codex. Other agents work too, but MCP feature support varies, especially for newer features like MCP Apps and elicitation.
 					</aside>
 				</section>
 
 				<section>
-					<div style="position: absolute; top: 38px; right: 58px; font-size: 0.72em; font-weight: 700; color: var(--deck-heading); padding: 8px 14px; border: 2px solid rgba(255, 50, 200, 0.45); border-radius: 8px; background: rgba(255, 255, 255, 0.72);">⏳ 25 min</div>
-					<h3>Exercise time</h3>
-					<p><strong>Exercise 1:</strong><br>
-						Connect your coding agent to public MCP servers<br>
-						<a href="https://github.com/pamelafox/python-mcp-workshop/blob/main/exercise1.md" target="_blank"><code>exercise1.md</code></a>
-					</p>
+					<h3>Adding an MCP server is a trust decision</h3>
+					<p>An MCP server gives the agent new abilities, and it acts with your access.</p>
+					<div class="three-column" style="align-items: stretch;">
+						<div class="box"><h4>🖥️ Who runs it?</h4><p>Local servers run code on your machine. Remote servers see every request you send.</p></div>
+						<div class="box"><h4>🔧 What can it do?</h4><p>Some tools only read. Others change files, repositories, or shared services.</p></div>
+						<div class="box"><h4>📥 What comes back?</h4><p>Tool descriptions and results are untrusted input that can steer the agent.</p></div>
+					</div>
+					<p class="callout" style="margin-top: 22px;">You stay in control at two moments: when you connect a server, and each time a tool is called.</p>
+				</section>
 
-					<p style="margin-top: 100px;">🙋🏽‍♀️ 🙋🏻‍♂️ 🙋🏿 🙋🏼‍♀️ 🙋🏾‍♂️ Got a question? Raise your hand, we'll come around!</p>
+				<section>
+					<h3>Inspecting a tool call</h3>
+					<div class="approval-layout">
+						<div class="approval-shot">
+							<img src="screenshot_vscode_prtool.png" alt="VS Code tool approval dialog for Create Pull Request, showing the title and description arguments, a warning that it changes remote state, and Allow in this Session and Skip buttons">
+							<span class="approval-marker" style="top: 7%;">1</span>
+							<span class="approval-marker" style="top: 27%;">2</span>
+							<span class="approval-marker" style="top: 81%;">3</span>
+							<span class="approval-marker" style="top: 95.5%;">4</span>
+						</div>
+						<div>
+							<div class="step"><div class="step-number">1</div><div><strong>Which tool?</strong> A write tool deserves more scrutiny than a search.</div></div>
+							<div class="step"><div class="step-number">2</div><div><strong>What arguments?</strong> Read exactly what will be sent.</div></div>
+							<div class="step"><div class="step-number">3</div><div><strong>What changes?</strong> Remote state means other people will see it.</div></div>
+							<div class="step"><div class="step-number">4</div><div><strong>For how long?</strong> Session approval skips future prompts. Skip anything surprising.</div></div>
+						</div>
+					</div>
+					<aside class="notes">Trusting a server to start is not blanket approval for every action. Approval behavior differs by agent and user settings.</aside>
+				</section>
+
+				<section>
+					<div style="position: absolute; top: 38px; right: 58px; font-size: 0.72em; font-weight: 700; color: var(--deck-heading); padding: 8px 14px; border: 2px solid rgba(255, 50, 200, 0.45); border-radius: 8px; background: rgba(255, 255, 255, 0.72);">⏳ 25 min</div>
+					<h3><span class="exercise-label">Exercise 1</span>Connect your coding agent to an MCP server</h3>
+					<p><a href="https://github.com/pamelafox/python-mcp-workshop/blob/main/exercise1.md" target="_blank"><code>exercise1.md</code></a></p>
+					<ol>
+						<li>Open the repository in GitHub Codespaces or locally.</li>
+						<li>Set up your coding agent.</li>
+						<li>Connect the Microsoft Learn MCP server and ask it a question.</li>
+					</ol>
+					<p class="muted" style="font-size: 0.7em;">Bonus: try an authenticated MCP server.</p>
 					<aside class="notes">
 						Give attendees time to work through exercise1.md. Use this time to make sure everyone has a working environment and coding agent. The authenticated server section is a bonus, since auth isn't a focus of this workshop.
 					</aside>
@@ -1147,13 +1282,14 @@ def analyze_spending_prompt(
 
 				<section>
 					<div style="position: absolute; top: 38px; right: 58px; font-size: 0.72em; font-weight: 700; color: var(--deck-heading); padding: 8px 14px; border: 2px solid rgba(255, 50, 200, 0.45); border-radius: 8px; background: rgba(255, 255, 255, 0.72);">⏳ 30 min</div>
-					<h3>Exercise time</h3>
-					<p><strong>Exercise 2:</strong><br>
-						Build your own product-store MCP server<br>
-						<a href="https://github.com/pamelafox/python-mcp-workshop/blob/main/exercise2.md" target="_blank"><code>exercise2.md</code></a>
-					</p>
-
-					<p style="margin-top: 100px;">🙋🏽‍♀️ 🙋🏻‍♂️ 🙋🏿 🙋🏼‍♀️ 🙋🏾‍♂️ Got a question? Raise your hand, we'll come around!</p>
+					<h3><span class="exercise-label">Exercise 2</span>Build your own MCP server</h3>
+					<p><a href="https://github.com/pamelafox/python-mcp-workshop/blob/main/exercise2.md" target="_blank"><code>exercise2.md</code></a></p>
+					<ol>
+						<li>Write <code>list_products</code> and <code>buy_product</code> tools.</li>
+						<li>Run the server over HTTP and connect your agent.</li>
+						<li>Add a resource and a prompt.</li>
+						<li>Test with MCP Inspector or MCPJam.</li>
+					</ol>
 					<aside class="notes">
 						Give attendees time to work through exercise2.md. Remind them to test with direct server logs, MCP Inspector or MCPJam, and then their coding agent. In Codespaces, the Inspector CLI works but the web UIs do not.
 					</aside>
@@ -1430,13 +1566,14 @@ def render_expenses() -> PrefabApp:
 
 				<section>
 					<div style="position: absolute; top: 38px; right: 58px; font-size: 0.72em; font-weight: 700; color: var(--deck-heading); padding: 8px 14px; border: 2px solid rgba(255, 50, 200, 0.45); border-radius: 8px; background: rgba(255, 255, 255, 0.72);">⏳ 25 min</div>
-					<h3>Exercise time</h3>
-					<p><strong>Exercise 3:</strong><br>
-						Add an MCP App UI to your server<br>
-						<a href="https://github.com/pamelafox/python-mcp-workshop/blob/main/exercise3.md" target="_blank"><code>exercise3.md</code></a>
-					</p>
-
-					<p style="margin-top: 100px;">🙋🏽‍♀️ 🙋🏻‍♂️ 🙋🏿 🙋🏼‍♀️ 🙋🏾‍♂️ Got a question? Raise your hand, we'll come around!</p>
+					<h3><span class="exercise-label">Exercise 3</span>Add an MCP App UI to your server</h3>
+					<p><a href="https://github.com/pamelafox/python-mcp-workshop/blob/main/exercise3.md" target="_blank"><code>exercise3.md</code></a></p>
+					<ol>
+						<li>Add a tool that returns a Prefab bar chart.</li>
+						<li>Ask your agent to show the inventory chart.</li>
+						<li>Buy a product, then view the chart again.</li>
+					</ol>
+					<p class="muted" style="font-size: 0.7em;">Bonus: confirm purchases with elicitation.</p>
 					<aside class="notes">
 						Give attendees time to work through exercise3.md. Remind them to restart the server after adding the Prefab UI tool. Elicitation is a bonus section for anyone who finishes early. Terminal agents won't render the app UI, so suggest VS Code or MCPJam for this exercise.
 					</aside>
@@ -1547,8 +1684,8 @@ description: Plan and buy products from
 
 				<section>
 					<h3>Skills over MCP</h3>
-					<p class="lead" style="max-width: none;">An MCP server can serve skills alongside its tools, with the <a target="_blank" href="https://modelcontextprotocol.io/seps/2640-skills-extension">skills extension</a> (SEP-2640).</p>
-					<div style="display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 26px; align-items: stretch;">
+					<p class="lead" style="max-width: none; font-size: 0.85em;">MCP servers can serve skills alongside tools, via the <a target="_blank" href="https://modelcontextprotocol.io/seps/2640-skills-extension">skills extension</a> <span style="white-space: nowrap;">(SEP-2640)</span>.</p>
+					<div style="display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 26px; align-items: start;">
 						<pre style="width: 100%; margin: 0;"><code class="language-python" data-trim data-noescape style="font-size: 0.84em; line-height: 1.3;">
 from fastmcp import FastMCP, Skill
 from fastmcp.skills.provider import SkillCatalogProvider
@@ -1559,9 +1696,9 @@ planner = Skill.from_directory(
 mcp = FastMCP("Bake &amp; Take")
 mcp.add_provider(SkillCatalogProvider([planner]))
 						</code></pre>
-						<div class="client-panel">
+						<div class="client-panel" style="min-height: 0;">
 							<h4>How it works</h4>
-							<ul class="tight" style="font-size: 0.74em;">
+							<ul class="tight" style="font-size: 0.66em;">
 								<li>Server declares the <code style="font-size: 0.78em;">io.modelcontextprotocol/skills</code> extension</li>
 								<li><code>skills/list</code> returns each skill's frontmatter and files</li>
 								<li>Files are <code>skill://</code> resources, read on demand</li>
@@ -1569,10 +1706,37 @@ mcp.add_provider(SkillCatalogProvider([planner]))
 							</ul>
 						</div>
 					</div>
-					<p class="muted" style="margin-top: 16px;">Try it: Copilot CLI, or VS Code 1.147+ with <code style="font-size: 0.8em;">chat.agentHost.mcpSkills.enabled</code>. Other agents: <a target="_blank" href="https://caniuse.dev/">caniuse.dev</a></p>
+					<p class="muted" style="margin-top: 16px; font-size: 0.66em;">Try it: Copilot CLI, or VS Code 1.147+ with <code style="font-size: 0.8em;">chat.agentHost.mcpSkills.enabled</code>. Other agents: <a target="_blank" href="https://caniuse.dev/">caniuse.dev</a></p>
 					<aside class="notes">
 						Skills served over MCP use the same connection, auth, and trust model as the server's tools, and update the moment you deploy the server. The client still uses progressive disclosure: skills/list only returns names, descriptions, and a file manifest with digests, and the agent reads SKILL.md and supporting files as resources only when it needs them. In VS Code, the server's skills show up as slash commands. Blog post: Skills over MCP are now available in VS Code.
 					</aside>
+				</section>
+
+				<section>
+					<h3>Agent plugins</h3>
+					<p>An open standard for packaging skills and MCP servers into one portable plugin.</p>
+					<div class="two-column" style="grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); align-items: stretch;">
+						<pre style="width: 100%; margin: 0;"><code class="language-plaintext" data-trim style="font-size: 0.82em;">
+my-plugin/
+├── plugin.json
+├── skills/
+│   └── summarize/
+│       └── SKILL.md
+├── mcp.json
+└── com.example.client/
+    └── hooks/
+						</code></pre>
+						<div class="box">
+							<ul class="tight">
+								<li><code>plugin.json</code>: names the plugin and the spec version it targets</li>
+								<li><code>skills/</code>: Agent Skills, in the standard format</li>
+								<li><code>mcp.json</code>: MCP servers to connect</li>
+								<li>Reverse-domain folders: client-specific extras, like hooks</li>
+							</ul>
+						</div>
+					</div>
+					<p class="muted" style="font-size: 0.66em;">Version 1.0.0. Steering committee from Amazon, Cursor, Microsoft, OpenAI, and Vercel. 🔗 <a target="_blank" href="https://agent-plugins.org/">agent-plugins.org</a></p>
+					<aside class="notes">Plugin authors write the package once, and each compatible agent decides how to install it, which permissions to grant, and how it appears in the UI. The GitHub MCP server repository already ships an agent plugin package.</aside>
 				</section>
 
 				<section>
@@ -1596,14 +1760,37 @@ mcp.add_provider(SkillCatalogProvider([planner]))
 				</section>
 
 				<section>
-					<div style="position: absolute; top: 38px; right: 58px; font-size: 0.72em; font-weight: 700; color: var(--deck-heading); padding: 8px 14px; border: 2px solid rgba(255, 50, 200, 0.45); border-radius: 8px; background: rgba(255, 255, 255, 0.72);">⏳ 15 min</div>
-					<h3>Exercise time</h3>
-					<p><strong>Exercise 4:</strong><br>
-						Write an agent skill for your server<br>
-						<a href="https://github.com/pamelafox/python-mcp-workshop/blob/main/exercise4.md" target="_blank"><code>exercise4.md</code></a>
-					</p>
+					<h3>Skill, MCP server, or plugin?</h3>
+					<div class="decision">
+						<div class="decision-q">Does the agent need live data or actions in another system?</div>
+						<div class="decision-arrow">yes &rarr;</div>
+						<div class="decision-a mcp">MCP server</div>
 
-					<p style="margin-top: 100px;">🙋🏽‍♀️ 🙋🏻‍♂️ 🙋🏿 🙋🏼‍♀️ 🙋🏾‍♂️ Got a question? Raise your hand, we'll come around!</p>
+						<div class="decision-q">Does it need a repeatable procedure or team know-how?</div>
+						<div class="decision-arrow">yes &rarr;</div>
+						<div class="decision-a skill">Agent skill</div>
+
+						<div class="decision-q">Is the procedure tied to one server's tools?</div>
+						<div class="decision-arrow">yes &rarr;</div>
+						<div class="decision-a both">Skill served over MCP</div>
+
+						<div class="decision-q">Do you want to share skills and servers as one package?</div>
+						<div class="decision-arrow">yes &rarr;</div>
+						<div class="decision-a plugin">Agent plugin</div>
+					</div>
+					<p class="callout" style="margin-top: 22px;">These combine: a skill can call MCP tools, and a plugin can bundle both.</p>
+				</section>
+
+				<section>
+					<div style="position: absolute; top: 38px; right: 58px; font-size: 0.72em; font-weight: 700; color: var(--deck-heading); padding: 8px 14px; border: 2px solid rgba(255, 50, 200, 0.45); border-radius: 8px; background: rgba(255, 255, 255, 0.72);">⏳ 15 min</div>
+					<h3><span class="exercise-label">Exercise 4</span>Write an agent skill for your server</h3>
+					<p><a href="https://github.com/pamelafox/python-mcp-workshop/blob/main/exercise4.md" target="_blank"><code>exercise4.md</code></a></p>
+					<ol>
+						<li>Create an <code>event-shopping-planner</code> skill.</li>
+						<li>Try it with a brunch shopping prompt.</li>
+						<li>Add a reference file for quantities.</li>
+					</ol>
+					<p class="muted" style="font-size: 0.7em;">Optional: serve the skill from your MCP server.</p>
 					<aside class="notes">
 						Give attendees time to work through exercise4.md. Remind them to start a new chat or session after creating the skill, so that the agent discovers it. Claude Code users need to use .claude/skills/ instead of .agents/skills/.
 					</aside>
@@ -1643,13 +1830,13 @@ mcp.add_provider(SkillCatalogProvider([planner]))
 						</div>
 						<div class="client-panel">
 							<h4>When using servers and skills</h4>
-							<ul class="tight" style="font-size: 0.8em;">
-								<li>Only install servers and skills you trust.</li>
-								<li>Tool results can contain prompt injections.</li>
-								<li>Review write tool calls before approving them.</li>
-								<li>Grant the narrowest scopes and tokens possible.</li>
-								<li>Read third-party skills and their scripts first.</li>
-							</ul>
+							<ol class="tight" style="font-size: 0.8em;">
+								<li><strong>Source:</strong> Do I trust this server or skill?</li>
+								<li><strong>Identity:</strong> Which account and organization policy apply?</li>
+								<li><strong>Scope:</strong> Which systems and private data can it access?</li>
+								<li><strong>Operation:</strong> Is it read-only, mutating, or destructive?</li>
+								<li><strong>Payload:</strong> Are the target, arguments, and outgoing data correct?</li>
+							</ol>
 						</div>
 					</div>
 				</section>

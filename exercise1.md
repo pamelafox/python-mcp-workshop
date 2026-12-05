@@ -19,9 +19,9 @@ Everything is pre-configured — no local installs needed. You just need a [GitH
 
 1. Login to your GitHub account.
 2. Go to [github.com/pamelafox/python-mcp-workshop](https://github.com/pamelafox/python-mcp-workshop).
-3. Click **Code → Codespaces → Create codespace on main**.
+3. Select the green **Code** button, switch to the **Cloud** tab, and then select **Create codespace on main** in the **Codespaces** section.
 
-   ![Screenshot of Create codespace button](docs/screenshot_codespaces_open.png)
+   <img src="docs/screenshot_codespaces_open.png" alt="Screenshot of the Code menu with the Cloud tab selected and the Create codespace on main button" width="350">
 
 4. Wait for the Codespace to build. Once the editor loads, you're ready to move on to [Step 2](#step-2-set-up-a-coding-agent).
 
