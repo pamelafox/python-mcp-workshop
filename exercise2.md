@@ -194,7 +194,7 @@ With the server running, add it to your coding agent from Exercise 1.
 
 2. Select "Start" from the CodeLens menu above the server entry.
 
-3. Open the "Configure tools" button from the Copilot chat, and ensure that "product-store" MCP server is enabled, with the expected tools listed.
+3. Confirm that Copilot can see your tools by asking "What tools do you have from the product-store MCP server?" It should list `list_products` and `buy_product`.
 
 4. Try a prompt like "What products are available in the store?" Make sure that Copilot uses the MCP server to answer the question, **not** the local file. If you don't see an MCP tool call, close the `store_server.py` file and start a new chat so that Copilot doesn't base its answer off the file itself.
 

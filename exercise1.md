@@ -171,11 +171,13 @@ Follow the instructions for your agent: [GitHub Copilot in VS Code](#github-copi
 
    ![Screenshot of Start next to mslearn server in mcp.json](docs/screenshot_vscode_mcpjson_mslearn.png)
 
-3. In the Copilot Chat panel, click the tools icon to confirm the server tools are listed.
+3. In the Copilot Chat panel, confirm that Copilot can see the server's tools by asking:
 
-   ![Screenshot of tools icon in chat window](docs/screenshot_vscode_configuretools.png)
+   ```text
+   What tools do you have from the mslearn MCP server?
+   ```
 
-   ![Screenshot of tools listing for remote-mcp-server](docs/screenshot_vscode_tools_mslearn.png)
+   Copilot should list tools like `microsoft_docs_search` and `microsoft_docs_fetch`.
 
 4. Ask a question that requires context from Microsoft Learn documentation:
 
@@ -276,9 +278,11 @@ Our recommendation is to use the [Hugging Face MCP server](https://huggingface.c
 
    ![Screenshot of Hugging Face MCP server running in VS Code](docs/screenshot_vscode_hf_successful.png)
 
-9. Click the tools icon (🔧) and confirm the Hugging Face tools are listed and enabled. 
+9. Confirm that Copilot can see the Hugging Face tools by asking:
 
-   ![Screenshot of HuggingFace MCP server tools in VS Code](docs/screenshot_vscode_hf_tools.png)
+   ```text
+   What tools do you have from the huggingface MCP server?
+   ```
 
 10. Ask a question that requires context from HuggingFace:
 
