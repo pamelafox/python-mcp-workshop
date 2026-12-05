@@ -7,6 +7,7 @@ Your MCP server gives the agent new *capabilities*: tools it can call. An [agent
 - [Step 3: Try out the skill](#step-3-try-out-the-skill)
 - [Step 4: Add a reference file](#step-4-add-a-reference-file)
 - [Step 5: Customize the skill for your store](#step-5-customize-the-skill-for-your-store)
+- [Step 6 (optional): Serve the skill from your MCP server](#step-6-optional-serve-the-skill-from-your-mcp-server)
 - [Take it further](#take-it-further)
 
 Before you start, make sure that your store server is running over HTTP and that your agent is connected to it:
@@ -166,6 +167,43 @@ Now make the skill your own. Pick one or more of these changes, then test the sk
 
 > 💡 **Tip:** If the agent doesn't use your skill when you expect it to, the description is usually the problem. Add the words and phrases that users actually say, and keep the description specific enough that it doesn't match unrelated tasks.
 
+## Step 6 (optional): Serve the skill from your MCP server
+
+So far, your skill is a standalone folder, so only people with a copy of this repository get it. A skill can also be served by the MCP server itself, using the MCP [skills extension](https://modelcontextprotocol.io/seps/2640-skills-extension). Then everyone who connects to your server gets the skill, and they get updates as soon as you redeploy the server.
+
+> 🪧 **Agent support:** Skills over MCP is a brand-new feature. GitHub Copilot CLI and VS Code 1.147+ support it. In VS Code, enable the `chat.agentHost.mcpSkills.enabled` setting, and add the server to `~/.copilot/mcp-config.json`, which is where `copilot mcp add` saves servers. Check [caniuse.dev](https://caniuse.dev/) for other agents.
+
+1. Move the skill folder next to your server, so that your agent doesn't also load it from `.agents/skills/`:
+
+    ```bash
+    mkdir -p servers/skills
+    mv .agents/skills/event-shopping-planner servers/skills/
+    ```
+
+2. In `servers/store_server.py`, add these imports:
+
+    ```python
+    from pathlib import Path
+
+    from fastmcp import Skill
+    from fastmcp.skills.provider import SkillCatalogProvider
+    ```
+
+3. After the line that creates `mcp`, load the skill folder and add it to the server:
+
+    ```python
+    SKILL_DIR = Path(__file__).parent / "skills" / "event-shopping-planner"
+    mcp.add_provider(SkillCatalogProvider([Skill.from_directory(SKILL_DIR)]))
+    ```
+
+4. Restart the server, and check the skill's files with the Inspector CLI. Each file is served as a `skill://` resource:
+
+    ```bash
+    npx @modelcontextprotocol/inspector --cli http://localhost:8420/mcp --transport http --method resources/list
+    ```
+
+5. Start a new session in your agent, and send the brunch prompt from Step 3 again. Your agent should ask whether it can load skills from the `product-store` server. Allow it, and the agent follows the skill just like it did from disk.
+
 ---
 
 ## Take it further
@@ -173,7 +211,6 @@ Now make the skill your own. Pick one or more of these changes, then test the sk
 - **Write a skill for another server.** Write a skill that uses the Microsoft Learn MCP server from Exercise 1, such as one that answers questions with citations to the official documentation.
 - **Add a script.** Skills can bundle scripts in a `scripts/` folder. Add a Python script that calculates the quantities from the guest count, and instruct the agent to run it with `uv run`.
 - **Install a third-party skill.** Browse skills that others have shared, such as [Anthropic's skills](https://github.com/anthropics/skills) or [Awesome Copilot](https://github.com/github/awesome-copilot), and try one out.
-- **Serve skills over MCP.** FastMCP's [skills providers](https://gofastmcp.com/servers/providers/skills) can expose a folder of skills as MCP resources, so that you can distribute skills together with the server that they teach agents to use.
 
 ---
 
@@ -184,3 +221,5 @@ Now make the skill your own. Pick one or more of these changes, then test the sk
 - [Agent skills in GitHub Copilot](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills)
 - [Skills in Claude Code](https://code.claude.com/docs/en/skills)
 - [Skills in Codex](https://developers.openai.com/codex/skills)
+- [Skills over MCP in FastMCP](https://gofastmcp.com/servers/skills)
+- [Skills over MCP are now available in VS Code](https://techcommunity.microsoft.com/blog/azuredevcommunityblog/skills-over-mcp-are-now-available-in-vs-code/4574580)

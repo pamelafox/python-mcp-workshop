@@ -1622,7 +1622,57 @@ description: Plan and buy products from
 					</div>
 					<p class="callout" style="margin-top: 22px;">Put hard rules in the server, since skills are guidance. A skill can say "ask first", but only the server can enforce it.</p>
 					<aside class="notes">
-						The MCP Skills extension also lets a server ship skills alongside its tools, as skill:// resources. FastMCP has skills providers that serve a folder of skills over MCP. Client support is still rolling out.
+						Skills and MCP tools are complementary: the server defines what is possible and enforces the rules, and the skill teaches the agent the workflow. Next, we'll look at the different ways to ship a skill, including from the MCP server itself.
+					</aside>
+				</section>
+
+				<section>
+					<h3>Skills over MCP</h3>
+					<p class="lead" style="max-width: none;">An MCP server can serve skills alongside its tools, with the <a target="_blank" href="https://modelcontextprotocol.io/seps/2640-skills-extension">skills extension</a> (SEP-2640).</p>
+					<div style="display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 26px; align-items: stretch;">
+						<pre style="width: 100%; margin: 0;"><code class="language-python" data-trim data-noescape style="font-size: 0.84em; line-height: 1.3;">
+from fastmcp import FastMCP, Skill
+from fastmcp.skills.provider import SkillCatalogProvider
+
+planner = Skill.from_directory(
+  "skills/event-shopping-planner")
+
+mcp = FastMCP("Bake &amp; Take")
+mcp.add_provider(SkillCatalogProvider([planner]))
+						</code></pre>
+						<div class="client-panel">
+							<h4>How it works</h4>
+							<ul class="tight" style="font-size: 0.74em;">
+								<li>Server declares the <code style="font-size: 0.78em;">io.modelcontextprotocol/skills</code> extension</li>
+								<li><code>skills/list</code> returns each skill's frontmatter and files</li>
+								<li>Files are <code>skill://</code> resources, read on demand</li>
+								<li>Host asks before loading a server's skills</li>
+							</ul>
+						</div>
+					</div>
+					<p class="muted" style="margin-top: 16px;">Try it: Copilot CLI, or VS Code 1.147+ with <code style="font-size: 0.8em;">chat.agentHost.mcpSkills.enabled</code>. Other agents: <a target="_blank" href="https://caniuse.dev/">caniuse.dev</a></p>
+					<aside class="notes">
+						Skills served over MCP use the same connection, auth, and trust model as the server's tools, and update the moment you deploy the server. The client still uses progressive disclosure: skills/list only returns names, descriptions, and a file manifest with digests, and the agent reads SKILL.md and supporting files as resources only when it needs them. In VS Code, the server's skills show up as slash commands. Blog post: Skills over MCP are now available in VS Code.
+					</aside>
+				</section>
+
+				<section>
+					<h3>Three ways to ship a skill</h3>
+					<table style="font-size: 0.7em; margin-top: 12px;">
+						<thead>
+							<tr><th style="width: 16%;"></th><th>📁 Standalone folder</th><th>📦 Agent Plugin</th><th>🔌 Served over MCP</th></tr>
+						</thead>
+						<tbody>
+							<tr><td><strong>Package</strong></td><td><code>SKILL.md</code> folder in a repo or home directory</td><td><code>plugin.json</code> + <code>skills/</code> + <code>mcp.json</code></td><td><code>skill://</code> resources from an MCP server</td></tr>
+							<tr><td><strong>Install</strong></td><td>Commit it, or <code>gh skill install</code> / <code>npx skills add</code></td><td>The agent's plugin install command or marketplace</td><td>Connect to the server</td></tr>
+							<tr><td><strong>Updates</strong></td><td>Users pull or reinstall</td><td>Users update the plugin</td><td>Everyone gets the new version when you deploy</td></tr>
+							<tr><td><strong>MCP tools?</strong></td><td>Uses whatever servers the user has set up</td><td>Bundles the servers it needs</td><td>Tools and skills share one server and sign-in</td></tr>
+							<tr><td><strong>Support</strong></td><td>Nearly every coding agent</td><td>Clients implementing <a target="_blank" href="https://agent-plugins.org/">Agent Plugins</a> 1.0</td><td>Newest: Copilot CLI and VS Code, more coming</td></tr>
+							<tr><td><strong>Best for</strong></td><td>Project conventions, personal workflows</td><td>Distributing a toolkit across agents</td><td>Teaching agents to use your server's tools</td></tr>
+						</tbody>
+					</table>
+					<aside class="notes">
+						All three use the same SKILL.md format, so you can start with a standalone folder and move it later. Agent Plugins is an open, vendor-neutral packaging standard (version 1.0.0) with a steering committee from Amazon, Cursor, Microsoft, OpenAI, and Vercel; client-specific extras live in reverse-domain folders. Skills over MCP is the newest option, and keeps skills versioned alongside the tools they describe.
 					</aside>
 				</section>
 
