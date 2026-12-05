@@ -13,7 +13,7 @@ In this exercise, you'll build an MCP server from scratch using [FastMCP](https:
 - [Step 9: Test with MCP Inspector or MCPJam](#step-9-test-with-mcp-inspector-or-mcpjam)
 - [Take it further](#take-it-further)
 
-> 💡 Each step has a collapsed **Solution** you can expand if you get stuck. Try writing the code yourself first! The finished server is in [solutions/exercise2/store_server.py](solutions/exercise2/store_server.py).
+> 💡 Each step has a collapsed **Solution** you can expand if you get stuck. Try writing the code yourself first!
 
 ---
 

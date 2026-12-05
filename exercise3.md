@@ -15,8 +15,6 @@ In this exercise, you'll add a visual UI to your store server from [Exercise 2](
 > mkdir -p servers
 > cp solutions/exercise2/store_server.py servers/store_server.py
 > ```
->
-> The finished server for this exercise is in [solutions/exercise3/store_server.py](solutions/exercise3/store_server.py).
 
 ---
 
