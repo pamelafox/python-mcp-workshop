@@ -88,25 +88,6 @@ from fastmcp import Context
 from mcp.types import ElicitRequest, ElicitRequestFormParams, InputRequiredResult
 ```
 
-Add a function that builds the confirmation request. The `requested_schema` is a JSON schema describing the form fields, which the host renders as a form:
-
-```python
-def ask_to_confirm(message: str) -> InputRequiredResult:
-    """Build a request for the client to ask the user to confirm an action."""
-    form = ElicitRequestFormParams(
-        message=message,
-        requested_schema={
-            "type": "object",
-            "properties": {"confirm": {"type": "boolean", "title": "Confirm purchase"}},
-            "required": ["confirm"],
-        },
-    )
-    return InputRequiredResult(
-        result_type="input_required",
-        input_requests={"confirm": ElicitRequest(method="elicitation/create", params=form)},
-    )
-```
-
 Then modify `buy_product` to accept a `ctx: Context` parameter, and to ask for confirmation before completing the purchase. FastMCP fills in `ctx` automatically, and it doesn't show up in the tool's schema.
 
 ```python
@@ -124,9 +105,20 @@ async def buy_product(
         raise ToolError(f"Only {product['quantity']} units of '{name}' are in stock.")
     total = product["price"] * quantity
 
-    # First round: no answers yet, so ask the user to confirm
+    # First round: no answers yet, so ask the user to confirm with a form
     if ctx.input_responses is None:
-        return ask_to_confirm(f"Buy {quantity}x {name} for ${total:.2f}?")
+        form = ElicitRequestFormParams(
+            message=f"Buy {quantity}x {name} for ${total:.2f}?",
+            requested_schema={
+                "type": "object",
+                "properties": {"confirm": {"type": "boolean", "title": "Confirm purchase"}},
+                "required": ["confirm"],
+            },
+        )
+        return InputRequiredResult(
+            result_type="input_required",
+            input_requests={"confirm": ElicitRequest(method="elicitation/create", params=form)},
+        )
 
     # Second round: the client called again with the user's answer
     answer = ctx.input_responses["confirm"]
@@ -135,6 +127,8 @@ async def buy_product(
     product["quantity"] -= quantity
     return f"Purchased {quantity}x {name} for ${total:.2f}. Remaining stock: {product['quantity']}."
 ```
+
+The `requested_schema` is a JSON schema describing the form fields, which the host renders as a form. The `"confirm"` key in `input_requests` is how the tool finds the user's answer in `ctx.input_responses` in the second round.
 
 Since the tool runs again from the top in the second round, it checks the stock again, in case another purchase happened while the user was deciding.
 
@@ -147,7 +141,7 @@ You can accept, decline, or cancel, and the tool should respond based on the cho
 <details>
 <summary>Getting an error that mentions <code>2025-11-25</code> or another protocol version?</summary>
 
-Your agent is using an older version of the MCP protocol, where the server sends the elicitation request in the middle of the tool call instead. FastMCP supports both versions, but each version needs its own code. To support both, check the protocol version that the agent negotiated, and use `ctx.elicit()` for older versions:
+Your agent is using an older version of the MCP protocol, where the server sends the elicitation request in the middle of the tool call instead. FastMCP supports both versions, but each version needs its own code. To support both, check the protocol version that the agent negotiated. Add this code right before the `# First round` comment, so that older versions use `ctx.elicit()` instead:
 
 ```python
     if ctx.request_context.protocol_version < "2026-07-28":
@@ -156,14 +150,8 @@ Your agent is using an older version of the MCP protocol, where the server sends
         )
         if result.action != "accept" or not result.data:
             return "Purchase cancelled."
-    elif ctx.input_responses is None:
-        return ask_to_confirm(f"Buy {quantity}x {name} for ${total:.2f}?")
-    else:
-        answer = ctx.input_responses["confirm"]
-        if answer.action != "accept" or not answer.content["confirm"]:
-            return "Purchase cancelled."
-    product["quantity"] -= quantity
-    return f"Purchased {quantity}x {name} for ${total:.2f}. Remaining stock: {product['quantity']}."
+        product["quantity"] -= quantity
+        return f"Purchased {quantity}x {name} for ${total:.2f}. Remaining stock: {product['quantity']}."
 ```
 
 The [expenses tracker server](servers/expenses_tracker.py) uses this approach.
