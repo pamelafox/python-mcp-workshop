@@ -206,7 +206,7 @@ Developer tools let you test your server directly, without an LLM deciding what 
 
 1. Find the URL of your server:
 
-   - **Local or Dev Container**: Use `http://localhost:8420/mcp`.
+   - **Local**: Use `http://localhost:8420/mcp`.
    - **GitHub Codespaces**: The Inspector runs in your browser, so it needs your server's forwarded URL:
      1. In the bottom panel, open the **Ports** tab, and find the row named **Product Store MCP Server (8420)**.
      2. Right-click the row, and select **Port Visibility** → **Public**.
@@ -230,7 +230,7 @@ Developer tools let you test your server directly, without an LLM deciding what 
 
    <img src="docs/screenshot_inspector_edit_server.png" alt="Screenshot of the Edit server dialog with the server ID, the streamable-http transport, and a Codespaces URL" width="500">
 
-5. Open the **Tools** tab to see your `list_products` and `buy_product` tools. Select a tool, fill in any arguments, and select **Execute Tool** to see the result. Try a quantity of `0` to see the validation error.
+5. Open the **Tools** tab to see your `list_products` and `buy_product` tools. Select `list_products` first, and select **Execute Tool** to see your products, so you have their exact names. Then select `buy_product`, fill in a product name and quantity, and select **Execute Tool** to see the result. Try a quantity of `0` to see the validation error.
 
    ![Screenshot of the Tools tab with the result of a buy_product call](docs/screenshot_inspector_tool_result.png)
 
