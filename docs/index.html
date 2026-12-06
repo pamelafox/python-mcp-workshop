@@ -1329,6 +1329,59 @@ async def add_expense(
 				</section>
 
 				<section>
+					<h3>Form mode elicitation flow</h3>
+					<svg viewBox="0 0 1120 430" role="img" aria-label="Sequence diagram showing form mode elicitation flow between user, MCP client, and MCP server" style="width: 100%; height: auto; display: block;">
+						<defs>
+							<marker id="elicit-flow-arrow" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto" markerUnits="strokeWidth">
+								<path d="M0,0 L0,7 L10,3.5 z" fill="#20152f"/>
+							</marker>
+							<marker id="elicit-flow-dashed-arrow" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto" markerUnits="strokeWidth">
+								<path d="M0,0 L0,7 L10,3.5 z" fill="#5f51bd"/>
+							</marker>
+						</defs>
+
+						<!-- Participants -->
+						<rect x="40" y="22" width="150" height="54" rx="8" fill="#fffaf1" stroke="#ffd66b" stroke-width="3"/>
+						<text x="115" y="56" text-anchor="middle" font-size="20" font-weight="700" fill="#32115f">User</text>
+						<rect x="485" y="22" width="150" height="54" rx="8" fill="rgba(0, 134, 163, 0.12)" stroke="#0086a3" stroke-width="3"/>
+						<text x="560" y="56" text-anchor="middle" font-size="20" font-weight="700" fill="#32115f">MCP Client</text>
+						<rect x="930" y="22" width="150" height="54" rx="8" fill="rgba(225, 149, 42, 0.14)" stroke="#e1952a" stroke-width="3"/>
+						<text x="1005" y="56" text-anchor="middle" font-size="20" font-weight="700" fill="#32115f">MCP Server</text>
+
+						<!-- Lifelines -->
+						<line x1="115" y1="76" x2="115" y2="415" stroke="#bbb" stroke-width="1.5" stroke-dasharray="6 5"/>
+						<line x1="560" y1="76" x2="560" y2="415" stroke="#bbb" stroke-width="1.5" stroke-dasharray="6 5"/>
+						<line x1="1005" y1="76" x2="1005" y2="415" stroke="#bbb" stroke-width="1.5" stroke-dasharray="6 5"/>
+
+						<!-- Initial tool call -->
+						<text x="780" y="112" text-anchor="middle" font-size="15" font-family="'Courier New', Courier, monospace" fill="#1a1a3e">tools/call id: 1</text>
+						<line x1="560" y1="125" x2="1005" y2="125" stroke="#20152f" stroke-width="2.4" marker-end="url(#elicit-flow-arrow)"/>
+						<rect x="850" y="142" width="230" height="36" rx="5" fill="rgba(255, 214, 107, 0.42)" stroke="#ffd66b"/>
+						<text x="965" y="166" text-anchor="middle" font-size="16" fill="#20152f">Server needs more info</text>
+
+						<!-- Elicitation response -->
+						<text x="780" y="212" text-anchor="middle" font-size="14" font-family="'Courier New', Courier, monospace" fill="#5f51bd">InputRequiredResult: elicitation/create</text>
+						<text x="780" y="230" text-anchor="middle" font-size="14" font-family="'Courier New', Courier, monospace" fill="#5f51bd">mode: "form"</text>
+						<line x1="1005" y1="240" x2="560" y2="240" stroke="#5f51bd" stroke-width="2.2" stroke-dasharray="7 6" marker-end="url(#elicit-flow-dashed-arrow)"/>
+
+						<!-- Client UI and user response -->
+						<rect x="74" y="214" width="395" height="44" rx="6" fill="rgba(33, 232, 243, 0.16)" stroke="#21e8f3"/>
+						<text x="272" y="242" text-anchor="middle" font-size="17" font-weight="700" fill="#32115f">Client presents elicitation UI</text>
+						<text x="335" y="298" text-anchor="middle" font-size="15" fill="#20152f">User provides requested information</text>
+						<line x1="115" y1="310" x2="560" y2="310" stroke="#20152f" stroke-width="2.4" marker-end="url(#elicit-flow-arrow)"/>
+
+						<!-- Retry with response -->
+						<rect x="505" y="332" width="370" height="42" rx="6" fill="rgba(255, 214, 107, 0.42)" stroke="#ffd66b"/>
+						<text x="690" y="359" text-anchor="middle" font-size="16" font-weight="700" fill="#20152f">Client retries request with new information</text>
+						<text x="780" y="397" text-anchor="middle" font-size="15" font-family="'Courier New', Courier, monospace" fill="#1a1a3e">tools/call id: 2 + user response</text>
+						<line x1="560" y1="410" x2="1005" y2="410" stroke="#20152f" stroke-width="2.4" marker-end="url(#elicit-flow-arrow)"/>
+					</svg>
+					<aside class="notes">
+						Form mode elicitation is nested inside an originating client request. The server does not start an unrelated conversation; it returns an input-required result, the client presents UI to the user, and then the client retries the original operation with the user-provided information.
+					</aside>
+				</section>
+
+				<section>
 					<h3>MCP Apps</h3>
 					<p class="lead" style="font-size: 0.82em; margin-bottom: 16px;">MCP Apps let tools return rich, interactive UI that renders inside chat.</p>
 					<div style="display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 24px; align-items: stretch;">
