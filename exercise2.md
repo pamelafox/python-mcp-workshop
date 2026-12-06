@@ -208,9 +208,11 @@ Developer tools let you test your server directly, without an LLM deciding what 
 
    - **Local or Dev Container**: Use `http://localhost:8420/mcp`.
    - **GitHub Codespaces**: The Inspector runs in your browser, so it needs your server's forwarded URL:
-     1. In the bottom panel, open the **Ports** tab, and find the row for port `8420`.
+     1. In the bottom panel, open the **Ports** tab, and find the row named **Product Store MCP Server (8420)**.
      2. Right-click the row, and select **Port Visibility** → **Public**.
      3. Right-click the row again, and select **Copy Local Address**. Your server's URL is that address followed by `/mcp`, like `https://your-codespace-name-8420.app.github.dev/mcp`.
+
+        ![Screenshot of the Ports tab with the Product Store MCP Server port set to Public](docs/screenshot_codespaces_ports.png)
 
      > 🔒 A public port lets anyone with the URL call your server's tools. When you're done testing, set the port visibility back to **Private**.
 
