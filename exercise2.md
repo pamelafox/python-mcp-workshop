@@ -192,7 +192,7 @@ Consult your agent's documentation for adding a "remote", "HTTP", or "Streamable
 
 Once the agent can list products, ask it to buy something. Then try to break it: ask it to buy a product that doesn't exist, or more items than are in stock, and watch how the agent handles the errors.
 
-> 🔁 **Restarting:** Whenever you change the server code, stop the server (Ctrl+C) and start it again. Your agent may also need to reconnect: in VS Code, select "Restart" above the server in `mcp.json`; in CLI agents, start a new session. The inventory is stored in memory, so restarting also resets the stock.
+> 🔁 **Restarting:** Whenever you change the server code, stop the server (Ctrl+C) and start it again. Your agent may also need to reconnect: in VS Code, select **Restart** above the server in `.mcp.json`; in Claude Code or Codex, start a new session. The inventory is stored in memory, so restarting also resets the stock.
 
 ---
 
@@ -265,11 +265,11 @@ The first command lists your tools, including their parameter names. In the seco
 2. Open MCPJam in your browser:
 
    - **Local or Dev Container**: Open the printed link.
-   - **GitHub Codespaces**: Open the forwarded port 6274 from the **Ports** tab. MCPJam asks for the link from your terminal, since you're using a different address. Select **Paste the link instead**, paste the full link from the terminal, and select **Open MCPJam**. If MCPJam restarts, it prints a new link, so paste the new one.
+   - **GitHub Codespaces**: Open the forwarded port 6274 from the **Ports** tab. MCPJam asks for the link from your terminal, since you're using a different address. Select **Paste the link instead**, paste the full link from the terminal, and select **Open MCPJam**. 
 
      <img src="docs/screenshot_mcpjam_token.png" alt="Screenshot of the MCPJam page asking for the link from the terminal, with the Paste the link instead field" width="450">
 
-3. Select **Get started**. In the **Connect to your MCP server** dialog, enter the same URL that you used for MCP Inspector: `http://localhost:8420/mcp` locally, or the public forwarded URL ending in `/mcp` in Codespaces. Then select **Connect**.
+3. In the **Connect to your MCP server** dialog, enter the same URL that you used for MCP Inspector: `http://localhost:8420/mcp` locally, or the public forwarded URL ending in `/mcp` in Codespaces. Then select **Connect**.
 
    <img src="docs/screenshot_mcpjam_connect.png" alt="Screenshot of the Connect to your MCP server dialog with a Codespaces URL" width="450">
 

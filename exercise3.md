@@ -47,11 +47,13 @@ def show_inventory_chart() -> PrefabApp:
     return PrefabApp(view=view)
 ```
 
-Restart the server:
+Restart the server: stop it (Ctrl+C) and start it again.
 
 ```bash
 uv run servers/store_server.py
 ```
+
+Then reconnect your agent, so that it sees the new tool. In VS Code, select **Restart** above the `product-store` server in `.mcp.json`. In Claude Code or Codex, start a new session.
 
 Ask your coding agent:
 
@@ -138,7 +140,7 @@ async def buy_product(
 
 Since the tool runs again from the top in the second round, it checks the stock again, in case another purchase happened while the user was deciding.
 
-Restart the server, then ask your coding agent to purchase an available item. If the agent supports elicitation, it should display a confirmation form:
+Restart the server and reconnect your agent, like you did in Step 1. Then ask your coding agent to purchase an available item. If the agent supports elicitation, it should display a confirmation form:
 
 ![Dialog to confirm purchasing item](docs/screenshot_vscode_elicitation.png)
 
