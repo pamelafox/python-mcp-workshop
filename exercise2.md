@@ -243,10 +243,10 @@ npx @modelcontextprotocol/inspector --cli http://localhost:8420/mcp --transport 
 ```
 
 ```bash
-npx @modelcontextprotocol/inspector --cli http://localhost:8420/mcp --transport http --method tools/call --tool-name buy_product --tool-arg name=Croissant quantity=2
+npx @modelcontextprotocol/inspector --cli http://localhost:8420/mcp --transport http --method tools/call --tool-name TOOL_NAME --tool-arg PARAM_1=VALUE_1 PARAM_2=VALUE_2
 ```
 
-The first command lists your tools, including their parameter names. In the second command, replace `name` and `quantity` with your `buy_product` tool's parameter names, and `Croissant` with a product from your store.
+The first command lists your tools, including their parameter names. In the second command, replace `TOOL_NAME` with one of your tools, and the `PARAM=VALUE` pairs with that tool's parameter names and values. For example: `--tool-name buy_product --tool-arg name=Croissant quantity=2`.
 
 ### MCPJam
 
