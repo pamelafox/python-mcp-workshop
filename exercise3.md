@@ -139,9 +139,9 @@ Restart the server and reconnect your agent, like you did in Step 1. Then ask yo
 You can accept, decline, or cancel, and the tool should respond based on the choice. In the server logs, you'll see two requests for each purchase.
 
 <details>
-<summary>Using Codex CLI, or getting an error that mentions <code>2025-11-25</code>?</summary>
+<summary>Getting an error that mentions <code>2025-11-25</code> or another protocol version?</summary>
 
-Some agents, including Codex CLI, use an older version of the MCP protocol, where the server sends the elicitation request in the middle of the tool call instead. FastMCP supports both versions, but each version needs its own code. To support both, check the protocol version that the agent negotiated. Add this code right before the `# First round` comment, so that older versions use `ctx.elicit()` instead:
+Your agent is using an older version of the MCP protocol, where the server sends the elicitation request in the middle of the tool call instead. FastMCP supports both versions, but each version needs its own code. To support both, check the protocol version that the agent negotiated. Add this code right before the `# First round` comment, so that older versions use `ctx.elicit()` instead:
 
 ```python
     if ctx.request_context.protocol_version < "2026-07-28":
