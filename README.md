@@ -21,7 +21,7 @@ The workshop is aimed at Python developers who are curious about building tools 
 | --- | --- |
 | [Exercise 1](exercise1.md) | Set up your environment and connect a coding agent to a public MCP server, plus a bonus authenticated server |
 | [Exercise 2](exercise2.md) | Build an MCP server with FastMCP — a store with tools for browsing and buying — and test it with your agent and MCP Inspector |
-| [Exercise 3](exercise3.md) | Add an MCP App UI with a Prefab chart, plus a bonus purchase confirmation with elicitation |
+| [Exercise 3](exercise3.md) | Add an MCP App UI with a Prefab chart, plus purchase confirmation with elicitation |
 | [Exercise 4](exercise4.md) | Write an agent skill that teaches your agent how to use your server's tools |
 
 ## Agenda
@@ -32,7 +32,7 @@ The workshop is aimed at Python developers who are curious about building tools 
 | MCP 101: agents, tool calling, clients, servers, and hosts (Exercise 1) | 40 min |
 | Build an MCP server with FastMCP (Exercise 2) | 45 min |
 | Break | 10 min |
-| MCP Apps (Exercise 3) | 40 min |
+| MCP Apps and elicitation (Exercise 3) | 40 min |
 | Agent skills (Exercise 4) | 25 min |
 | Next steps: deployment, security, and further learning | 10 min |
 

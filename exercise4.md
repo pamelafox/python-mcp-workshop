@@ -107,7 +107,7 @@ Start a **new** chat or session so that your agent discovers the new skill.
 
    You should see the agent read `SKILL.md` early on, then call `list_products`, and then present a plan as a table. It should **not** buy anything yet.
 
-3. Approve the plan, and watch the agent call `buy_product` for each product. If you did the elicitation bonus in Exercise 3, you'll also confirm each purchase in a form. Both layers are useful: the skill makes the agent ask about the overall plan, and elicitation makes the *server* ask about each purchase, even when no skill is loaded.
+3. Approve the plan, and watch the agent call `buy_product` for each product. Since you added elicitation in Exercise 3, you'll also confirm each purchase in a form. Both layers are useful: the skill makes the agent ask about the overall plan, and elicitation makes the *server* ask about each purchase, even when no skill is loaded.
 
 4. Test what happens when details are missing:
 

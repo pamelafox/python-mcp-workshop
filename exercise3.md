@@ -1,13 +1,13 @@
-# Exercise 3: Add an MCP App UI to your server
+# Exercise 3: Add an MCP App UI and elicitation to your server
 
-In this exercise, you'll add a visual UI to your store server from [Exercise 2](exercise2.md) using [Prefab UI](https://gofastmcp.com/apps/prefab), an interactive component library for FastMCP apps. Instead of returning plain text, your tool will render a chart directly in the conversation. If you have extra time, a bonus section shows how to ask the user to confirm purchases with elicitation.
+In this exercise, you'll add a visual UI to your store server from [Exercise 2](exercise2.md) using [Prefab UI](https://gofastmcp.com/apps/prefab), an interactive component library for FastMCP apps. Instead of returning plain text, your tool will render a chart directly in the conversation. Then you'll use elicitation to ask the user to confirm purchases.
 
 - [Step 1: Add an inventory chart tool](#step-1-add-an-inventory-chart-tool)
-- [Bonus: Purchase confirmation with elicitation](#bonus-purchase-confirmation-with-elicitation)
+- [Step 2: Purchase confirmation with elicitation](#step-2-purchase-confirmation-with-elicitation)
 - [Take it further](#take-it-further)
 - [Related reading](#related-reading)
 
-> 🪧 **Agent support:** MCP Apps are a newer MCP feature, so not every agent supports them yet. GitHub Copilot in VS Code (including Codespaces) and MCPJam support them. Terminal-based agents can't render app UIs, so they'll show the tool's text fallback instead. Check the [MCP client feature matrix](https://modelcontextprotocol.io/clients) for your agent.
+> 🪧 **Agent support:** MCP Apps and elicitation are newer MCP features, so not every agent supports them yet. GitHub Copilot in VS Code (including Codespaces) and MCPJam support both. Terminal-based agents can't render app UIs, so they'll show the tool's text fallback instead. Check the [MCP client feature matrix](https://modelcontextprotocol.io/clients) for your agent.
 
 > 🏃 **Catching up?** If you didn't finish Exercise 2, start from the solution:
 >
@@ -71,7 +71,7 @@ Behind the scenes, the tool's metadata points at a `ui://` resource containing t
 
 ---
 
-## Bonus: Purchase confirmation with elicitation
+## Step 2: Purchase confirmation with elicitation
 
 Right now, the agent can spend your money without asking! Instead of buying immediately, have the server ask the user to confirm the purchase. This uses [elicitation](https://gofastmcp.com/servers/elicitation), a way for the server to request structured input from the user while handling a tool call.
 

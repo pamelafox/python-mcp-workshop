@@ -523,8 +523,8 @@
 							<tr><td>Building an MCP server</td><td>15 min</td></tr>
 							<tr><td>Exercise: Build your own server</td><td>30 min</td></tr>
 							<tr><td>☕️ break</td><td>10 min</td></tr>
-							<tr><td>MCP Apps</td><td>15 min</td></tr>
-							<tr><td>Exercise: Add an MCP App UI</td><td>25 min</td></tr>
+							<tr><td>MCP Apps and elicitation</td><td>15 min</td></tr>
+							<tr><td>Exercise: Add an MCP App UI and elicitation</td><td>25 min</td></tr>
 							<tr><td>Agent skills</td><td>10 min</td></tr>
 							<tr><td>Exercise: Write a skill for your server</td><td>15 min</td></tr>
 							<tr><td>Next steps</td><td>10 min</td></tr>
@@ -1248,7 +1248,7 @@ async def add_expense(
 				</section>
 
 				<section class="heading-only">
-					<h2>MCP Apps</h2>
+					<h2>MCP Apps and elicitation</h2>
 					<aside class="notes">MCP servers can do more than return plain strings.</aside>
 				</section>
 
@@ -1324,7 +1324,7 @@ async def add_expense(
 						</div>
 					</div>
 					<aside class="notes">
-						Elicitations let a server ask the user for input while handling a request, such as a tools/call. In the 2026-07-28 protocol, the server returns an input-required result and the client retries the request with the answer; older protocol versions sent a server-to-client request in the middle of the call instead. Form mode collects structured input in the client and must not be used for secrets; URL mode handles sensitive or external flows out of band. Purchase confirmation with elicitation is a bonus section in exercise 3, and the expenses example server shows a complete implementation.
+						Elicitations let a server ask the user for input while handling a request, such as a tools/call. In the 2026-07-28 protocol, the server returns an input-required result and the client retries the request with the answer; older protocol versions sent a server-to-client request in the middle of the call instead. Form mode collects structured input in the client and must not be used for secrets; URL mode handles sensitive or external flows out of band. Attendees add purchase confirmation with elicitation in exercise 3, and the expenses example server shows a complete implementation.
 					</aside>
 				</section>
 
@@ -1599,16 +1599,16 @@ def render_expenses() -> PrefabApp:
 
 				<section>
 					<div style="position: absolute; top: 38px; right: 58px; font-size: 0.72em; font-weight: 700; color: var(--deck-heading); padding: 8px 14px; border: 2px solid rgba(255, 50, 200, 0.45); border-radius: 8px; background: rgba(255, 255, 255, 0.72);">⏳ 25 min</div>
-					<h3><span class="exercise-label">Exercise 3</span>Add an MCP App UI to your server</h3>
+					<h3><span class="exercise-label">Exercise 3</span>Add an MCP App UI and elicitation</h3>
 					<p><a href="https://github.com/pamelafox/python-mcp-workshop/blob/main/exercise3.md" target="_blank"><code>exercise3.md</code></a></p>
 					<ol>
 						<li>Add a tool that returns a Prefab bar chart.</li>
 						<li>Ask your agent to show the inventory chart.</li>
 						<li>Buy a product, then view the chart again.</li>
+						<li>Confirm purchases with elicitation.</li>
 					</ol>
-					<p class="muted" style="font-size: 0.7em;">Bonus: confirm purchases with elicitation.</p>
 					<aside class="notes">
-						Give attendees time to work through exercise3.md. Remind them to restart the server after adding the Prefab UI tool. Elicitation is a bonus section for anyone who finishes early. Terminal agents won't render the app UI, so suggest VS Code or MCPJam for this exercise.
+						Give attendees time to work through exercise3.md. Remind them to restart the server and reconnect their agent after each step. Terminal agents won't render the app UI, so suggest VS Code or MCPJam for this exercise.
 					</aside>
 				</section>
 

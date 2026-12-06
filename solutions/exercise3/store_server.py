@@ -1,8 +1,9 @@
 import logging
 from typing import Annotated
 
-from fastmcp import FastMCP
+from fastmcp import Context, FastMCP
 from fastmcp.exceptions import ToolError
+from mcp.types import ElicitRequest, ElicitRequestFormParams, InputRequiredResult
 from prefab_ui.app import PrefabApp
 from prefab_ui.components import Column, Heading
 from prefab_ui.components.charts import BarChart, ChartSeries
@@ -33,15 +34,36 @@ async def list_products() -> dict:
 async def buy_product(
     name: Annotated[str, "Name of the product to buy"],
     quantity: Annotated[int, Field(description="Number of items to buy", ge=1)],
-) -> str:
-    """Buy a product from the store, reducing its inventory."""
+    ctx: Context,
+) -> str | InputRequiredResult:
+    """Buy a product from the store, with user confirmation."""
     if name not in INVENTORY:
         raise ToolError(f"'{name}' is not available in the store.")
     product = INVENTORY[name]
     if product["quantity"] < quantity:
         raise ToolError(f"Only {product['quantity']} units of '{name}' are in stock.")
-    product["quantity"] -= quantity
     total = product["price"] * quantity
+
+    # First round: no answers yet, so ask the user to confirm with a form
+    if ctx.input_responses is None:
+        form = ElicitRequestFormParams(
+            message=f"Buy {quantity}x {name} for ${total:.2f}?",
+            requested_schema={
+                "type": "object",
+                "properties": {"confirm": {"type": "boolean", "title": "Confirm purchase"}},
+                "required": ["confirm"],
+            },
+        )
+        return InputRequiredResult(
+            result_type="input_required",
+            input_requests={"confirm": ElicitRequest(method="elicitation/create", params=form)},
+        )
+
+    # Second round: the client called again with the user's answer
+    answer = ctx.input_responses["confirm"]
+    if answer.action != "accept" or not answer.content["confirm"]:
+        return "Purchase cancelled."
+    product["quantity"] -= quantity
     return f"Purchased {quantity}x {name} for ${total:.2f}. Remaining stock: {product['quantity']}."
 
 
