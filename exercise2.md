@@ -252,17 +252,28 @@ The first command lists your tools, including their parameter names. In the seco
 
 [MCPJam](https://www.mcpjam.com/) is a web-based MCP playground that lets you interact with your server through a chat-like UI. It's a nice middle ground between the raw Inspector and a full coding agent.
 
-> 🪧 **Note:** MCPJam does not work in GitHub Codespaces, for the same reason as the Inspector web UI.
+> 🪧 **Note:** MCPJam and MCP Inspector both use port 6274, so stop MCP Inspector (Ctrl+C in its terminal) before you start MCPJam.
 
-1. Launch MCPJam locally (needed to access localhost servers):
+1. In a new terminal (keep the server running), launch MCPJam:
 
    ```bash
    npx @mcpjam/inspector@latest
    ```
 
-2. Open the "Servers" tab and select "Add Server". Add the local server at `http://localhost:8420/mcp`.
-3. Open the "Tools" tab and try out the server tools.
-4. Open the "Chat" tab and enter prompts like listing products and buying products.
+   The terminal prints a link with a token, like `http://127.0.0.1:6274/#token=...`.
+
+2. Open MCPJam in your browser:
+
+   - **Local or Dev Container**: Open the printed link.
+   - **GitHub Codespaces**: Open the forwarded port 6274 from the **Ports** tab. MCPJam asks for the link from your terminal, since you're using a different address. Select **Paste the link instead**, paste the full link from the terminal, and select **Open MCPJam**.
+
+     <img src="docs/screenshot_mcpjam_token.png" alt="Screenshot of the MCPJam page asking for the link from the terminal, with the Paste the link instead field" width="450">
+
+3. If MCPJam asks whether to let agents use your browser, select **Not now**.
+4. Add your server, using the same URL that you used for MCP Inspector: `http://localhost:8420/mcp` locally, or the public forwarded URL ending in `/mcp` in Codespaces.
+5. Open the **Playground** to see your server's tools, and chat with them using different models. Try prompts like listing products and buying products.
+
+   ![Screenshot of the MCPJam Playground showing the list_products and buy_product tools, with chat panes for several models](docs/screenshot_mcpjam_playground.png)
 
 ---
 
