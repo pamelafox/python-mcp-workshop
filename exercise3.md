@@ -75,7 +75,7 @@ Behind the scenes, the tool's metadata points at a `ui://` resource containing t
 
 Right now, the agent can spend your money without asking! Instead of buying immediately, have the server ask the user to confirm the purchase. This uses [elicitation](https://gofastmcp.com/servers/elicitation), a way for the server to request structured input from the user while handling a tool call.
 
-In the current version of MCP (2026-07-28), the server can't pause in the middle of a tool call to send the user a question. Instead, elicitation takes multiple round trips:
+Elicitation takes two round trips between the agent and your server:
 
 1. The agent calls `buy_product`. Instead of a normal result, the tool returns an `InputRequiredResult` that describes the form to show the user.
 2. The agent's host shows the form to the user, and collects their answer.
