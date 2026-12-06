@@ -213,6 +213,8 @@ So far, your skill is a standalone folder, so only people with a copy of this re
     npx @modelcontextprotocol/inspector --cli http://localhost:8420/mcp --transport http --method resources/list
     ```
 
+    You should see `skill://` resources for `SKILL.md`, the quantity guide, and a `_manifest` that lists the skill's files. You'll also see a `ui://` resource: that's the HTML for your inventory chart app from Exercise 3.
+
 6. Reconnect your agent: in VS Code, select **Restart** above the `product-store` server in `.mcp.json`. Then start a new chat, and send the brunch prompt from Step 3 again. Your agent should ask whether it can load skills from the `product-store` server. Allow it, and the agent follows the skill just like it did from disk.
 
 ---
