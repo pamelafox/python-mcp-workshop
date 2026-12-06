@@ -265,13 +265,16 @@ The first command lists your tools, including their parameter names. In the seco
 2. Open MCPJam in your browser:
 
    - **Local or Dev Container**: Open the printed link.
-   - **GitHub Codespaces**: Open the forwarded port 6274 from the **Ports** tab. MCPJam asks for the link from your terminal, since you're using a different address. Select **Paste the link instead**, paste the full link from the terminal, and select **Open MCPJam**.
+   - **GitHub Codespaces**: Open the forwarded port 6274 from the **Ports** tab. MCPJam asks for the link from your terminal, since you're using a different address. Select **Paste the link instead**, paste the full link from the terminal, and select **Open MCPJam**. If MCPJam restarts, it prints a new link, so paste the new one.
 
      <img src="docs/screenshot_mcpjam_token.png" alt="Screenshot of the MCPJam page asking for the link from the terminal, with the Paste the link instead field" width="450">
 
-3. If MCPJam asks whether to let agents use your browser, select **Not now**.
-4. Add your server, using the same URL that you used for MCP Inspector: `http://localhost:8420/mcp` locally, or the public forwarded URL ending in `/mcp` in Codespaces.
-5. Open the **Playground** to see your server's tools, and chat with them using different models. Try prompts like listing products and buying products.
+3. Select **Get started**. In the **Connect to your MCP server** dialog, enter the same URL that you used for MCP Inspector: `http://localhost:8420/mcp` locally, or the public forwarded URL ending in `/mcp` in Codespaces. Then select **Connect**.
+
+   <img src="docs/screenshot_mcpjam_connect.png" alt="Screenshot of the Connect to your MCP server dialog with a Codespaces URL" width="450">
+
+4. Once MCPJam shows that it's connected to your server's tools, select **Open Playground**. If MCPJam asks whether to let agents use your browser, select **Not now**.
+5. In the Playground, you can see your server's tools, and chat with them using different models. Try prompts like listing products and buying products.
 
    ![Screenshot of the MCPJam Playground showing the list_products and buy_product tools, with chat panes for several models](docs/screenshot_mcpjam_playground.png)
 
