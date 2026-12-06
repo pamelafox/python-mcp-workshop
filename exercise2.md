@@ -246,7 +246,7 @@ npx @modelcontextprotocol/inspector --cli http://localhost:8420/mcp --transport 
 npx @modelcontextprotocol/inspector --cli http://localhost:8420/mcp --transport http --method tools/call --tool-name buy_product --tool-arg name=Croissant quantity=2
 ```
 
-Replace `Croissant` with a product from your own store.
+The first command lists your tools, including their parameter names. In the second command, replace `name` and `quantity` with your `buy_product` tool's parameter names, and `Croissant` with a product from your store.
 
 ### MCPJam
 
