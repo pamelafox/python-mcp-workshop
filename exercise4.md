@@ -7,7 +7,7 @@ Your MCP server gives the agent new *capabilities*: tools it can call. An [agent
 - [Step 3: Try out the skill](#step-3-try-out-the-skill)
 - [Step 4: Add a reference file](#step-4-add-a-reference-file)
 - [Step 5: Customize the skill for your store](#step-5-customize-the-skill-for-your-store)
-- [Step 6 (optional): Serve the skill from your MCP server](#step-6-optional-serve-the-skill-from-your-mcp-server)
+- [Step 6: Serve the skill from your MCP server](#step-6-serve-the-skill-from-your-mcp-server)
 - [Take it further](#take-it-further)
 
 Before you start, make sure that your store server is running over HTTP and that your agent is connected to it:
@@ -172,7 +172,7 @@ Now make the skill your own. Pick one or more of these changes, then test the sk
 
 > 💡 **Tip:** If the agent doesn't use your skill when you expect it to, the description is usually the problem. Add the words and phrases that users actually say, and keep the description specific enough that it doesn't match unrelated tasks.
 
-## Step 6 (optional): Serve the skill from your MCP server
+## Step 6: Serve the skill from your MCP server
 
 So far, your skill is a standalone folder, so only people with a copy of this repository get it. A skill can also be served by the MCP server itself, using the MCP [skills extension](https://modelcontextprotocol.io/seps/2640-skills-extension). Then everyone who connects to your server gets the skill, and they get updates as soon as you redeploy the server.
 
