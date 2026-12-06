@@ -81,8 +81,6 @@ Elicitation takes two round trips between the agent and your server:
 2. The agent's host shows the form to the user, and collects their answer.
 3. The agent calls `buy_product` again, with the same arguments plus the user's answer. The tool runs again from the top, reads the answer from `ctx.input_responses`, and completes (or cancels) the purchase.
 
-Because every round is an ordinary request, this works even when a server is stateless or runs on several machines.
-
 Add these imports at the top of your file:
 
 ```python
