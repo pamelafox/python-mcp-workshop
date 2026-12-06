@@ -1381,6 +1381,34 @@ async def add_expense(
 					</aside>
 				</section>
 
+				<section class="no-code-badge">
+					<h3>Elicitations in FastMCP</h3>
+					<pre style="margin-top: 18px; max-height: none; overflow: hidden;"><code class="language-python" style="font-size: 0.66em; line-height: 1.16; max-height: none; overflow: hidden;" data-trim data-noescape>
+@mcp.tool
+async def remove_expenses_for_date(
+  expense_date: Annotated[date, "Date to remove expenses for"],
+  ctx: Context,
+) -&gt; str | InputRequiredResult:
+  if ctx.input_responses is None:  # Round 1: ask
+    return InputRequiredResult(
+      result_type="input_required",
+      input_requests={"confirm": ElicitRequest(
+        method="elicitation/create",
+        params=ElicitRequestFormParams(
+          message=f"Delete expenses from {expense_date}?",
+          requested_schema=CONFIRM_SCHEMA))})
+
+  answer = ctx.input_responses["confirm"]  # Round 2: answer
+  if answer.action != "accept" or not answer.content["confirm"]:
+    return "Deletion cancelled."
+  # Delete matching rows from expenses.csv ...
+					</code></pre>
+					<p class="muted" style="font-size: 0.68em; margin-top: 14px;">🔗 Full example: <a target="_blank" href="https://github.com/pamelafox/python-mcp-workshop/blob/main/servers/expenses_tracker.py"><code>expenses_tracker.py</code></a><br>📖 Learn more: <a target="_blank" href="https://gofastmcp.com/servers/elicitation">gofastmcp.com/servers/elicitation</a></p>
+					<aside class="notes">
+						The tool runs twice. In the first round, there are no input responses yet, so it returns an InputRequiredResult describing the form. The client shows the form, then calls the tool again with the answer in ctx.input_responses. For agents that still speak older protocol versions, FastMCP's ctx.elicit() sends the request mid-call instead; the full example server handles both.
+					</aside>
+				</section>
+
 				<section>
 					<h3>MCP Apps</h3>
 					<p class="lead" style="font-size: 0.82em; margin-bottom: 16px;">MCP Apps let tools return rich, interactive UI that renders inside chat.</p>
