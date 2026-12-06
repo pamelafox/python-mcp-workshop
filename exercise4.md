@@ -201,13 +201,19 @@ So far, your skill is a standalone folder, so only people with a copy of this re
     mcp.add_provider(SkillCatalogProvider([Skill.from_directory(SKILL_DIR)]))
     ```
 
-4. Restart the server, and check the skill's files with the Inspector CLI. Each file is served as a `skill://` resource:
+4. Restart the server: stop it (Ctrl+C) and start it again.
+
+    ```bash
+    uv run servers/store_server.py
+    ```
+
+5. Check the skill's files with the Inspector CLI. Each file is served as a `skill://` resource:
 
     ```bash
     npx @modelcontextprotocol/inspector --cli http://localhost:8420/mcp --transport http --method resources/list
     ```
 
-5. Start a new session in your agent, and send the brunch prompt from Step 3 again. Your agent should ask whether it can load skills from the `product-store` server. Allow it, and the agent follows the skill just like it did from disk.
+6. Reconnect your agent: in VS Code, select **Restart** above the `product-store` server in `.mcp.json`. Then start a new chat, and send the brunch prompt from Step 3 again. Your agent should ask whether it can load skills from the `product-store` server. Allow it, and the agent follows the skill just like it did from disk.
 
 ---
 
