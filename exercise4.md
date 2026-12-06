@@ -155,13 +155,6 @@ Skills can bundle supporting files that the agent loads only when it needs them.
 
 3. Start a new chat or session, and send the brunch prompt from Step 3 again. Check that the agent reads the quantity guide, and that the new plan follows it.
 
-> 🏃 **Catching up?** The finished skill, including the quantity guide, is in [solutions/exercise4/event-shopping-planner](solutions/exercise4/event-shopping-planner). Copy it into your project with:
->
-> ```bash
-> mkdir -p .agents/skills
-> cp -r solutions/exercise4/event-shopping-planner .agents/skills/
-> ```
-
 ---
 
 ## Step 5: Customize the skill for your store
