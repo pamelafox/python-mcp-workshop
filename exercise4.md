@@ -176,31 +176,32 @@ Now make the skill your own. Pick one or more of these changes, then test the sk
 
 So far, your skill is a standalone folder, so only people with a copy of this repository get it. A skill can also be served by the MCP server itself, using the MCP [skills extension](https://modelcontextprotocol.io/seps/2640-skills-extension). Then everyone who connects to your server gets the skill, and they get updates as soon as you redeploy the server.
 
-> 🪧 **Agent support:** Skills over MCP is a brand-new feature, supported in VS Code 1.147+. Check [caniuse.dev](https://caniuse.dev/) for other agents. To try it in VS Code:
->
-> 1. Enable the `chat.agentHost.mcpSkills.enabled` setting.
-> 2. Add the store server to `~/.copilot/mcp-config.json`:
->
->    ```json
->    {
->      "mcpServers": {
->        "product-store": {
->          "type": "http",
->          "url": "http://localhost:8420/mcp",
->          "tools": ["*"]
->        }
->      }
->    }
->    ```
+> 🪧 **Agent support:** Skills over MCP is a brand-new feature, supported in VS Code 1.147+. Check [caniuse.dev](https://caniuse.dev/) for other agents.
 
-1. Move the skill folder next to your server, so that your agent doesn't also load it from `.agents/skills/`:
+1. In VS Code, enable the `chat.agentHost.mcpSkills.enabled` setting.
+
+2. Add the store server to `~/.copilot/mcp-config.json`:
+
+    ```json
+    {
+      "mcpServers": {
+        "product-store": {
+          "type": "http",
+          "url": "http://localhost:8420/mcp",
+          "tools": ["*"]
+        }
+      }
+    }
+    ```
+
+3. Move the skill folder next to your server, so that your agent doesn't also load it from `.agents/skills/`:
 
     ```bash
     mkdir -p servers/skills
     mv .agents/skills/event-shopping-planner servers/skills/
     ```
 
-2. In `servers/store_server.py`, add these imports:
+4. In `servers/store_server.py`, add these imports:
 
     ```python
     from pathlib import Path
@@ -209,20 +210,20 @@ So far, your skill is a standalone folder, so only people with a copy of this re
     from fastmcp.skills.provider import SkillCatalogProvider
     ```
 
-3. After the line that creates `mcp`, load the skill folder and add it to the server:
+5. After the line that creates `mcp`, load the skill folder and add it to the server:
 
     ```python
     SKILL_DIR = Path(__file__).parent / "skills" / "event-shopping-planner"
     mcp.add_provider(SkillCatalogProvider([Skill.from_directory(SKILL_DIR)]))
     ```
 
-4. Restart the server, and check the skill's files with the Inspector CLI. Each file is served as a `skill://` resource:
+6. Restart the server, and check the skill's files with the Inspector CLI. Each file is served as a `skill://` resource:
 
     ```bash
     npx @modelcontextprotocol/inspector --cli http://localhost:8420/mcp --transport http --method resources/list
     ```
 
-5. Start a new session in your agent, and send the brunch prompt from Step 3 again. Your agent should ask whether it can load skills from the `product-store` server. Allow it, and the agent follows the skill just like it did from disk.
+7. Start a new session in your agent, and send the brunch prompt from Step 3 again. Your agent should ask whether it can load skills from the `product-store` server. Allow it, and the agent follows the skill just like it did from disk.
 
 ---
 
