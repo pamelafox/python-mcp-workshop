@@ -204,20 +204,37 @@ Developer tools let you test your server directly, without an LLM deciding what 
 
 [MCP Inspector](https://github.com/modelcontextprotocol/inspector) is the official tool for inspecting tools, resources, prompts, and raw MCP messages.
 
-> 🪧 **Note:** The Inspector web UI does not work in GitHub Codespaces, due to cross-domain issues between the forwarded Inspector UI and the forwarded MCP server port. In Codespaces, use the [Inspector CLI](#inspector-cli-works-in-codespaces) instead.
+1. Find the URL of your server:
 
-1. In a new terminal (keep the server running), launch the inspector:
+   - **Local or Dev Container**: Use `http://localhost:8420/mcp`.
+   - **GitHub Codespaces**: The Inspector runs in your browser, so it needs your server's forwarded URL:
+     1. In the bottom panel, open the **Ports** tab, and find the row for port `8420`.
+     2. Right-click the row, and select **Port Visibility** → **Public**.
+     3. Right-click the row again, and select **Copy Local Address**. Your server's URL is that address followed by `/mcp`, like `https://your-codespace-name-8420.app.github.dev/mcp`.
+
+     > 🔒 A public port lets anyone with the URL call your server's tools. When you're done testing, set the port visibility back to **Private**.
+
+2. In a new terminal (keep the server running), launch the Inspector, and open it in your browser:
 
    ```bash
    npx @modelcontextprotocol/inspector
    ```
 
-2. In the Inspector UI, connect to `http://localhost:8420/mcp` using the "Streamable HTTP" transport.
-3. Click **Tools** to see your `list_products` and `buy_product` tools. Click a tool, fill in any arguments, and run it to see the result. Try a quantity of `0` to see the validation error.
+3. In the **Servers** tab, select **Add Servers** → **Add manually**.
 
-### Inspector CLI (works in Codespaces)
+   <img src="docs/screenshot_inspector_add_server.png" alt="Screenshot of the Add Servers menu with the Add manually option" width="500">
 
-The Inspector also has a command-line mode, which works anywhere, including Codespaces:
+4. Give the server an ID, like `product-store`. Select the `streamable-http` transport, enter your server's URL, and then select **Save**.
+
+   <img src="docs/screenshot_inspector_edit_server.png" alt="Screenshot of the Edit server dialog with the server ID, the streamable-http transport, and a Codespaces URL" width="500">
+
+5. Open the **Tools** tab to see your `list_products` and `buy_product` tools. Select a tool, fill in any arguments, and select **Execute Tool** to see the result. Try a quantity of `0` to see the validation error.
+
+   ![Screenshot of the Tools tab with the result of a buy_product call](docs/screenshot_inspector_tool_result.png)
+
+### Inspector CLI
+
+The Inspector also has a command-line mode, which runs in your terminal, so it works with `localhost` everywhere, including Codespaces:
 
 ```bash
 npx @modelcontextprotocol/inspector --cli http://localhost:8420/mcp --transport http --method tools/list
