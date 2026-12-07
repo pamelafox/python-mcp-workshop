@@ -160,9 +160,24 @@ With the server running, add it to your coding agent from Exercise 1.
 
 ### Claude Code Desktop
 
-1. Add the `product-store` server to `.mcp.json`, as shown in step 1 of the VS Code instructions above. Use a text editor other than Claude Code Desktop, which can't edit `.mcp.json`.
+1. Add the server to `.mcp.json`, alongside any servers from Exercise 1. Use a text editor other than Claude Code Desktop, which can't edit `.mcp.json`.
+
+    ```json
+    {
+      "mcpServers": {
+        "product-store": {
+          "type": "http",
+          "url": "http://localhost:8420/mcp"
+        }
+      }
+    }
+    ```
+
 2. Start a new session in Claude Code.
-3. Try a prompt like "What products are available in the store?" Make sure that Claude Code uses the MCP tool, rather than reading `store_server.py`.
+
+3. Confirm that Claude Code can see your tools by asking "What tools do you have from the product-store MCP server?" It should describe tools for listing and buying products.
+
+4. Try a prompt like "What products are available in the store?" Make sure that Claude Code uses the MCP server to answer the question, **not** the local file. If you don't see an MCP tool call, start a new session so that Claude Code doesn't base its answer off the file itself.
 
 ### Buy products
 
