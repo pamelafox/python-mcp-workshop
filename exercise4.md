@@ -184,7 +184,7 @@ Now make the skill your own. Pick one or more of these changes, then test the sk
 
 So far, your skill is a standalone folder, so only people with a copy of this repository get it. A skill can also be served by the MCP server itself, using the MCP [skills extension](https://modelcontextprotocol.io/seps/2640-skills-extension). Then everyone who connects to your server gets the skill, and they get updates as soon as you redeploy the server.
 
-> 🪧 **Agent support:** Skills over MCP is a brand-new feature, supported in VS Code 1.147+. Check [caniuse.dev](https://caniuse.dev/) for other agents.
+> 🪧 **Agent support:** Skills over MCP is a brand-new feature, supported in VS Code 1.147+ and Claude Code Desktop. Check [caniuse.dev](https://caniuse.dev/) for other agents.
 
 1. Move the skill folder next to your server, so that your agent doesn't also load it from the project skills folder:
 
@@ -234,9 +234,13 @@ So far, your skill is a standalone folder, so only people with a copy of this re
 
     You should see `skill://` resources for `SKILL.md`, the quantity guide, and a `_manifest` that lists the skill's files. You'll also see a `ui://` resource: that's the HTML for your inventory chart app from Exercise 3.
 
-6. Reconnect your agent: in VS Code, select **Restart** above the `product-store` server in `.mcp.json`. Then start a new chat, and send the brunch prompt from Step 3 again. VS Code should ask whether to allow skills from the `product-store` server. Select **Allow Once**, and the agent follows the skill just like it did from disk.
+6. Reconnect your agent, and send the brunch prompt from Step 3 again:
 
-    <img src="docs/screenshot_vscode_mcp_skill_consent.png" alt="Screenshot of VS Code asking Allow Skills from product-store, with Allow Once and Not Now buttons" width="450">
+    - **GitHub Copilot in VS Code**: Select **Restart** above the `product-store` server in `.mcp.json`, and start a new chat. VS Code should ask whether to allow skills from the `product-store` server. Select **Allow Once**, and the agent follows the skill just like it did from disk.
+
+        <img src="docs/screenshot_vscode_mcp_skill_consent.png" alt="Screenshot of VS Code asking Allow Skills from product-store, with Allow Once and Not Now buttons" width="450">
+
+    - **Claude Code Desktop**: Start a new session. Claude Code runs the skill as `product-store:event-shopping-planner`, and reads the quantity guide as a `skill://` resource from the server.
 
 ---
 
