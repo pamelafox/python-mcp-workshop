@@ -44,7 +44,7 @@ Project skills live in a folder of your repository. The folder depends on your a
 | --- | --- |
 | GitHub Copilot in VS Code | `.agents/skills/`, `.github/skills/`, or `.claude/skills/` |
 | Codex | `.agents/skills/` |
-| Claude Code | `.claude/skills/` |
+| Claude Code (Desktop or CLI) | `.claude/skills/` |
 | Other agents | Usually `.agents/skills/`; check your agent's documentation |
 
 The steps below use `.agents/skills/`. If you're using Claude Code, use `.claude/skills/` instead.
@@ -96,7 +96,7 @@ Start a **new** chat or session so that your agent discovers the new skill.
 1. Check that your agent found the skill:
 
    - **GitHub Copilot in VS Code**: Type `/` in the chat, and look for `event-shopping-planner` in the list.
-   - **Claude Code**: Type `/` and look for `event-shopping-planner`.
+   - **Claude Code Desktop**: Type `/` in the prompt box and look for `event-shopping-planner`.
    - **Codex**: Type `$` and look for `event-shopping-planner`.
 
 2. Test whether the agent picks the skill on its own, based on its description:
@@ -119,7 +119,7 @@ Start a **new** chat or session so that your agent discovers the new skill.
 
 5. You can also invoke the skill explicitly, which is helpful when the agent doesn't pick it on its own:
 
-   - **GitHub Copilot or Claude Code**: `/event-shopping-planner 8 people, team meeting, $40 budget`
+   - **GitHub Copilot or Claude Code Desktop**: `/event-shopping-planner 8 people, team meeting, $40 budget`
    - **Codex**: `$event-shopping-planner 8 people, team meeting, $40 budget`
 
 ---
