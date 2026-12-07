@@ -210,7 +210,7 @@ Claude Code reads the same `.mcp.json` file as VS Code.
    }
    ```
 
-2. Start a new session in Claude Code. If Claude Code asks whether to use the MCP servers from `.mcp.json`, approve them.
+2. Start a new session in Claude Code. Since you already trusted the workspace, Claude Code connects to the servers in `.mcp.json` without asking.
 3. Ask a question that can be answered by the MCP server:
 
    ```text
