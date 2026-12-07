@@ -536,6 +536,11 @@
 			background: rgba(243, 234, 247, 0.55);
 		}
 
+		.reveal table tbody tr:last-child th,
+		.reveal table tbody tr:last-child td {
+			border-bottom: 1px solid var(--deck-border);
+		}
+
 		.reveal section:not(.heading-only)::before {
 			border-radius: 24px;
 			background: var(--plc-nearwhite);
@@ -586,6 +591,22 @@
 		.reveal .decision-a.skill { background: #945bae; }
 		.reveal .decision-a.both { background: #1d1449; }
 		.reveal .decision-a.plugin { background: #b05ac4; }
+
+		.reveal p,
+		.reveal li,
+		.reveal td,
+		.reveal th,
+		.reveal h4,
+		.reveal .decision-q,
+		.reveal .decision-a {
+			text-wrap: pretty;
+		}
+
+		.reveal h1,
+		.reveal h2,
+		.reveal h3 {
+			text-wrap: balance;
+		}
 
 		.reveal .controls {
 			color: var(--plc-ink);
@@ -1183,7 +1204,7 @@
 							<p>Install from Extensions:</p>
 							<img class="client-shot" src="screenshot_vscode_mcpextensions2.png" alt="VS Code extensions marketplace search results for MCP servers" style="width: 68%; margin: 0 0 0.7em 0;">
 							<p>Or configure <code>.mcp.json</code> file:</p>
-								<pre style="width: 95%; padding: 8px 10px; background: rgba(255, 219, 136, 0.28);"><code class="language-json" style="font-size: 0.9em; line-height: 1.2;">{
+								<pre style="width: 95%; padding: 8px 10px; background: rgba(255, 219, 136, 0.28);"><code class="language-json" style="font-size: 0.78em; line-height: 1.2;">{
   "mcpServers": {
     "mslearn": {
       "type": "http",
@@ -1437,12 +1458,12 @@ async def add_expense(
 					<div class="two-column">
 						<div>
 							<p><strong>MCP Inspector</strong></p>
-							<pre><code class="language-bash" data-trim>npx @modelcontextprotocol/inspector</code></pre>
+							<pre><code class="language-bash" data-trim style="font-size: 0.95em;">npx @modelcontextprotocol/inspector</code></pre>
 							<p class="muted">Official local tester for inspecting tools, resources, prompts, and raw MCP messages.</p>
 						</div>
 						<div>
 							<p><strong>MCPJam</strong></p>
-							<pre><code class="language-bash" data-trim>npx @mcpjam/inspector@latest</code></pre>
+							<pre><code class="language-bash" data-trim style="font-size: 0.95em;">npx @mcpjam/inspector@latest</code></pre>
 							<p class="muted">A friendly web UI for trying MCP servers during development. <a target="_blank" href="https://www.mcpjam.com/">mcpjam.com</a></p>
 						</div>
 					</div>
@@ -1893,7 +1914,7 @@ description: Plan and buy products from
 					<h3>Where skills live</h3>
 					<table style="font-size: 0.8em; margin-top: 16px;">
 						<thead>
-							<tr><th>Agent</th><th>Project skills</th><th>Personal skills</th></tr>
+							<tr><th style="width: 22%; white-space: nowrap;">Agent</th><th>Project skills</th><th>Personal skills</th></tr>
 						</thead>
 						<tbody>
 							<tr><td><strong>GitHub Copilot</strong></td><td><code>.agents/skills/</code>, <code>.github/skills/</code>, <code>.claude/skills/</code></td><td><code>~/.agents/skills/</code>, <code>~/.copilot/skills/</code></td></tr>
@@ -1993,13 +2014,13 @@ my-plugin/
 
 				<section>
 					<h3>Three ways to ship a skill</h3>
-					<table style="font-size: 0.7em; margin-top: 12px;">
+					<table style="font-size: 0.64em; margin-top: 8px;">
 						<thead>
 							<tr><th style="width: 16%;"></th><th>📁 Standalone folder</th><th>📦 Agent Plugin</th><th>🔌 Served over MCP</th></tr>
 						</thead>
 						<tbody>
 							<tr><td><strong>Package</strong></td><td><code>SKILL.md</code> folder in a repo or home directory</td><td><code>plugin.json</code> + <code>skills/</code> + <code>mcp.json</code></td><td><code>skill://</code> resources from an MCP server</td></tr>
-							<tr><td><strong>Install</strong></td><td>Commit it, or <code>gh skill install</code> / <code>npx skills add</code></td><td>The agent's plugin install command or marketplace</td><td>Connect to the server</td></tr>
+							<tr><td><strong>Install</strong></td><td>Commit it, or <code style="white-space: nowrap;">gh skill install</code> / <code style="white-space: nowrap;">npx skills add</code></td><td>The agent's plugin install command or marketplace</td><td>Connect to the server</td></tr>
 							<tr><td><strong>Updates</strong></td><td>Users pull or reinstall</td><td>Users update the plugin</td><td>Everyone gets the new version when you deploy</td></tr>
 							<tr><td><strong>MCP tools?</strong></td><td>Uses whatever servers the user has set up</td><td>Bundles the servers it needs</td><td>Tools and skills share one server and sign-in</td></tr>
 							<tr><td><strong>Support</strong></td><td>Nearly every coding agent</td><td>Clients implementing <a target="_blank" href="https://agent-plugins.org/">Agent Plugins</a> 1.0</td><td>Newest: VS Code 1.147+, Claude Code Desktop</td></tr>
