@@ -131,6 +131,8 @@ Store MCP server starting (HTTP mode on port 8420)
 
 The server is now listening at `http://localhost:8420/mcp`, using the **Streamable HTTP** transport. Leave it running in this terminal, and open a new terminal for any other commands.
 
+> 🔁 **Restarting:** Whenever you change the server code, stop the server (Ctrl+C) and start it again. Once you've connected your agent in the next step, it may also need to reconnect: in VS Code, select **Restart** above the server in `.mcp.json`; in Claude Code Desktop, start a new session. The inventory is stored in memory, so restarting also resets the stock.
+
 ---
 
 ## Step 6: Test with your coding agent
@@ -177,7 +179,7 @@ With the server running, add it to your coding agent from Exercise 1.
 
 3. Confirm that Claude Code can see your tools by asking "What tools do you have from the product-store MCP server?" It should describe tools for listing and buying products.
 
-4. Try a prompt like "What products are available in the store?" Make sure that Claude Code uses the MCP server to answer the question, **not** the local file. If you don't see an MCP tool call, start a new session so that Claude Code doesn't base its answer off the file itself.
+4. Try a prompt like "What products are available in the store?" Make sure that Claude Code uses the MCP server to answer the question, **not** the local file in the project.
 
 ### Buy products
 
@@ -198,8 +200,6 @@ Buy 3 unicorn cupcakes
 ```text
 Buy 1000 croissants
 ```
-
-> 🔁 **Restarting:** Whenever you change the server code, stop the server (Ctrl+C) and start it again. Your agent may also need to reconnect: in VS Code, select **Restart** above the server in `.mcp.json`; in Claude Code Desktop, start a new session. The inventory is stored in memory, so restarting also resets the stock.
 
 ---
 
