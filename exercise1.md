@@ -92,9 +92,9 @@ If you prefer to work without Docker or Codespaces, you can set up a local Pytho
 
 ## Step 2: Set up a coding agent
 
-Set up **one** of the coding agents from the instructions below: [GitHub Copilot in VS Code / Codespaces](#option-a-github-copilot-in-vs-code--codespaces), [Claude Code Desktop](#option-b-claude-code-desktop), or [Codex CLI](#option-c-codex-cli). If you're using Codespaces, the first option requires no installation.
+Set up **one** of the coding agents from the instructions below: [GitHub Copilot in VS Code / Codespaces](#option-a-github-copilot-in-vs-code--codespaces), or [Claude Code Desktop](#option-b-claude-code-desktop). If you're using Codespaces, the first option requires no installation.
 
-You are welcome to use another MCP-compatible coding agent, like [Goose](https://block.github.io/goose/) or [Pi](https://pi.dev/), but agents vary in how fully they support MCP features, so you may encounter issues. The exercises show instructions for the three agents above; for other agents, consult their documentation for adding MCP servers and skills.
+You are welcome to use another MCP-compatible coding agent, like Codex, [Goose](https://block.github.io/goose/), or [Pi](https://pi.dev/), but agents vary in how fully they support MCP features, so you may encounter issues. The exercises only show instructions for the two agents above.
 
 ### Option A: GitHub Copilot in VS Code / Codespaces
 
@@ -128,19 +128,6 @@ You are welcome to use another MCP-compatible coding agent, like [Goose](https:/
 5. Send a test message "Hello" to confirm the agent is working.
 6. Move on to [Step 3](#step-3-use-a-public-mcp-server-no-auth)
 
-### Option C: Codex CLI
-
-> You need a ChatGPT plan or an OpenAI API key for this option. For more details on MCP in Codex, see the [Codex MCP docs](https://developers.openai.com/codex/mcp).
-
-1. Install Codex CLI by following the [installation guide](https://developers.openai.com/codex/cli).
-2. Verify the installation:
-
-   ```bash
-   codex
-   ```
-
-3. Move on to [Step 3](#step-3-use-a-public-mcp-server-no-auth)
-
 ---
 
 ## Step 3: Use a public MCP server (no auth)
@@ -153,7 +140,7 @@ Now connect your coding agent to a **public MCP server** that requires no authen
 | [DeepWiki](https://docs.devin.ai/work-with-devin/deepwiki-mcp) | `https://mcp.deepwiki.com/mcp` | GitHub repository documentation |
 | [French government](https://github.com/datagouv/datagouv-mcp) | `https://mcp.data.gouv.fr/mcp` | French government data |
 
-Follow the instructions for your agent: [GitHub Copilot in VS Code](#github-copilot-in-vs-code--public-server), [Claude Code Desktop](#claude-code-desktop--public-server), or [Codex CLI](#codex-cli--public-server).
+Follow the instructions for your agent: [GitHub Copilot in VS Code](#github-copilot-in-vs-code--public-server) or [Claude Code Desktop](#claude-code-desktop--public-server).
 
 ### GitHub Copilot in VS Code — public server
 
@@ -220,26 +207,6 @@ Claude Code reads the same `.mcp.json` file as VS Code.
 4. Select **Loaded tools, used mslearn** above the answer to see which MCP tools Claude Code called, along with their inputs and outputs.
 
    ![Screenshot of Claude Code Desktop answering with the mslearn MCP server tools](docs/screenshot_claudedesktop_mslearn.png)
-
-### Codex CLI — public server
-
-1. Add the server:
-
-   ```bash
-   codex mcp add mslearn --url https://learn.microsoft.com/api/mcp
-   ```
-
-2. Verify it was added:
-
-   ```bash
-   codex mcp list
-   ```
-
-3. Ask a question that can be answered by the MCP server:
-
-   ```bash
-   codex "What kind of GPUs are available for Azure Container Apps?"
-   ```
 
 > 🔒 **Adding an MCP server is a trust decision.** The server's tool descriptions and results go straight into your agent's context, and its tools may act on your behalf. Only add servers from sources you trust, and review tool calls before approving them.
 
@@ -322,26 +289,4 @@ Our recommendation is to use the [Hugging Face MCP server](https://huggingface.c
 
    ```text
    What recent research papers are there about MCP?
-   ```
-
-### Codex CLI with authenticated server
-
-1. Add the Hugging Face MCP server:
-
-   ```bash
-   codex mcp add huggingface --url 'https://huggingface.co/mcp?login'
-   ```
-
-2. Start the OAuth flow, which opens a browser:
-
-   ```bash
-   codex mcp login huggingface
-   ```
-
-3. If you are not yet logged into Hugging Face, login or sign-in on the page that pops up, then select **Authorize** on the consent screen.
-
-4. Ask a question that requires context from Hugging Face:
-
-   ```bash
-   codex "What recent research papers are there about MCP?"
    ```

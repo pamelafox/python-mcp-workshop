@@ -11,7 +11,7 @@ https://pamelafox.github.io/python-mcp-workshop/
 There are two ways to participate:
 
 1. **GitHub Codespaces (recommended):** Everything is set up online in a browser-based VS Code, with access to the GitHub Copilot Free plan. This requires a [GitHub account](https://github.com/signup).
-2. **Local setup:** Use a local IDE with Python 3.11+ and the ability to install packages from PyPI (`fastmcp` and its dependencies). [uv](https://docs.astral.sh/uv/) is recommended. You'll also need a coding agent with MCP support, such as GitHub Copilot, Claude Code, Codex, Goose, or Pi. [Node.js](https://nodejs.org/) is optional, for running the MCP developer tools.
+2. **Local setup:** Use a local IDE with Python 3.11+ and the ability to install packages from PyPI (`fastmcp` and its dependencies). [uv](https://docs.astral.sh/uv/) is recommended. You'll also need a coding agent with MCP support, such as GitHub Copilot or Claude Code Desktop. [Node.js](https://nodejs.org/) is optional, for running the MCP developer tools.
 
 The workshop is aimed at Python developers who are curious about building tools for AI agents. You should be comfortable writing basic Python functions; no prior AI or MCP experience is needed.
 

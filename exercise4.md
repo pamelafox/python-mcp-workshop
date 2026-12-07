@@ -43,9 +43,7 @@ Project skills live in a folder of your repository. The folder depends on your a
 | Agent | Project skills folder |
 | --- | --- |
 | GitHub Copilot in VS Code | `.agents/skills/`, `.github/skills/`, or `.claude/skills/` |
-| Codex | `.agents/skills/` |
 | Claude Code (Desktop or CLI) | `.claude/skills/` |
-| Other agents | Usually `.agents/skills/`; check your agent's documentation |
 
 The steps below use `.agents/skills/`. If you're using Claude Code, use `.claude/skills/` instead.
 
@@ -97,7 +95,6 @@ Start a **new** chat or session so that your agent discovers the new skill.
 
    - **GitHub Copilot in VS Code**: Type `/` in the chat, and look for `event-shopping-planner` in the list.
    - **Claude Code Desktop**: Type `/` in the prompt box and look for `event-shopping-planner`.
-   - **Codex**: Type `$` and look for `event-shopping-planner`.
 
 2. Test whether the agent picks the skill on its own, based on its description:
 
@@ -119,8 +116,9 @@ Start a **new** chat or session so that your agent discovers the new skill.
 
 5. You can also invoke the skill explicitly, which is helpful when the agent doesn't pick it on its own:
 
-   - **GitHub Copilot or Claude Code Desktop**: `/event-shopping-planner 8 people, team meeting, $40 budget`
-   - **Codex**: `$event-shopping-planner 8 people, team meeting, $40 budget`
+   ```text
+   /event-shopping-planner 8 people, team meeting, $40 budget
+   ```
 
 ---
 
@@ -235,6 +233,5 @@ So far, your skill is a standalone folder, so only people with a copy of this re
 - [Agent skills in VS Code](https://code.visualstudio.com/docs/copilot/customization/agent-skills)
 - [Agent skills in GitHub Copilot](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills)
 - [Skills in Claude Code](https://code.claude.com/docs/en/skills)
-- [Skills in Codex](https://developers.openai.com/codex/skills)
 - [Skills over MCP in FastMCP](https://gofastmcp.com/servers/skills)
 - [Skills over MCP are now available in VS Code](https://techcommunity.microsoft.com/blog/azuredevcommunityblog/skills-over-mcp-are-now-available-in-vs-code/4574580)

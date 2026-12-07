@@ -164,24 +164,6 @@ With the server running, add it to your coding agent from Exercise 1.
 2. Start a new session in Claude Code.
 3. Try a prompt like "What products are available in the store?" Make sure that Claude Code uses the MCP tool, rather than reading `store_server.py`.
 
-### Codex CLI
-
-1. Add the MCP server:
-
-    ```bash
-    codex mcp add product-store --url http://localhost:8420/mcp
-    ```
-
-2. Try a prompt like:
-
-   ```bash
-   codex "What products are available in the store?"
-   ```
-
-### Other agents
-
-Consult your agent's documentation for adding a "remote", "HTTP", or "Streamable HTTP" MCP server, and use the URL `http://localhost:8420/mcp`.
-
 ### Buy products
 
 Once your agent can list products, ask it to buy one of them, replacing `croissants` with a product from your inventory:
@@ -202,7 +184,7 @@ Buy 3 unicorn cupcakes
 Buy 1000 croissants
 ```
 
-> 🔁 **Restarting:** Whenever you change the server code, stop the server (Ctrl+C) and start it again. Your agent may also need to reconnect: in VS Code, select **Restart** above the server in `.mcp.json`; in Claude Code Desktop or Codex, start a new session. The inventory is stored in memory, so restarting also resets the stock.
+> 🔁 **Restarting:** Whenever you change the server code, stop the server (Ctrl+C) and start it again. Your agent may also need to reconnect: in VS Code, select **Restart** above the server in `.mcp.json`; in Claude Code Desktop, start a new session. The inventory is stored in memory, so restarting also resets the stock.
 
 ---
 

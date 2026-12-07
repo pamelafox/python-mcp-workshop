@@ -53,7 +53,7 @@ Restart the server: stop it (Ctrl+C) and start it again.
 uv run servers/store_server.py
 ```
 
-Then reconnect your agent, so that it sees the new tool. In VS Code, select **Restart** above the `product-store` server in `.mcp.json`. In Claude Code Desktop or Codex, start a new session.
+Then reconnect your agent, so that it sees the new tool. In VS Code, select **Restart** above the `product-store` server in `.mcp.json`. In Claude Code Desktop, start a new session.
 
 Ask your coding agent:
 
