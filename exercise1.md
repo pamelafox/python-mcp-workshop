@@ -275,18 +275,40 @@ Our recommendation is to use the [Hugging Face MCP server](https://huggingface.c
 
 ### Claude Code Desktop with authenticated server
 
-1. Add the Hugging Face MCP server to `.mcp.json`, as shown in step 1 of the [VS Code instructions](#github-copilot-in-vs-code-with-authenticated-server).
-2. Start a new session in Claude Code, and approve the new server if Claude Code asks.
-3. Claude Code needs you to sign in to Hugging Face. Follow its prompt to authenticate, which opens the Hugging Face login page in your browser. If you are not yet logged into Hugging Face, login or sign-in on that page:
+1. Open `.mcp.json` with a text editor, and make sure it contains a server configuration pointed at the Hugging Face MCP server URL. Claude Code Desktop can't edit `.mcp.json` in its own file pane, so use another editor.
 
-   ![Screenshot of Hugging Face login](docs/screenshot_claudecode_hf_login.png)
+    ```json
+    {
+       "mcpServers": {
+          "huggingface": {
+             "type": "http",
+             "url": "https://huggingface.co/mcp?login"
+          }
+       }
+    }
+    ```
 
-4. Authorize Claude Code to access Hugging Face:
+2. Start a new session in Claude Code, and send a message like "Hello", so that Claude Code loads the servers from `.mcp.json`.
+3. If the session sidebar isn't open, open it with the button at the top right of the window. Under **Connectors**, select **Connect** next to **Huggingface**.
 
-   ![Screenshot of Hugging Face grant screen](docs/screenshot_claudecode_hf_consent_screen_browser.png)
+   <img src="docs/screenshot_claudedesktop_hf_connectors.png" alt="Screenshot of the Connectors section of the Claude Code sidebar, with a Connect link next to Huggingface" width="320">
 
-5. Ask a question that requires the server to answer:
+4. The dialog says that the server needs authentication. Select **Connect**, which opens the Hugging Face login page in your browser.
+
+   <img src="docs/screenshot_claudedesktop_hf_needsauth.png" alt="Screenshot of the huggingface server dialog showing Needs authentication, with Reconnect and Connect buttons" width="500">
+
+5. If you are not yet logged into Hugging Face, login or sign-in on the page that pops up. Then select **Authorize** to grant Claude Code access to Hugging Face:
+
+   <img src="docs/screenshot_claudedesktop_hf_consent.png" alt="Screenshot of Hugging Face asking to authorize Claude Code (huggingface)" width="400">
+
+6. Back in Claude Code, the dialog should show that the server is connected:
+
+   <img src="docs/screenshot_claudedesktop_hf_connected.png" alt="Screenshot of the huggingface server dialog showing Connected with 6 tools" width="500">
+
+7. Ask a question that requires context from Hugging Face:
 
    ```text
    What recent research papers are there about MCP?
    ```
+
+   ![Screenshot of Claude Code Desktop answering with the huggingface MCP server tools](docs/screenshot_claudedesktop_hf_answer.png)
