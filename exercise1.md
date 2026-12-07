@@ -113,7 +113,7 @@ You are welcome to use another MCP-compatible coding agent, like [Goose](https:/
 
 ### Option B: Claude Code Desktop
 
-> You need a paid Claude plan (Pro or higher) for this option, since the free plan doesn't include [Claude Code](https://code.claude.com/). Claude Code Desktop works on folders on your own computer, so set up the repository with [Option B](#option-b-vs-code--dev-containers) or [Option C](#option-c-local-environment) in Step 1.
+> You need a paid Claude plan (Pro or higher) for this option, since the free plan doesn't include [Claude Code](https://code.claude.com/). Claude Code Desktop works on folders on your own computer, so set up the repository with [Option B](#option-b-vs-code--dev-containers) or [Option C](#option-c-local-environment) in Step 1, not Codespaces.
 
 1. Install the Claude desktop app by following the [desktop quickstart](https://code.claude.com/docs/en/desktop-quickstart), and sign in with your Claude account.
 2. Select the **`</>`** (Code) button at the top of the sidebar to switch to Claude Code.
