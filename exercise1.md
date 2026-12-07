@@ -217,7 +217,10 @@ Claude Code reads the same `.mcp.json` file as VS Code.
    What kind of GPUs are available for Azure Container Apps?
    ```
 
-4. When Claude Code asks for permission to run an MCP tool, allow it.
+4. If Claude Code asks for permission to run an MCP tool, allow it.
+5. Select **Loaded tools, used mslearn** above the answer to see which MCP tools Claude Code called, along with their inputs and outputs.
+
+   ![Screenshot of Claude Code Desktop answering with the mslearn MCP server tools](docs/screenshot_claudedesktop_mslearn.png)
 
 ### Codex CLI — public server
 
