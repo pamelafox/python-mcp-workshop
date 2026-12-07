@@ -10,7 +10,7 @@
 		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/a11y-light.min.css">
 		<link rel="preconnect" href="https://fonts.googleapis.com">
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Chewy&display=swap">
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@500;700;800&display=swap">
 		<style>
 		:root {
 			--deck-ink: #20152f;
@@ -442,6 +442,233 @@
 		.reveal .decision-a.skill { background: #18864b; }
 		.reveal .decision-a.both { background: #c4179a; }
 		.reveal .decision-a.plugin { background: #b86800; }
+
+		/* PyLadiesCon 2026 theme (https://2026.conference.pyladies.com/) */
+		:root {
+			--deck-ink: #1d1449;
+			--deck-heading: #4e3172;
+			--deck-page: #f3eaf7;
+			--deck-panel: #fafafb;
+			--deck-panel-strong: #fafafb;
+			--deck-border: rgba(78, 49, 114, 0.35);
+			--deck-muted: #6b5188;
+			--deck-accent: #c276d3;
+			--deck-pink: #945bae;
+			--deck-gold: #c276d3;
+			--deck-shadow: rgba(78, 49, 114, 0.18);
+			--plc-ink: #4e3172;
+			--plc-midnight: #1d1449;
+			--plc-orchid: #945bae;
+			--plc-lavender: #c276d3;
+			--plc-lilac: #f3eaf7;
+			--plc-nearwhite: #fafafb;
+		}
+
+		.reveal {
+			background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'%3E%3Cg fill='%23945bae' opacity='0.55'%3E%3Cg transform='translate(70 60) scale(1.1)'%3E%3Cpath d='M12 0 L14.2 9.8 L24 12 L14.2 14.2 L12 24 L9.8 14.2 L0 12 L9.8 9.8 Z' fill='%23945bae'/%3E%3C/g%3E%3Cg transform='translate(1180 90) scale(0.8)'%3E%3Cpath d='M12 0 L14.2 9.8 L24 12 L14.2 14.2 L12 24 L9.8 14.2 L0 12 L9.8 9.8 Z' fill='%23945bae'/%3E%3C/g%3E%3Cg transform='translate(1215 610) scale(1.2)'%3E%3Cpath d='M12 0 L14.2 9.8 L24 12 L14.2 14.2 L12 24 L9.8 14.2 L0 12 L9.8 9.8 Z' fill='%23945bae'/%3E%3C/g%3E%3Cg transform='translate(40 640) scale(0.7)'%3E%3Cpath d='M12 0 L14.2 9.8 L24 12 L14.2 14.2 L12 24 L9.8 14.2 L0 12 L9.8 9.8 Z' fill='%23945bae'/%3E%3C/g%3E%3Ccircle cx='140' cy='140' r='2.5'/%3E%3Ccircle cx='1120' cy='50' r='2'/%3E%3Ccircle cx='1240' cy='300' r='2.5'/%3E%3Ccircle cx='30' cy='380' r='2'/%3E%3Ccircle cx='1150' cy='680' r='2'/%3E%3Ccircle cx='110' cy='700' r='2.5'/%3E%3C/g%3E%3C/svg%3E") center / cover no-repeat, var(--plc-lilac);
+			font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+		}
+
+		.reveal.title-slide-active {
+			background: var(--plc-lilac);
+		}
+
+		.reveal.band-slide-active {
+			background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'%3E%3Cg fill='%23c276d3' opacity='0.9'%3E%3Cg transform='translate(70 60) scale(1.1)'%3E%3Cpath d='M12 0 L14.2 9.8 L24 12 L14.2 14.2 L12 24 L9.8 14.2 L0 12 L9.8 9.8 Z' fill='%23c276d3'/%3E%3C/g%3E%3Cg transform='translate(1180 90) scale(0.8)'%3E%3Cpath d='M12 0 L14.2 9.8 L24 12 L14.2 14.2 L12 24 L9.8 14.2 L0 12 L9.8 9.8 Z' fill='%23c276d3'/%3E%3C/g%3E%3Cg transform='translate(1215 610) scale(1.2)'%3E%3Cpath d='M12 0 L14.2 9.8 L24 12 L14.2 14.2 L12 24 L9.8 14.2 L0 12 L9.8 9.8 Z' fill='%23c276d3'/%3E%3C/g%3E%3Cg transform='translate(40 640) scale(0.7)'%3E%3Cpath d='M12 0 L14.2 9.8 L24 12 L14.2 14.2 L12 24 L9.8 14.2 L0 12 L9.8 9.8 Z' fill='%23c276d3'/%3E%3C/g%3E%3Ccircle cx='140' cy='140' r='2.5'/%3E%3Ccircle cx='1120' cy='50' r='2'/%3E%3Ccircle cx='1240' cy='300' r='2.5'/%3E%3Ccircle cx='30' cy='380' r='2'/%3E%3Ccircle cx='1150' cy='680' r='2'/%3E%3Ccircle cx='110' cy='700' r='2.5'/%3E%3C/g%3E%3C/svg%3E") center / cover no-repeat, var(--plc-ink);
+		}
+
+		.reveal h1,
+		.reveal h2,
+		.reveal h3 {
+			font-family: 'Orbitron', 'Inter', ui-sans-serif, sans-serif;
+			font-weight: 700;
+			color: var(--plc-ink);
+			text-shadow: none;
+			letter-spacing: 0.01em;
+			line-height: 1.15;
+		}
+
+		.reveal h1 { font-size: 1.7em; font-weight: 800; }
+		.reveal h2 { font-size: 1.4em; }
+		.reveal h3 { font-size: 1.08em; }
+
+		.reveal h3::after {
+			width: 150px;
+			height: 18px;
+			margin-top: 10px;
+			background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 20'%3E%3Cg transform='translate(0 2) scale(0.66)'%3E%3Cpath d='M12 0 L14.2 9.8 L24 12 L14.2 14.2 L12 24 L9.8 14.2 L0 12 L9.8 9.8 Z' fill='%23945bae'/%3E%3C/g%3E%3Cline x1='24' y1='10' x2='68' y2='10' stroke='%23c276d3' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='80' cy='10' r='4' fill='%234e3172'/%3E%3Cline x1='92' y1='10' x2='136' y2='10' stroke='%23c276d3' stroke-width='2' stroke-linecap='round'/%3E%3Cg transform='translate(144 2) scale(0.66)'%3E%3Cpath d='M12 0 L14.2 9.8 L24 12 L14.2 14.2 L12 24 L9.8 14.2 L0 12 L9.8 9.8 Z' fill='%23945bae'/%3E%3C/g%3E%3C/svg%3E") left center / contain no-repeat;
+			filter: none;
+		}
+
+		.reveal a,
+		.reveal a:visited {
+			color: #8a55a5;
+			text-decoration: underline;
+			text-decoration-thickness: 1px;
+			text-underline-offset: 3px;
+		}
+
+		.reveal a:hover {
+			color: var(--plc-ink);
+		}
+
+		.reveal strong {
+			color: var(--plc-ink);
+		}
+
+		.reveal code {
+			background: rgba(78, 49, 114, 0.08);
+			color: var(--plc-ink);
+		}
+
+		.reveal pre {
+			background: #f7f2fa;
+			border: 1px solid rgba(78, 49, 114, 0.2);
+			border-radius: 10px;
+		}
+
+		.reveal th {
+			background: var(--plc-lilac);
+			color: var(--plc-ink);
+		}
+
+		.reveal tbody tr:nth-child(even) {
+			background: rgba(243, 234, 247, 0.55);
+		}
+
+		.reveal section:not(.heading-only)::before {
+			border-radius: 24px;
+			background: var(--plc-nearwhite);
+			border: 3px solid var(--plc-ink);
+			box-shadow: none;
+		}
+
+		.reveal .box,
+		.reveal .client-panel,
+		.reveal .decision-q {
+			border: 2px solid rgba(78, 49, 114, 0.45);
+			border-radius: 14px;
+			background: var(--plc-nearwhite);
+			box-shadow: none;
+		}
+
+		.reveal .box h4,
+		.reveal .client-panel h4 {
+			font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+			color: var(--plc-ink);
+		}
+
+		.reveal .callout {
+			border-left-color: var(--plc-lavender);
+			background: var(--plc-lilac);
+			box-shadow: none;
+		}
+
+		.reveal .exercise-label {
+			font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+			font-weight: 700;
+			color: var(--plc-orchid);
+			letter-spacing: 0.14em;
+		}
+
+		.reveal .approval-marker,
+		.reveal .step-number {
+			background: var(--plc-ink);
+		}
+
+		.reveal .agent-uses img,
+		.reveal .approval-shot img {
+			border-color: rgba(78, 49, 114, 0.3);
+			box-shadow: 0 8px 24px var(--deck-shadow);
+		}
+
+		.reveal .decision-a.mcp { background: #4e3172; }
+		.reveal .decision-a.skill { background: #945bae; }
+		.reveal .decision-a.both { background: #1d1449; }
+		.reveal .decision-a.plugin { background: #b05ac4; }
+
+		.reveal .controls {
+			color: var(--plc-ink);
+		}
+
+		.reveal .progress {
+			color: var(--plc-lavender);
+		}
+
+		.reveal.band-slide-active .controls {
+			color: var(--plc-nearwhite);
+		}
+
+		.reveal h3:has(.exercise-label) {
+			padding-right: 170px;
+		}
+
+		/* Section divider slides use the site's solid purple band */
+		.reveal section.heading-only h1,
+		.reveal section.heading-only h2,
+		.reveal section.heading-only h3,
+		.reveal section.heading-only p,
+		.reveal section.heading-only li {
+			color: var(--plc-nearwhite);
+			text-shadow: none;
+		}
+
+		.reveal section.heading-only h1::after,
+		.reveal section.heading-only h2::after {
+			width: 170px;
+			height: 20px;
+			margin: 22px auto 0;
+			background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 20'%3E%3Cg transform='translate(0 2) scale(0.66)'%3E%3Cpath d='M12 0 L14.2 9.8 L24 12 L14.2 14.2 L12 24 L9.8 14.2 L0 12 L9.8 9.8 Z' fill='%23c276d3'/%3E%3C/g%3E%3Cline x1='24' y1='10' x2='68' y2='10' stroke='%23c276d3' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='80' cy='10' r='4' fill='%23fafafb'/%3E%3Cline x1='92' y1='10' x2='136' y2='10' stroke='%23c276d3' stroke-width='2' stroke-linecap='round'/%3E%3Cg transform='translate(144 2) scale(0.66)'%3E%3Cpath d='M12 0 L14.2 9.8 L24 12 L14.2 14.2 L12 24 L9.8 14.2 L0 12 L9.8 9.8 Z' fill='%23c276d3'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+			filter: none;
+		}
+
+		/* Title slide mirrors the site's hero card */
+		.reveal section.title-slide::before {
+			content: "";
+			position: absolute;
+			inset: 22px 34px 94px;
+			border-radius: 28px;
+			border: 3px solid var(--plc-ink);
+			background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1212 604'%3E%3Cpath d='M118 70 a58 58 0 1 0 46 104 a46 46 0 1 1 -46 -104 z' fill='%234e3172'/%3E%3Cg transform='translate(210 70) scale(2)'%3E%3Cpath d='M12 0 L14.2 9.8 L24 12 L14.2 14.2 L12 24 L9.8 14.2 L0 12 L9.8 9.8 Z' fill='%234e3172'/%3E%3C/g%3E%3Cg transform='translate(990 60) scale(1.6)'%3E%3Cpath d='M12 0 L14.2 9.8 L24 12 L14.2 14.2 L12 24 L9.8 14.2 L0 12 L9.8 9.8 Z' fill='%234e3172'/%3E%3C/g%3E%3Cg transform='translate(1060 150) scale(0.9)'%3E%3Cpath d='M12 0 L14.2 9.8 L24 12 L14.2 14.2 L12 24 L9.8 14.2 L0 12 L9.8 9.8 Z' fill='%23945bae'/%3E%3C/g%3E%3Cg transform='translate(90 470) scale(1.4)'%3E%3Cpath d='M12 0 L14.2 9.8 L24 12 L14.2 14.2 L12 24 L9.8 14.2 L0 12 L9.8 9.8 Z' fill='%234e3172'/%3E%3C/g%3E%3Cg transform='translate(1080 460) scale(1.8)'%3E%3Cpath d='M12 0 L14.2 9.8 L24 12 L14.2 14.2 L12 24 L9.8 14.2 L0 12 L9.8 9.8 Z' fill='%234e3172'/%3E%3C/g%3E%3Cg fill='%23945bae'%3E%3Ccircle cx='270' cy='140' r='3'/%3E%3Ccircle cx='300' cy='96' r='2'/%3E%3Ccircle cx='940' cy='130' r='3'/%3E%3Ccircle cx='915' cy='88' r='2'/%3E%3Ccircle cx='160' cy='420' r='2.5'/%3E%3Ccircle cx='1030' cy='540' r='2.5'/%3E%3C/g%3E%3Cg fill='%234e3172' transform='translate(606 560)'%3E%3Cpath d='M-96 -12 a12 12 0 1 0 0 24 a9 9 0 1 1 0 -24z'/%3E%3Cpath d='M-64 -12 a12 12 0 1 0 0 24 a6 12 0 1 1 0 -24z'/%3E%3Cpath d='M-32 -12 a12 12 0 1 0 0 24 a2 12 0 1 1 0 -24z'/%3E%3Ccircle cx='0' cy='0' r='13'/%3E%3Cpath d='M32 -12 a12 12 0 1 1 0 24 a2 12 0 1 0 0 -24z'/%3E%3Cpath d='M64 -12 a12 12 0 1 1 0 24 a6 12 0 1 0 0 -24z'/%3E%3Cpath d='M96 -12 a12 12 0 1 1 0 24 a9 9 0 1 0 0 -24z'/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat, var(--plc-lilac);
+			z-index: 0;
+		}
+
+		.reveal section.title-slide > * {
+			position: relative;
+			z-index: 1;
+		}
+
+		.reveal section.title-slide h1,
+		.reveal section.title-slide h2,
+		.reveal section.title-slide h3,
+		.reveal section.title-slide p {
+			color: var(--plc-ink);
+			text-shadow: none;
+		}
+
+		.reveal section.title-slide h1 {
+			font-size: 1.9em;
+			font-weight: 800;
+		}
+
+		.reveal section.title-slide h1::after {
+			background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 20'%3E%3Cg transform='translate(0 2) scale(0.66)'%3E%3Cpath d='M12 0 L14.2 9.8 L24 12 L14.2 14.2 L12 24 L9.8 14.2 L0 12 L9.8 9.8 Z' fill='%23945bae'/%3E%3C/g%3E%3Cline x1='24' y1='10' x2='68' y2='10' stroke='%23c276d3' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='80' cy='10' r='4' fill='%234e3172'/%3E%3Cline x1='92' y1='10' x2='136' y2='10' stroke='%23c276d3' stroke-width='2' stroke-linecap='round'/%3E%3Cg transform='translate(144 2) scale(0.66)'%3E%3Cpath d='M12 0 L14.2 9.8 L24 12 L14.2 14.2 L12 24 L9.8 14.2 L0 12 L9.8 9.8 Z' fill='%23945bae'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+		}
+
+		.reveal section.title-slide p:first-child {
+			font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+			font-weight: 700;
+			font-size: 0.62em;
+			letter-spacing: 0.2em;
+			text-transform: uppercase;
+			color: #8a55a5;
+		}
+
+		.reveal section.title-slide a,
+		.reveal section.title-slide a:hover,
+		.reveal section.title-slide a:visited {
+			color: var(--plc-ink);
+		}
 		</style>
 	</head>
 	<body>
@@ -1055,7 +1282,7 @@
 				</section>
 
 				<section>
-					<div style="position: absolute; top: 38px; right: 58px; font-size: 0.72em; font-weight: 700; color: var(--deck-heading); padding: 8px 14px; border: 2px solid rgba(255, 50, 200, 0.45); border-radius: 8px; background: rgba(255, 255, 255, 0.72);">⏳ 25 min</div>
+					<div style="position: absolute; top: 38px; right: 58px; font-size: 0.72em; font-weight: 700; color: var(--deck-heading); padding: 8px 14px; border: 2px solid #4e3172; border-radius: 999px; background: #f3eaf7;">⏳ 25 min</div>
 					<h3><span class="exercise-label">Exercise 1</span>Connect your coding agent to an MCP server</h3>
 					<p><a href="https://github.com/pamelafox/python-mcp-workshop/blob/main/exercise1.md" target="_blank"><code>exercise1.md</code></a></p>
 					<ol>
@@ -1226,7 +1453,7 @@ async def add_expense(
 				</section>
 
 				<section>
-					<div style="position: absolute; top: 38px; right: 58px; font-size: 0.72em; font-weight: 700; color: var(--deck-heading); padding: 8px 14px; border: 2px solid rgba(255, 50, 200, 0.45); border-radius: 8px; background: rgba(255, 255, 255, 0.72);">⏳ 30 min</div>
+					<div style="position: absolute; top: 38px; right: 58px; font-size: 0.72em; font-weight: 700; color: var(--deck-heading); padding: 8px 14px; border: 2px solid #4e3172; border-radius: 999px; background: #f3eaf7;">⏳ 30 min</div>
 					<h3><span class="exercise-label">Exercise 2</span>Build your own MCP server</h3>
 					<p><a href="https://github.com/pamelafox/python-mcp-workshop/blob/main/exercise2.md" target="_blank"><code>exercise2.md</code></a></p>
 					<ol>
@@ -1590,7 +1817,7 @@ def render_expenses() -> PrefabApp:
 				</section>
 
 				<section>
-					<div style="position: absolute; top: 38px; right: 58px; font-size: 0.72em; font-weight: 700; color: var(--deck-heading); padding: 8px 14px; border: 2px solid rgba(255, 50, 200, 0.45); border-radius: 8px; background: rgba(255, 255, 255, 0.72);">⏳ 25 min</div>
+					<div style="position: absolute; top: 38px; right: 58px; font-size: 0.72em; font-weight: 700; color: var(--deck-heading); padding: 8px 14px; border: 2px solid #4e3172; border-radius: 999px; background: #f3eaf7;">⏳ 25 min</div>
 					<h3><span class="exercise-label">Exercise 3</span>Add an MCP App UI and elicitation</h3>
 					<p><a href="https://github.com/pamelafox/python-mcp-workshop/blob/main/exercise3.md" target="_blank"><code>exercise3.md</code></a></p>
 					<ol>
@@ -1807,7 +2034,7 @@ my-plugin/
 				</section>
 
 				<section>
-					<div style="position: absolute; top: 38px; right: 58px; font-size: 0.72em; font-weight: 700; color: var(--deck-heading); padding: 8px 14px; border: 2px solid rgba(255, 50, 200, 0.45); border-radius: 8px; background: rgba(255, 255, 255, 0.72);">⏳ 15 min</div>
+					<div style="position: absolute; top: 38px; right: 58px; font-size: 0.72em; font-weight: 700; color: var(--deck-heading); padding: 8px 14px; border: 2px solid #4e3172; border-radius: 999px; background: #f3eaf7;">⏳ 15 min</div>
 					<h3><span class="exercise-label">Exercise 4</span>Write an agent skill for your server</h3>
 					<p><a href="https://github.com/pamelafox/python-mcp-workshop/blob/main/exercise4.md" target="_blank"><code>exercise4.md</code></a></p>
 					<ol>
@@ -1964,6 +2191,7 @@ my-plugin/
 				const revealElement = document.querySelector('.reveal');
 				const currentSlide = event && event.currentSlide ? event.currentSlide : Reveal.getCurrentSlide();
 				revealElement.classList.toggle('title-slide-active', currentSlide.classList.contains('title-slide'));
+				revealElement.classList.toggle('band-slide-active', currentSlide.classList.contains('heading-only') && !currentSlide.classList.contains('title-slide'));
 			}
 
 			Reveal.on('ready', updateTitleSlideBackground);
