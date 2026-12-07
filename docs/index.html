@@ -977,38 +977,30 @@
 				</section>
 
 				<section>
-					<h3>Coding agent: Claude Code</h3>
-					<p class="lead" style="max-width: none; margin: 0 0 24px;">Claude Code connects terminal-first coding workflows to MCP servers.</p>
-					<div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 30px; align-items: stretch;">
+					<h3>Coding agent: Claude Code Desktop</h3>
+					<div style="display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 30px; align-items: stretch;">
 						<div class="client-panel">
 							<h4>1. Add MCP servers</h4>
-							<p>Add remote servers from the CLI:</p>
-							<pre style="width: 95%; padding: 10px 12px; background: rgba(255, 219, 136, 0.28);"><code class="language-bash" style="font-size: 0.82em; line-height: 1.25;">claude mcp add \
-	--transport http huggingface \
-	'https://huggingface.co/mcp?login'</code></pre>
-							<p style="margin-top: 0.75em;">Then confirm what Claude Code can see:</p>
-							<pre style="width: 70%; padding: 10px 12px; background: rgba(255, 219, 136, 0.28);"><code class="language-bash" style="font-size: 0.82em; line-height: 1.25;">claude mcp list</code></pre>
-
-                            <p style="margin-top: 0.75em;">For authenticated servers, you will need to start up <code>claude</code> to go through the auth flow.</p>
+							<p>Configure the same <code>.mcp.json</code> file:</p>
+							<pre style="width: 95%; padding: 8px 10px; background: rgba(255, 219, 136, 0.28);"><code class="language-json" style="font-size: 0.75em; line-height: 1.2;">{
+  "mcpServers": {
+    "huggingface": {
+      "type": "http",
+      "url": "https://huggingface.co/mcp?login"
+    }
+  }
+}</code></pre>
+							<p style="margin-top: 0.6em;">For authenticated servers, select <strong>Connect</strong> in the session sidebar:</p>
+							<img class="client-shot" src="screenshot_claudedesktop_hf_connectors.png" alt="Connectors section of the Claude Code sidebar, with a Connect link next to Huggingface" style="width: 60%; margin: 0;">
 						</div>
 						<div class="client-panel">
 							<h4>2. Use from Claude Code</h4>
-							<p>Ask in the terminal, and Claude Code can call Hugging Face tools through MCP.</p>
-							<pre style="width: 95%; padding: 10px 12px; background: rgba(33, 232, 243, 0.12);"><code class="language-text" style="font-size: 0.76em; line-height: 1.26;">&gt; what research papers are in 2026
-	about vector retrieval?
-
-⏺ huggingface - Paper Search (MCP)
-	query: "vector retrieval 2026"
-	concise_only: true
-
-120 papers matched the query.
-Here are the first 12 results.
-
-## Foundations of Vector Retrieval</code></pre>
+							<p>Claude Code calls the server's tools, and shows each call's inputs and outputs.</p>
+							<img class="client-shot" src="screenshot_claudedesktop_hf_answer.png" alt="Claude Code Desktop answering a question with Hugging Face MCP server tools" style="width: 95%; margin: 0 auto;">
 						</div>
 					</div>
 					<aside class="notes">
-						Demo this live in Claude Code. Run the <code>claude mcp add</code> command for Hugging Face, then start <code>claude</code> to complete the login/auth flow. Ask the paper-search question and show Claude Code calling the Hugging Face MCP tool in the terminal.
+						Demo this live in Claude Code Desktop, in the Code view. Add the Hugging Face server to .mcp.json with another editor, start a new session, and say hello. Then select Connect next to Huggingface under Connectors in the sidebar, and complete the OAuth flow in the browser. Ask about recent MCP research papers, and expand the tool calls. Claude Code Desktop renders MCP Apps, unlike the Claude Code CLI, which is why the workshop uses the desktop app.
 					</aside>
 				</section>
 
@@ -1021,7 +1013,7 @@ Here are the first 12 results.
 						</thead>
 						<tbody>
 							<tr><td><strong>VS Code + Copilot</strong></td><td><code>.mcp.json</code> with <code>"type": "http"</code> and a <code>"url"</code></td></tr>
-							<tr><td><strong>Claude Code</strong></td><td><code>.mcp.json</code> (same file as VS Code), or <code>claude mcp add --transport http mslearn URL</code></td></tr>
+							<tr><td><strong>Claude Code</strong></td><td><code>.mcp.json</code> (same file as VS Code), or <code>claude mcp add --transport http mslearn URL</code> in the CLI</td></tr>
 							<tr><td><strong>Codex</strong></td><td><code>codex mcp add mslearn --url URL</code></td></tr>
 							<tr><td><strong>Goose, Pi, ...</strong></td><td>See the agent's docs for "remote" or "Streamable HTTP" servers</td></tr>
 						</tbody>
