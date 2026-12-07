@@ -197,7 +197,19 @@ Follow the instructions for your agent: [GitHub Copilot in VS Code](#github-copi
 
 Claude Code reads the same `.mcp.json` file as VS Code.
 
-1. Open `.mcp.json` in the root of the repository with a text editor, and add the Microsoft Learn server, as shown in step 1 of the [VS Code instructions](#github-copilot-in-vs-code--public-server). Claude Code Desktop can't edit `.mcp.json` in its own file pane, so use another editor.
+1. Open `.mcp.json` in the root of the repository with a text editor, and make sure it contains a server configuration pointed at the Microsoft Learn MCP server URL. Claude Code Desktop can't edit `.mcp.json` in its own file pane, so use another editor.
+
+   ```json
+   {
+     "mcpServers": {
+       "mslearn": {
+         "type": "http",
+         "url": "https://learn.microsoft.com/api/mcp"
+       }
+     }
+   }
+   ```
+
 2. Start a new session in Claude Code. If Claude Code asks whether to use the MCP servers from `.mcp.json`, approve them.
 3. Ask a question that can be answered by the MCP server:
 
