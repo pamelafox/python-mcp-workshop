@@ -45,13 +45,18 @@ Project skills live in a folder of your repository. The folder depends on your a
 | GitHub Copilot in VS Code | `.agents/skills/`, `.github/skills/`, or `.claude/skills/` |
 | Claude Code (Desktop or CLI) | `.claude/skills/` |
 
-The steps below use `.agents/skills/`. If you're using Claude Code, use `.claude/skills/` instead.
+The steps below use `.agents/skills/` for GitHub Copilot and `.claude/skills/` for Claude Code.
 
 ---
 
 ## Step 2: Create the skill
 
-Create the file `.agents/skills/event-shopping-planner/SKILL.md` with this content:
+Create a `SKILL.md` file in the skills folder for your agent:
+
+- **GitHub Copilot**: `.agents/skills/event-shopping-planner/SKILL.md`
+- **Claude Code**: `.claude/skills/event-shopping-planner/SKILL.md`
+
+Add this content to the file:
 
 ```markdown
 ---
@@ -126,7 +131,12 @@ Start a **new** chat or session so that your agent discovers the new skill.
 
 Skills can bundle supporting files that the agent loads only when it needs them. Add a quantity guide that helps the agent decide how much to buy.
 
-1. Create the file `.agents/skills/event-shopping-planner/references/quantity-guide.md`:
+1. Create a `references/quantity-guide.md` file inside your skill folder:
+
+   - **GitHub Copilot**: `.agents/skills/event-shopping-planner/references/quantity-guide.md`
+   - **Claude Code**: `.claude/skills/event-shopping-planner/references/quantity-guide.md`
+
+   Add this content to the file:
 
    ```markdown
    # Quantity guide
@@ -176,11 +186,22 @@ So far, your skill is a standalone folder, so only people with a copy of this re
 
 > 🪧 **Agent support:** Skills over MCP is a brand-new feature, supported in VS Code 1.147+. Check [caniuse.dev](https://caniuse.dev/) for other agents.
 
-1. Move the skill folder next to your server, so that your agent doesn't also load it from `.agents/skills/`:
+1. Move the skill folder next to your server, so that your agent doesn't also load it from the project skills folder:
 
     ```bash
     mkdir -p servers/skills
+    ```
+
+    For GitHub Copilot:
+
+    ```bash
     mv .agents/skills/event-shopping-planner servers/skills/
+    ```
+
+    For Claude Code:
+
+    ```bash
+    mv .claude/skills/event-shopping-planner servers/skills/
     ```
 
 2. In `servers/store_server.py`, add these imports:
