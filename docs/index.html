@@ -1845,12 +1845,13 @@ my-plugin/
 					<div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 30px; align-items: stretch; margin-top: 12px;">
 						<div class="client-panel">
 							<h4>When building servers</h4>
-							<ul class="tight" style="font-size: 0.8em;">
-								<li>Who is allowed to call this tool?</li>
-								<li>What data can each tool read or change?</li>
-								<li>Validate arguments: the model will send surprising ones.</li>
-								<li>Confirm state changes with the user (elicitation).</li>
-							</ul>
+							<ol class="tight" style="font-size: 0.8em;">
+								<li><strong>Access:</strong> Who is allowed to call this tool?</li>
+								<li><strong>Data:</strong> What can each tool read or change?</li>
+								<li><strong>Validation:</strong> Are the arguments valid? The model will send surprising ones.</li>
+								<li><strong>Confirmation:</strong> Does the user approve state changes? Use elicitation.</li>
+								<li><strong>Output:</strong> Does the result leak secrets or private data?</li>
+							</ol>
 						</div>
 						<div class="client-panel">
 							<h4>When using servers and skills</h4>
@@ -1873,6 +1874,7 @@ my-plugin/
 						<li>🧩 <a target="_blank" href="https://modelcontextprotocol.io/extensions/apps/overview">MCP Apps</a> and <a target="_blank" href="https://agentskills.io/">Agent Skills</a> specifications</li>
 						<li>🐍 <a target="_blank" href="https://github.com/Azure-Samples/python-mcp-demos">python-mcp-demos</a>: FastMCP examples with auth and Azure deployment</li>
 						<li>📺 <a target="_blank" href="https://aka.ms/pythonmcp/rewatch">Python + MCP series</a>: Recordings of a 3-part live series</li>
+						<li>🎙️ <a target="_blank" href="https://aka.ms/MCPLive/rewatch">MCP Live</a>: Recordings of sessions on the latest in MCP</li>
 					</ul>
 				</section>
 
