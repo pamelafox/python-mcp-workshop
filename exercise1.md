@@ -115,10 +115,18 @@ You are welcome to use another MCP-compatible coding agent, like [Goose](https:/
 
 > You need a paid Claude plan (Pro or higher) for this option, since the free plan doesn't include [Claude Code](https://code.claude.com/). Claude Code Desktop works on folders on your own computer, so set up the repository with [Option B](#option-b-vs-code--dev-containers) or [Option C](#option-c-local-environment) in Step 1.
 
-1. Install the Claude desktop app by following the [desktop quickstart](https://code.claude.com/docs/en/desktop-quickstart).
-2. Open the **Code** tab, and start a session on your `python-mcp-workshop` folder.
-3. Send a test message "Hello" to confirm the agent is working.
-4. Move on to [Step 3](#step-3-use-a-public-mcp-server-no-auth)
+1. Install the Claude desktop app by following the [desktop quickstart](https://code.claude.com/docs/en/desktop-quickstart), and sign in with your Claude account.
+2. Select the **`</>`** (Code) button at the top of the sidebar to switch to Claude Code.
+3. Below the prompt box, make sure **This computer** is selected. Then select **Choose folder** → **Open folder...**, and select your `python-mcp-workshop` folder.
+
+   <img src="docs/screenshot_claudedesktop_choose_folder.png" alt="Screenshot of the Choose folder menu with the Open folder option" width="400">
+
+4. When Claude Code asks whether to trust the workspace, select **Trust workspace**. The bar below the prompt box should now show your folder:
+
+   ![Screenshot of the Claude Code prompt box with This computer and the workshop folder selected](docs/screenshot_claudedesktop_session.png)
+
+5. Send a test message "Hello" to confirm the agent is working.
+6. Move on to [Step 3](#step-3-use-a-public-mcp-server-no-auth)
 
 ### Option C: Codex CLI
 
@@ -190,7 +198,7 @@ Follow the instructions for your agent: [GitHub Copilot in VS Code](#github-copi
 Claude Code reads the same `.mcp.json` file as VS Code.
 
 1. Open `.mcp.json` in the root of the repository with a text editor, and add the Microsoft Learn server, as shown in step 1 of the [VS Code instructions](#github-copilot-in-vs-code--public-server). Claude Code Desktop can't edit `.mcp.json` in its own file pane, so use another editor.
-2. Start a new session in the **Code** tab. If Claude Code asks whether to use the MCP servers from `.mcp.json`, approve them.
+2. Start a new session in Claude Code. If Claude Code asks whether to use the MCP servers from `.mcp.json`, approve them.
 3. Ask a question that can be answered by the MCP server:
 
    ```text
@@ -287,7 +295,7 @@ Our recommendation is to use the [Hugging Face MCP server](https://huggingface.c
 ### Claude Code Desktop with authenticated server
 
 1. Add the Hugging Face MCP server to `.mcp.json`, as shown in step 1 of the [VS Code instructions](#github-copilot-in-vs-code-with-authenticated-server).
-2. Start a new session in the **Code** tab, and approve the new server if Claude Code asks.
+2. Start a new session in Claude Code, and approve the new server if Claude Code asks.
 3. Claude Code needs you to sign in to Hugging Face. Follow its prompt to authenticate, which opens the Hugging Face login page in your browser. If you are not yet logged into Hugging Face, login or sign-in on that page:
 
    ![Screenshot of Hugging Face login](docs/screenshot_claudecode_hf_login.png)

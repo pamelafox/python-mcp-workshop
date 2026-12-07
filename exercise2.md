@@ -161,7 +161,7 @@ With the server running, add it to your coding agent from Exercise 1.
 ### Claude Code Desktop
 
 1. Add the `product-store` server to `.mcp.json`, as shown in step 1 of the VS Code instructions above. Use a text editor other than Claude Code Desktop, which can't edit `.mcp.json`.
-2. Start a new session in the **Code** tab, and approve the new server if Claude Code asks.
+2. Start a new session in Claude Code, and approve the new server if Claude Code asks.
 3. Try a prompt like "What products are available in the store?" Make sure that Claude Code uses the MCP tool, rather than reading `store_server.py`.
 
 ### Codex CLI
