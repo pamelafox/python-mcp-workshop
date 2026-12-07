@@ -65,13 +65,6 @@ If the agent supports MCP Apps, you should see an interactive bar chart rendered
 
 ![Inventory chart showing bar chart of product stock levels](docs/screenshot_inventorychart.png)
 
-<details>
-<summary>What it looks like in Claude Code Desktop</summary>
-
-<img src="docs/screenshot_claudedesktop_inventorychart.png" alt="Inventory chart rendered inline in Claude Code Desktop" width="500">
-
-</details>
-
 Try buying an available product, then viewing the chart again to see the updated quantities.
 
 Behind the scenes, the tool's metadata points at a `ui://` resource containing the app's HTML. The agent host fetches that resource, renders it in a sandboxed iframe, and passes the tool result into it. You can see that resource listed in MCP Inspector under **Resources**.
@@ -142,13 +135,6 @@ Since the tool runs again from the top in the second round, it checks the stock 
 Restart the server and reconnect your agent, like you did in Step 1. Then ask your coding agent to purchase an available item. If the agent supports elicitation, it should display a confirmation form:
 
 ![Dialog to confirm purchasing item](docs/screenshot_vscode_elicitation.png)
-
-<details>
-<summary>What it looks like in Claude Code Desktop</summary>
-
-<img src="docs/screenshot_claudedesktop_elicitation.png" alt="Confirmation form from product-store in Claude Code Desktop" width="500">
-
-</details>
 
 You can accept, decline, or cancel, and the tool should respond based on the choice. In the server logs, you'll see two requests for each purchase.
 
